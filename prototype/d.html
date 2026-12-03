@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentín Caminos Martínez · Full stack developer</title>
+<meta name="description" content="Desarrollador full stack en Tandil. Sistemas de gestión y productos SaaS con Java, Spring Boot y React." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --bg-2: #efede7;
+    --ink: #111214;
+    --ink-2: #4d4f55;
+    --muted: #8a8b90;
+    --line: rgba(17, 18, 20, 0.1);
+    --accent: #e8442e;
+    --accent-soft: rgba(232, 68, 46, 0.1);
+    --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 40px; }
+  body { background: var(--bg); color: var(--ink-2); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  html[data-lang="es"] .en, html[data-lang="en"] .es { display: none !important; }
+  .mono { font: 400 12.5px/1.5 var(--mono); }
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* soft spotlight that follows the cursor */
+  .spot { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(600px circle at var(--x, 30%) var(--y, 20%), rgba(232, 68, 46, 0.07), transparent 60%); transition: background .1s; }
+
+  .layout { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
+
+  /* LEFT: sticky */
+  .side { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 88px 0 56px; }
+  .side h1 { font: 800 clamp(40px, 4.4vw, 56px)/1.02 var(--sans); letter-spacing: -0.035em; color: var(--ink); }
+  .role { margin-top: 14px; font: 600 19px/1.3 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+  .role span { color: var(--accent); }
+  .tagline { margin-top: 16px; max-width: 34ch; }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; background: var(--bg); }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: #1fa463; box-shadow: 0 0 0 3px rgba(31,164,99,.18); }
+
+  .toc { list-style: none; margin-top: 56px; display: grid; gap: 4px; }
+  .toc a { display: inline-flex; align-items: center; gap: 14px; padding: 6px 0; text-decoration: none; font: 600 12.5px/1 var(--mono); text-transform: none; color: var(--muted); transition: color .2s; }
+  .toc a::before { content: ""; width: 32px; height: 1px; background: currentColor; transition: width .35s var(--ease), background-color .2s; }
+  .toc a:hover, .toc a.is-active { color: var(--ink); }
+  .toc a.is-active::before { width: 64px; background: var(--accent); }
+  .toc a:hover::before { width: 64px; }
+
+  .side-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .socials { display: flex; gap: 18px; }
+  .socials a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink-2); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+  .socials a:hover { color: var(--accent); border-color: var(--accent); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang button { border: 0; background: none; padding: 5px 10px; border-radius: 999px; font: 500 12px/1 var(--mono); color: var(--muted); cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  /* RIGHT: content */
+  .content { padding: 88px 0 96px; }
+  .sec { padding-bottom: 96px; }
+  .sec-title { display: none; font: 600 12.5px/1 var(--mono); color: var(--ink); margin-bottom: 24px; }
+  .about p + p { margin-top: 16px; }
+  .about a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .about a:hover { color: var(--accent); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .facts span { padding: 6px 12px; border-radius: 999px; background: var(--bg-2); font-size: 13.5px; color: var(--ink-2); }
+
+  /* experience cards: hovering one dims the others */
+  .list { list-style: none; display: grid; gap: 8px; }
+  .list:hover > li { opacity: .45; }
+  .list:hover > li:hover { opacity: 1; }
+  .list > li { transition: opacity .3s; }
+  .card { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 20px; margin: 0 -20px; border-radius: 12px; text-decoration: none; transition: background-color .3s, box-shadow .3s; }
+  .card:hover { background: rgba(255,255,255,.7); box-shadow: 0 0 0 1px var(--line), 0 12px 30px -18px rgba(17,18,20,.25); }
+  .card .when { color: var(--muted); padding-top: 3px; }
+  .card h3 { font: 600 17px/1.35 var(--sans); color: var(--ink); }
+  .card h3 .arrow { display: inline-block; margin-left: 4px; transition: transform .3s var(--ease); color: var(--muted); }
+  .card:hover h3 { color: var(--accent); }
+  .card:hover h3 .arrow { transform: translate(3px, -3px); color: var(--accent); }
+  .card .co { font-weight: 500; color: var(--ink-2); }
+  .card p { margin-top: 8px; font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tags span { padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 500 12px/1.6 var(--sans); }
+
+  /* projects with thumbnails */
+  .proj { grid-template-columns: 160px minmax(0, 1fr); }
+  .thumb { width: 160px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); margin-top: 4px; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .card:hover .thumb img { transform: scale(1.06); }
+  .thumb.t-strix { background: var(--ink); display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 10px; align-content: center; }
+  .thumb.t-strix i { height: 14px; border-radius: 3px; border: 1px solid rgba(255,255,255,.25); }
+  .thumb.t-strix i.on { background: var(--accent); border-color: var(--accent); }
+  .thumb.t-ai { background: var(--ink); color: #b6b7bb; font: 400 9.5px/1.7 var(--mono); padding: 10px; }
+  .thumb.t-ai b { color: var(--accent); font-weight: 400; }
+
+  .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .more:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* lab: compact rows */
+  .lab { list-style: none; border-top: 1px solid var(--line); }
+  .lab a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: color .2s, padding .3s var(--ease); }
+  .lab a:hover { color: var(--accent); padding-left: 6px; }
+  .lab b { color: var(--ink); font-weight: 600; }
+  .lab a:hover b { color: var(--accent); }
+  .lab span.d { color: var(--muted); }
+
+  /* contact */
+  .contact-box { padding: 32px; border-radius: 16px; background: var(--ink); color: #c9cacd; }
+  .contact-box h2 { font: 700 clamp(26px, 2.6vw, 34px)/1.15 var(--sans); color: #fff; letter-spacing: -0.02em; }
+  .contact-box p { margin-top: 10px; max-width: 46ch; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font: 600 15px/1 var(--sans); text-decoration: none; white-space: nowrap; transition: transform .2s var(--ease), background-color .2s, color .2s; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { transform: translateY(-2px); }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.2); color: #fff; }
+  .btn.ghost:hover { background: #fff; color: var(--ink); }
+  .foot { margin-top: 48px; color: var(--muted); font-size: 14px; }
+
+  /* reveal on scroll (content stays visible without JS) */
+  .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 20px; }
+    .side { position: static; height: auto; padding: 64px 0 24px; }
+    .toc { display: none; }
+    .side-foot { margin-top: 28px; }
+    .content { padding-top: 24px; }
+    .sec { padding-bottom: 72px; }
+    .sec-title { display: block; position: sticky; top: 0; z-index: 2; padding: 16px 20px; margin: 0 -20px 16px; background: rgba(247,246,242,.92); backdrop-filter: blur(8px); }
+    .card, .proj { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 16px 0; }
+    .card:hover { background: none; box-shadow: none; }
+    .list:hover > li { opacity: 1; }
+    .thumb { width: 100%; max-width: 360px; }
+    .spot { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .card, .thumb img, .toc a::before, .btn, .lab a { transition: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="layout">
+
+  <!-- LEFT -->
+  <header class="side">
+    <div>
+      <h1>Valentín Caminos Martínez</h1>
+      <p class="role">Full stack developer <span>·</span> Java & React</p>
+      <p class="tagline es">Construyo sistemas de gestión y productos SaaS que usan negocios reales, desde la base de datos hasta el deploy.</p>
+      <p class="tagline en">I build management systems and SaaS products that real businesses run on, from the database to the deploy.</p>
+      <span class="status"><i aria-hidden="true"></i><span class="es">Disponible para proyectos freelance</span><span class="en">Open to freelance projects</span></span>
+      <nav aria-label="Secciones">
+        <ul class="toc" id="toc">
+          <li><a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a></li>
+          <li><a href="#experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></a></li>
+          <li><a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a></li>
+          <li><a href="#lab">Lab</a></li>
+          <li><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="side-foot">
+      <div class="socials">
+        <a href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="cv-valentin-caminos-martinez.pdf" download>CV</a>
+      </div>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- RIGHT -->
+  <main class="content">
+
+    <section class="sec about" id="sobre-mi" data-sec>
+      <h2 class="sec-title"><span class="es">Sobre mí</span><span class="en">About</span></h2>
+      <div class="es">
+        <p class="rv">Soy desarrollador full stack, con foco en <strong>backend con Java, Spring Boot y PostgreSQL</strong> y frontend con React y TypeScript. Me gusta agarrar un problema desordenado, entender cómo trabaja el cliente y dejarlo <strong>funcionando en producción</strong>.</p>
+        <p class="rv">Hoy estoy construyendo <a href="#proyectos">Strix Booking</a>, mi propio SaaS de turnos, junto a un socio. En paralelo trabajo como freelance y me estoy especializando en <strong>AI engineering</strong>: LLMs y agentes.</p>
+        <p class="rv">Cuando no estoy programando, estoy escuchando música, jugando algún videojuego o saliendo a correr.</p>
+      </div>
+      <div class="en">
+        <p class="rv">I'm a full stack developer focused on <strong>backend with Java, Spring Boot and PostgreSQL</strong> and frontend with React and TypeScript. I like taking a messy problem, understanding how the client works and leaving it <strong>running in production</strong>.</p>
+        <p class="rv">Right now I'm building <a href="#proyectos">Strix Booking</a>, my own booking SaaS, with a partner. Alongside that I freelance and I'm specializing in <strong>AI engineering</strong>: LLMs and agents.</p>
+        <p class="rv">When I'm not coding, I'm listening to music, playing a video game or out for a run.</p>
+      </div>
+      <div class="facts rv">
+        <span>Tandil, Argentina</span><span class="es">Remoto</span><span class="en">Remote</span><span>TUDAI, UNICEN</span><span class="es">Español nativo · Inglés B1</span><span class="en">Spanish native · English B1</span>
+      </div>
+    </section>
+
+    <section class="sec" id="experiencia" data-sec>
+      <h2 class="sec-title"><span class="es">Experiencia</span><span class="en">Experience</span></h2>
+      <ul class="list">
+        <li class="rv"><div class="card">
+          <span class="when mono">2026 — <span class="es">hoy</span><span class="en">now</span></span>
+          <div>
+            <h3><span class="es">Cofundador y Full Stack</span><span class="en">Co-founder & Full Stack</span> · <span class="co">Strix Booking</span></h3>
+            <p class="es">SaaS para que negocios con varias sucursales gestionen turnos online. Lo desarrollo de punta a punta.</p>
+            <p class="en">A SaaS for multi-branch businesses to manage online bookings. I build it end to end.</p>
+            <div class="tags"><span>Java 21</span><span>Spring Boot 4</span><span>React 19</span><span>Redis</span><span>Auth0</span></div>
+          </div>
+        </div></li>
+        <li class="rv"><div class="card">
+          <span class="when mono">2025 — <span class="es">hoy</span><span class="en">now</span></span>
+          <div>
+            <h3>Full Stack Freelance · <span class="co"><span class="es">Establecimiento agropecuario</span><span class="en">Livestock operation</span></span></h3>
+            <p class="es">Un sistema de gestión que reemplazó las planillas (12 salas, +13.000 animales) y ahora un módulo para la planta de alimento.</p>
+            <p class="en">A management system that replaced spreadsheets (12 barns, 13,000+ animals), and now a feed mill module.</p>
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>Next.js</span><span>Docker</span></div>
+          </div>
+        </div></li>
+        <li class="rv"><div class="card">
+          <span class="when mono">2025</span>
+          <div>
+            <h3>Full Stack Freelance · <span class="co"><span class="es">Estudio de reclamos legales</span><span class="en">Legal claims firm</span></span></h3>
+            <p class="es">Gestión de casos, documentos y avisos por email, con un panel distinto para cada perfil. También el sitio institucional.</p>
+            <p class="en">Case, document and email-notice management, with a separate panel per role. Plus the public website.</p>
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>React</span><span>JWT</span></div>
+          </div>
+        </div></li>
+        <li class="rv"><div class="card">
+          <span class="when mono">2024 — 2025</span>
+          <div>
+            <h3>Backend Developer · <span class="co">Productoria (Genio Contable)</span></h3>
+            <p class="es">Chatbot de IA para consultas de usuarios y flujos de agentes orquestados para tareas largas.</p>
+            <p class="en">An AI chatbot for user questions and orchestrated agent workflows for long-running tasks.</p>
+            <div class="tags"><span>Python</span><span>Pydantic AI</span><span>Temporal</span></div>
+          </div>
+        </div></li>
+      </ul>
+      <a class="more" href="cv-valentin-caminos-martinez.pdf" download><span class="es">Ver el CV completo</span><span class="en">See the full CV</span> ↓</a>
+    </section>
+
+    <section class="sec" id="proyectos" data-sec>
+      <h2 class="sec-title"><span class="es">Proyectos</span><span class="en">Projects</span></h2>
+      <ul class="list">
+        <li class="rv"><a class="card proj" href="https://www.youtube.com/watch?v=rYUH2OcRMlk" target="_blank" rel="noopener">
+          <div class="thumb"><img src="img/salas.jpg" width="1280" height="720" alt="" loading="lazy" style="object-position: 50% 75%" /></div>
+          <div>
+            <h3><span class="es">Gestión de salas</span><span class="en">Barn management</span><span class="arrow" aria-hidden="true">↗</span></h3>
+            <p class="es">Stock por sala, medicamentos, tratamientos y reportes PDF/Excel automáticos. En producción. Clic para ver la demo.</p>
+            <p class="en">Per-barn stock, medicine, treatments and automatic PDF/Excel reports. In production. Click for the demo.</p>
+            <div class="tags"><span>Spring Boot</span><span>PostgreSQL</span><span>Next.js</span></div>
+          </div>
+        </a></li>
+        <li class="rv"><a class="card proj" href="https://estudiocga.ar/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="img/cga.jpg" width="1280" height="720" alt="" loading="lazy" style="object-position: 95% 50%" /></div>
+          <div>
+            <h3>Estudio CGA<span class="arrow" aria-hidden="true">↗</span></h3>
+            <p class="es">Sistema interno de reclamos por vuelos con 4 perfiles, y el sitio del estudio.</p>
+            <p class="en">An internal flight-claims system with 4 roles, plus the firm's website.</p>
+            <div class="tags"><span>Spring Boot</span><span>React</span><span>JWT</span></div>
+          </div>
+        </a></li>
+        <li class="rv"><div class="card proj">
+          <div class="thumb t-strix" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+          <div>
+            <h3>Strix Booking</h3>
+            <p class="es">Turnos por sucursal, login social y suscripciones. En desarrollo.</p>
+            <p class="en">Per-branch bookings, social login and subscriptions. In progress.</p>
+            <div class="tags"><span class="es">Hexagonal</span><span class="en">Hexagonal</span><span>Multi-tenant</span></div>
+          </div>
+        </div></li>
+        <li class="rv"><div class="card proj">
+          <div class="thumb t-ai" aria-hidden="true">&gt; agent: <b>plan</b><br/>&gt; tool: <b>run</b><br/>&gt; temporal: <b>ok</b></div>
+          <div>
+            <h3>Genio Contable</h3>
+            <p class="es">Chatbot y agentes de IA confiables sobre Temporal.</p>
+            <p class="en">A chatbot and reliable AI agents on Temporal.</p>
+            <div class="tags"><span>Pydantic AI</span><span>Temporal</span></div>
+          </div>
+        </div></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="lab" data-sec>
+      <h2 class="sec-title">Lab</h2>
+      <p class="rv es" style="margin-bottom:16px">Proyectos chicos que hice para aprender.</p>
+      <p class="rv en" style="margin-bottom:16px">Small projects I built to learn.</p>
+      <ul class="lab rv">
+        <li><a href="https://github.com/ValenCMz/chat_cohereAi_react" target="_blank" rel="noopener"><span><b>Cohere chat</b> <span class="d es">· primer chatbot con un LLM</span><span class="d en">· first LLM chatbot</span></span><span class="mono">React ↗</span></a></li>
+        <li><a href="https://github.com/ValenCMz/RandomMovie" target="_blank" rel="noopener"><span><b>Discord Movie Bot</b> <span class="d es">· películas al azar</span><span class="d en">· random movies</span></span><span class="mono">Node ↗</span></a></li>
+        <li><a href="https://github.com/ValenCMz/programacion3_2023/tree/main/programacion3/Tpe_segundaEntrega" target="_blank" rel="noopener"><span><b><span class="es">Rutas con grafos</span><span class="en">Graph routing</span></b> <span class="d">· greedy & backtracking</span></span><span class="mono">Java ↗</span></a></li>
+        <li><a href="https://igrivas.github.io/Entregable_Interfaces/TP3/4EnLinea.html" target="_blank" rel="noopener"><span><b><span class="es">4 en línea</span><span class="en">Connect four</span></b> <span class="d">· Canvas</span></span><span class="mono">JS ↗</span></a></li>
+        <li><a href="https://valencmz.github.io/weather-app-react/" target="_blank" rel="noopener"><span><b>Weather App</b> <span class="d es">· clima en vivo</span><span class="d en">· live weather</span></span><span class="mono">React ↗</span></a></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="contacto" data-sec>
+      <h2 class="sec-title"><span class="es">Contacto</span><span class="en">Contact</span></h2>
+      <div class="contact-box rv">
+        <h2 class="es">¿Tenés un proyecto en mente?</h2>
+        <h2 class="en">Have a project in mind?</h2>
+        <p class="es">Escribime y lo charlamos. Trabajo en remoto desde Tandil.</p>
+        <p class="en">Write to me and let's talk. I work remotely from Tandil.</p>
+        <div class="contact-actions">
+          <a class="btn primary" href="mailto:caminosmartinezvalentin@gmail.com"><span class="es">Escribime un email</span><span class="en">Send me an email</span></a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="cv-valentin-caminos-martinez.pdf" download><span class="es">Descargar CV</span><span class="en">Download CV</span></a>
+        </div>
+      </div>
+      <p class="foot es">Diseñado y programado por mí. © 2026</p>
+      <p class="foot en">Designed and built by me. © 2026</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setLang(l) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'es').startsWith('en') ? 'en' : 'es'));
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  /* cursor spotlight */
+  const spot = document.getElementById('spot');
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    addEventListener('pointermove', (e) => { spot.style.setProperty('--x', e.clientX + 'px'); spot.style.setProperty('--y', e.clientY + 'px'); }, { passive: true });
+  }
+
+  /* reveal */
+  const rv = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) rv.forEach((el) => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach((el) => io.observe(el));
+  }
+
+  /* active section in the side nav */
+  const links = [...document.querySelectorAll('#toc a')];
+  const secs = [...document.querySelectorAll('[data-sec]')];
+  const setActive = () => {
+    let cur = secs[0].id;
+    secs.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; });
+    if (innerHeight + scrollY >= document.body.scrollHeight - 4) cur = secs[secs.length - 1].id;
+    links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + cur));
+  };
+  addEventListener('scroll', setActive, { passive: true }); setActive();
+})();
+</script>
+</body>
+</html>

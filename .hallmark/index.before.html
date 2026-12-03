@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentín Caminos Martínez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #f3eee3;
+    --paper: #ebe4d4;
+    --ink: #1d241c;
+    --ink-soft: #4b5247;
+    --field: #2f4a2e;
+    --earth: #8a5a35;
+    --tag: #f2c230;
+    --line: rgba(29, 36, 28, 0.14);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter Tight", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --gutter: clamp(16px, 5vw, 64px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--cream); }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--tag); color: var(--ink); }
+
+  /* i18n */
+  html[data-lang="es"] .en, html[data-lang="en"] .es { display: none !important; }
+
+  /* grain */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+  .kicker { font-family: var(--mono); font-size: 12px; color: var(--earth); display: flex; gap: 10px; align-items: center; margin-bottom: 28px; }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px var(--gutter);
+    transition: background .3s, border-color .3s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled { background: rgba(243, 238, 227, .86); backdrop-filter: blur(10px); border-color: var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 14px; }
+  .brand svg { width: 30px; height: 36px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 15%; }
+  .brand:hover svg { transform: rotate(-12deg); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { text-decoration: none; font-size: 14px; color: var(--ink-soft); transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .lang button { font-family: var(--mono); font-size: 11px; font-weight: 600; background: none; border: 0; padding: 6px 10px; cursor: pointer; color: var(--ink); }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+
+  /* HERO */
+  .hero { min-height: 100svh; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px 0 56px; overflow: hidden; }
+  .furrows { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .furrows path { fill: none; stroke: var(--field); stroke-width: 1; opacity: .22; }
+  .sun { position: absolute; right: 12%; top: 22%; width: clamp(90px, 14vw, 180px); aspect-ratio: 1; border-radius: 50%; background: var(--tag); z-index: 0; }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 144;
+    font-size: clamp(40px, 7.6vw, 112px); line-height: .98; letter-spacing: -.025em; max-width: 13ch;
+  }
+  .hero h1 em { font-style: italic; color: var(--field); }
+  .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+  .ln > span { display: inline-block; }
+  .hero-meta { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 32px; align-items: end; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .hero-meta p { color: var(--ink-soft); max-width: 46ch; }
+  .hero-meta strong { color: var(--ink); font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 500; font-size: 15px; transition: transform .25s, background .25s; white-space: nowrap; }
+  .btn:hover { background: var(--field); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--cream); }
+
+  /* MARQUEE */
+  .marquee { border-block: 1px solid var(--ink); background: var(--tag); overflow: hidden; padding: 14px 0; }
+  .marquee-track { display: flex; gap: 40px; width: max-content; font-family: var(--mono); font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .marquee-track span::after { content: "✳"; margin-left: 40px; }
+
+  section { position: relative; }
+  .section-pad { padding: clamp(88px, 14vw, 180px) 0; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5.2vw, 72px); line-height: 1.02; letter-spacing: -.02em; max-width: 18ch; }
+  h2 em { font-style: italic; color: var(--field); }
+
+  /* STORY */
+  .story-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(40px, 7vw, 120px); }
+  .story-intro { position: sticky; top: 120px; align-self: start; }
+  .story-intro p { margin-top: 24px; color: var(--ink-soft); max-width: 40ch; font-size: 18px; }
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+  .tl-progress { position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; margin-left: -.5px; background: var(--field); transform-origin: top; transform: scaleY(0); }
+  .tl-item { position: relative; padding-bottom: 64px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ""; position: absolute; left: -40px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--cream); border: 2px solid var(--field); }
+  .tl-item.now::before { background: var(--tag); border-color: var(--ink); }
+  .tl-year { font-family: var(--mono); font-size: 12px; color: var(--earth); }
+  .tl-item h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.15; margin: 6px 0 10px; }
+  .tl-item p { color: var(--ink-soft); max-width: 52ch; }
+
+  /* NUMBERS */
+  .numbers { background: var(--field); color: var(--cream); }
+  .numbers .kicker { color: var(--tag); }
+  .num-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(243,238,227,.25); }
+  .num { padding: 36px 24px 8px 0; border-right: 1px solid rgba(243,238,227,.25); }
+  .num:last-child { border-right: 0; }
+  .num + .num { padding-left: 24px; }
+  .num b { display: block; font-family: var(--serif); font-weight: 300; font-size: clamp(48px, 6.5vw, 96px); line-height: 1; letter-spacing: -.03em; }
+  .num span { display: block; margin-top: 12px; font-size: 15px; opacity: .8; max-width: 22ch; }
+  .numbers h2 { color: var(--cream); margin-bottom: 64px; }
+  .numbers h2 em { color: var(--tag); }
+
+  /* CASES */
+  .cases-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 72px; }
+  .case { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding: 56px 0; border-top: 1px solid var(--ink); align-items: start; }
+  .case-index { font-family: var(--mono); font-size: 12px; color: var(--earth); display: flex; justify-content: space-between; margin-bottom: 18px; }
+  .case h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.02; letter-spacing: -.02em; }
+  .case .role { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
+  .case dl { display: grid; gap: 20px; }
+  .case dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--earth); margin-bottom: 4px; }
+  .case dd { color: var(--ink); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .stack span { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); padding: 4px 9px; border-radius: 999px; color: var(--ink-soft); }
+  .case-links { display: flex; gap: 18px; margin-top: 24px; }
+  .case-links a { font-family: var(--mono); font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .case-links a:hover { color: var(--field); border-color: var(--field); }
+  .case-visual { margin-top: 32px; aspect-ratio: 4 / 3; border-radius: 6px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 24px; }
+  .case-visual .big { font-family: var(--serif); font-size: clamp(56px, 8vw, 120px); line-height: .9; letter-spacing: -.04em; position: relative; z-index: 1; }
+  .case-visual .cap { position: absolute; top: 20px; left: 24px; font-family: var(--mono); font-size: 12px; z-index: 1; }
+  .v-field { background: var(--field); color: var(--cream); }
+  .v-field::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(100deg, transparent 0 22px, rgba(243,238,227,.08) 22px 23px); }
+  .v-tag { background: var(--tag); color: var(--ink); }
+  .v-tag::before { content: ""; position: absolute; right: -40px; top: -40px; width: 60%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--ink); opacity: .3; box-shadow: 0 0 0 40px rgba(29,36,28,.04), 0 0 0 80px rgba(29,36,28,.03); }
+  .v-earth { background: var(--earth); color: var(--cream); }
+  .v-earth::before { content: ""; position: absolute; inset: 24px; border: 1px dashed rgba(243,238,227,.35); border-radius: 4px; }
+  .v-ink { background: var(--ink); color: var(--cream); }
+  .v-ink .term { position: absolute; top: 56px; left: 24px; right: 24px; font-family: var(--mono); font-size: 12px; line-height: 1.9; color: rgba(243,238,227,.6); z-index: 1; }
+  .v-ink .term b { color: var(--tag); font-weight: 400; }
+  .chip { display: inline-block; font-family: var(--mono); font-size: 11px; background: var(--tag); color: var(--ink); padding: 3px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
+
+  /* NOW */
+  .now-wrap { background: var(--paper); border-block: 1px solid var(--line); }
+  .now-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .now-card { background: var(--cream); border: 1px solid var(--line); border-radius: 6px; padding: 28px; }
+  .now-card .mono { color: var(--earth); }
+  .now-card h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 12px 0 8px; line-height: 1.15; }
+  .now-card p { color: var(--ink-soft); font-size: 15px; }
+  .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3e8e3a; margin-right: 8px; box-shadow: 0 0 0 0 rgba(62,142,58,.5); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(62,142,58,0); } 100% { box-shadow: 0 0 0 0 rgba(62,142,58,0); } }
+
+  /* OFF CODE */
+  .off-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; border-top: 1px solid var(--ink); }
+  .off { padding: 32px 28px 32px 0; border-right: 1px solid var(--line); }
+  .off + .off { padding-left: 28px; }
+  .off:last-child { border-right: 0; }
+  .off-ico { width: 48px; height: 48px; margin-bottom: 20px; }
+  .off h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; }
+  .off p { color: var(--ink-soft); margin-top: 8px; font-size: 15px; }
+  .off .fill { margin-top: 18px; font-family: var(--mono); font-size: 12px; background: var(--paper); border: 1px dashed var(--earth); padding: 10px 12px; border-radius: 4px; color: var(--earth); }
+  .eq { display: flex; gap: 3px; align-items: flex-end; height: 48px; margin-bottom: 20px; }
+  .eq i { width: 6px; background: var(--field); border-radius: 1px; animation: eq 1.1s ease-in-out infinite alternate; }
+  .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.7s; } .eq i:nth-child(4) { animation-delay: -.15s; } .eq i:nth-child(5) { animation-delay: -.5s; }
+  @keyframes eq { from { height: 15%; } to { height: 100%; } }
+
+  /* LAB */
+  .lab-list { margin-top: 48px; border-top: 1px solid var(--ink); }
+  .lab-row { display: grid; grid-template-columns: 1.3fr 2fr 1fr auto; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .3s, background .3s; }
+  .lab-row:hover { padding-left: 14px; padding-right: 14px; background: var(--paper); }
+  .lab-row h4 { font-family: var(--serif); font-weight: 500; font-size: 20px; }
+  .lab-row p { color: var(--ink-soft); font-size: 14px; }
+  .lab-row .mono { color: var(--earth); }
+  .lab-row .arrow { font-size: 18px; transition: transform .3s; }
+  .lab-row:hover .arrow { transform: translate(3px, -3px); }
+
+  /* CONTACT */
+  .contact { background: var(--ink); color: var(--cream); overflow: hidden; }
+  .contact .kicker { color: var(--tag); }
+  .contact h2 { color: var(--cream); font-size: clamp(44px, 9vw, 140px); max-width: 12ch; line-height: .95; }
+  .contact h2 em { color: var(--tag); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 56px; }
+  .contact .btn { background: var(--tag); color: var(--ink); }
+  .contact .btn:hover { background: var(--cream); }
+  .contact .btn.ghost { background: transparent; color: var(--cream); border-color: rgba(243,238,227,.4); }
+  .contact .btn.ghost:hover { background: var(--cream); color: var(--ink); }
+  footer { background: var(--ink); color: rgba(243,238,227,.5); border-top: 1px solid rgba(243,238,227,.12); padding: 24px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* LOGO SHEET */
+  .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+  .logo-card { border: 1px solid var(--line); border-radius: 6px; padding: 32px 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 20px; background: var(--cream); }
+  .logo-card.dark { background: var(--ink); color: var(--cream); }
+  .logo-card.yellow { background: var(--tag); }
+  .logo-card svg { height: 96px; width: auto; }
+  .logo-card .mono { opacity: .7; }
+
+  @media (max-width: 900px) {
+    .nav-links a { display: none; }
+    .hero-meta { grid-template-columns: 1fr; gap: 20px; }
+    .story-grid, .case { grid-template-columns: 1fr; }
+    .story-intro { position: static; }
+    .num-grid { grid-template-columns: 1fr 1fr; }
+    .num { border-right: 0; padding-left: 0 !important; border-bottom: 1px solid rgba(243,238,227,.25); padding-bottom: 28px; }
+    .now-grid, .off-grid { grid-template-columns: 1fr; }
+    .off { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px 0 !important; }
+    .lab-row { grid-template-columns: 1fr auto; }
+    .lab-row p, .lab-row .mono { display: none; }
+    .cases-head { flex-direction: column; align-items: start; }
+    .logos { grid-template-columns: 1fr 1fr; }
+    .sun { right: 8%; top: 16%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track, .eq i, .pulse { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ear-tag logo symbol (reused) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="tag" viewBox="0 0 100 120">
+      <path d="M50 3c11 0 19 8 19 18v8l17 11c6 4 9 10 9 17v42c0 11-8 18-18 18H23C13 117 5 110 5 99V57c0-7 3-13 9-17l17-11v-8C31 11 39 3 50 3Z" fill="var(--tag)" stroke="var(--ink)" stroke-width="4"/>
+      <circle cx="50" cy="20" r="7" fill="var(--cream)" stroke="var(--ink)" stroke-width="4"/>
+      <text x="50" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="27" fill="var(--ink)">cmz</text>
+    </symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <a href="#top" class="brand" aria-label="Inicio">
+    <svg><use href="#tag"/></svg>
+    <span>valen.cmz</span>
+  </a>
+  <div class="nav-links">
+    <a href="#historia"><span class="es">Historia</span><span class="en">Story</span></a>
+    <a href="#casos"><span class="es">Proyectos</span><span class="en">Work</span></a>
+    <a href="#ahora"><span class="es">Ahora</span><span class="en">Now</span></a>
+    <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <svg class="furrows" id="furrows" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker"><span class="es">Tandil, Argentina — Full Stack Developer</span><span class="en">Tandil, Argentina — Full Stack Developer</span></p>
+    <h1 class="split">
+      <span class="es"><span class="ln"><span>Crecí entre</span></span><span class="ln"><span><em>surcos y animales.</em></span></span><span class="ln"><span>Hoy construyo el</span></span><span class="ln"><span>software que los cuenta.</span></span></span>
+      <span class="en"><span class="ln"><span>I grew up among</span></span><span class="ln"><span><em>furrows and livestock.</em></span></span><span class="ln"><span>Now I build the</span></span><span class="ln"><span>software that counts them.</span></span></span>
+    </h1>
+    <div class="hero-meta">
+      <p class="es">Soy <strong>Valentín Caminos Martínez</strong>, técnico agropecuario y desarrollador full stack. Hago sistemas de gestión que usan clientes reales, desde el modelo de datos hasta el deploy.</p>
+      <p class="en">I'm <strong>Valentín Caminos Martínez</strong>, an agricultural technician turned full stack developer. I build management systems used by real clients, from the data model to deployment.</p>
+      <p class="mono" style="color:var(--ink-soft)">Java · Spring Boot · React · TypeScript<br/>PostgreSQL · Docker · <span class="es">Agentes de IA</span><span class="en">AI agents</span></p>
+      <a class="btn" href="#casos"><span class="es">Ver proyectos</span><span class="en">See my work</span> ↓</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>Java 21</span><span>Spring Boot</span><span>React 19</span><span>TypeScript</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Pydantic AI</span><span>Temporal.io</span><span>Next.js</span><span>nginx</span><span>Flyway</span><span>Auth0</span><span>GitHub Actions</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="historia" class="section-pad">
+  <div class="wrap story-grid">
+    <div class="story-intro">
+      <p class="kicker"><span class="es">01 — Historia</span><span class="en">01 — Story</span></p>
+      <h2 class="reveal"><span class="es">Del campo <em>al código</em></span><span class="en">From the field <em>to the code</em></span></h2>
+      <p class="reveal es">Estudié producción agropecuaria en la Escuela Granja de Tandil. Después me crucé con la programación y no paré. Hoy esas dos cosas se juntan: entiendo el problema de mis clientes porque lo viví de cerca.</p>
+      <p class="reveal en">I studied agricultural production at Tandil's farm school. Then I ran into programming and never stopped. Today those two worlds meet: I understand my clients' problems because I've lived close to them.</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="tl-progress" id="tlProgress"></div>
+      <div class="tl-item">
+        <span class="tl-year">2012 — 2019</span>
+        <h3 class="es">Escuela Granja</h3><h3 class="en">Farm school</h3>
+        <p class="es">Técnico en Producción Agropecuaria con orientación en Agroalimentos. Animales, cultivos, galpones y planillas.</p>
+        <p class="en">Agricultural Production Technician, specialized in agri-food. Livestock, crops, barns and spreadsheets.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2021</span>
+        <h3 class="es">Primera línea de código</h3><h3 class="en">First line of code</h3>
+        <p class="es">Empiezo la Tecnicatura en Desarrollo de Aplicaciones Informáticas (TUDAI) en la UNICEN.</p>
+        <p class="en">I start a degree in Application Development (TUDAI) at UNICEN.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2024</span>
+        <h3 class="es">Agentes de IA en una startup</h3><h3 class="en">AI agents at a startup</h3>
+        <p class="es">Backend en Productoria (Genio Contable): un chatbot de IA y flujos de agentes orquestados con Temporal.</p>
+        <p class="en">Backend at Productoria (Genio Contable): an AI chatbot and agent workflows orchestrated with Temporal.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2025</span>
+        <h3 class="es">Freelance, clientes reales</h3><h3 class="en">Freelance, real clients</h3>
+        <p class="es">Un estudio de reclamos legales y un establecimiento agropecuario. Ahí vuelvo al campo, pero del otro lado.</p>
+        <p class="en">A legal claims firm and a livestock operation. Back to the farm, but from the other side.</p>
+      </div>
+      <div class="tl-item now">
+        <span class="tl-year">2026 — <span class="es">hoy</span><span class="en">now</span></span>
+        <h3 class="es">Cofundador de Strix Booking</h3><h3 class="en">Co-founder of Strix Booking</h3>
+        <p class="es">Un SaaS propio de turnos para negocios con varias sucursales, construido de punta a punta.</p>
+        <p class="en">My own SaaS for multi-branch booking, built end to end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers section-pad">
+  <div class="wrap">
+    <p class="kicker"><span class="es">02 — En números</span><span class="en">02 — By the numbers</span></p>
+    <h2 class="reveal"><span class="es">De planillas a <em>sistemas</em> que se usan todos los días</span><span class="en">From spreadsheets to <em>systems</em> used every day</span></h2>
+    <div class="num-grid">
+      <div class="num"><b data-count="13000" data-suffix="+">0</b><span class="es">animales gestionados en un solo sistema</span><span class="en">animals managed in a single system</span></div>
+      <div class="num"><b data-count="12">0</b><span class="es">salas con stock y alertas en tiempo real</span><span class="en">barns with live stock and alerts</span></div>
+      <div class="num"><b data-count="4">0</b><span class="es">perfiles con su propio panel en un mismo sistema</span><span class="en">user roles, each with its own dashboard</span></div>
+      <div class="num"><b data-count="1">0</b><span class="es">SaaS propio en camino al mercado</span><span class="en">SaaS of my own heading to market</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="casos" class="section-pad">
+  <div class="wrap">
+    <div class="cases-head">
+      <div>
+        <p class="kicker"><span class="es">03 — Proyectos</span><span class="en">03 — Selected work</span></p>
+        <h2 class="reveal"><span class="es">Problemas reales, <em>resueltos</em></span><span class="en">Real problems, <em>solved</em></span></h2>
+      </div>
+    </div>
+
+    <article class="case">
+      <div>
+        <div class="case-index"><span>01</span><span>2025 — <span class="es">hoy</span><span class="en">now</span></span></div>
+        <h3 class="es">Gestión de salas</h3><h3 class="en">Barn management</h3>
+        <p class="role es">Freelance · único desarrollador · hoy en soporte</p>
+        <p class="role en">Freelance · sole developer · now in support</p>
+        <div class="case-visual v-field reveal">
+          <span class="cap">gestionsalas.cloud</span>
+          <span class="big"><span class="es">13.000+</span><span class="en">13,000+</span></span>
+        </div>
+      </div>
+      <dl class="reveal">
+        <div><dt><span class="es">El problema</span><span class="en">The problem</span></dt>
+          <dd class="es">Un establecimiento con 12 salas y más de 13.000 animales llevaba todo en planillas. Los tratamientos se olvidaban y los informes se armaban a mano.</dd>
+          <dd class="en">A livestock operation with 12 barns and 13,000+ animals ran everything on spreadsheets. Treatments got missed and reports were built by hand.</dd></div>
+        <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
+          <dd class="es">Un sistema web con stock por sala, inventario de medicamentos, tratamientos pendientes, alertas y dashboards.</dd>
+          <dd class="en">A web system with per-barn stock, medicine inventory, pending treatments, alerts and dashboards.</dd></div>
+        <div><dt><span class="es">Impacto</span><span class="en">Impact</span></dt>
+          <dd class="es">Reportes PDF/Excel automáticos: se terminó la preparación manual de informes. Ahora sumo un módulo para la planta de alimento.</dd>
+          <dd class="en">Automatic PDF/Excel reports: no more manual reporting. Now adding a module for the feed mill.</dd></div>
+        <div><dt>Stack</dt><dd class="stack"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>Flyway</span><span>Next.js</span><span>Docker</span><span>nginx</span></dd></div>
+        <div class="case-links"><a href="https://gestionsalas.cloud/" target="_blank" rel="noopener">gestionsalas.cloud ↗</a><a href="https://www.youtube.com/watch?v=rYUH2OcRMlk" target="_blank" rel="noopener">Demo ↗</a></div>
+      </dl>
+    </article>
+
+    <article class="case">
+      <div>
+        <div class="case-index"><span>02</span><span>2026 — <span class="es">hoy</span><span class="en">now</span></span></div>
+        <h3>Strix Booking <span class="chip">SaaS</span></h3>
+        <p class="role es">Cofundador · desarrollo de punta a punta</p>
+        <p class="role en">Co-founder · end-to-end development</p>
+        <div class="case-visual v-tag reveal">
+          <span class="cap">multi-tenant · multi-<span class="es">sucursal</span><span class="en">branch</span></span>
+          <span class="big"><span class="es">Turnos</span><span class="en">Bookings</span></span>
+        </div>
+      </div>
+      <dl class="reveal">
+        <div><dt><span class="es">El problema</span><span class="en">The problem</span></dt>
+          <dd class="es">Los negocios con varias sucursales gestionan turnos con WhatsApp, agendas de papel o herramientas que no entienden sus sedes.</dd>
+          <dd class="en">Multi-branch businesses juggle bookings over WhatsApp, paper calendars or tools that don't understand locations.</dd></div>
+        <div><dt><span class="es">Qué hago</span><span class="en">What I'm building</span></dt>
+          <dd class="es">Agenda y disponibilidad por sucursal, reservas con login social y planes de suscripción. Arquitectura hexagonal, multi-tenant.</dd>
+          <dd class="en">Per-branch scheduling and availability, social-login bookings and subscription plans. Hexagonal, multi-tenant architecture.</dd></div>
+        <div><dt>Stack</dt><dd class="stack"><span>Java 21</span><span>Spring Boot 4</span><span>React 19</span><span>PostgreSQL</span><span>Redis</span><span>Auth0</span><span>Docker</span></dd></div>
+      </dl>
+    </article>
+
+    <article class="case">
+      <div>
+        <div class="case-index"><span>03</span><span>2025</span></div>
+        <h3 class="es">Estudio CGA</h3><h3 class="en">Estudio CGA</h3>
+        <p class="role es">Freelance · sistema interno + sitio institucional</p>
+        <p class="role en">Freelance · internal system + public website</p>
+        <div class="case-visual v-earth reveal">
+          <span class="cap">estudiocga.ar</span>
+          <span class="big">4 <span class="es">roles</span><span class="en">roles</span></span>
+        </div>
+      </div>
+      <dl class="reveal">
+        <div><dt><span class="es">El problema</span><span class="en">The problem</span></dt>
+          <dd class="es">Un estudio de reclamos por vuelos manejaba casos, documentos y avisos con mucho ida y vuelta manual.</dd>
+          <dd class="en">A flight-claims law firm handled cases, documents and notices with endless manual back-and-forth.</dd></div>
+        <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
+          <dd class="es">Gestión de casos, documentos y estados con avisos automáticos por email. Admins, asociados, brokers y clientes ven solo lo suyo.</dd>
+          <dd class="en">Case, document and status management with automatic emails. Admins, associates, brokers and clients only see what's theirs.</dd></div>
+        <div><dt>Stack</dt><dd class="stack"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>React</span><span>JWT</span><span>Docker</span></dd></div>
+        <div class="case-links"><a href="https://estudiocga.ar/" target="_blank" rel="noopener">estudiocga.ar ↗</a><a href="https://youtu.be/zxMMSZWPzDI" target="_blank" rel="noopener">Demo ↗</a></div>
+      </dl>
+    </article>
+
+    <article class="case">
+      <div>
+        <div class="case-index"><span>04</span><span>2024 — 2025</span></div>
+        <h3>Genio Contable</h3>
+        <p class="role es">Backend · startup de IA</p>
+        <p class="role en">Backend · AI startup</p>
+        <div class="case-visual v-ink reveal">
+          <span class="cap" style="color:var(--tag)">agent.workflow</span>
+          <div class="term">
+            &gt; user: <span class="es">¿cuándo vence mi monotributo?</span><span class="en">when is my tax due?</span><br/>
+            &gt; agent: <b>plan</b> → <b>tool:calendar</b> → <b>answer</b><br/>
+            &gt; temporal: workflow <b>completed</b> ✓
+          </div>
+        </div>
+      </div>
+      <dl class="reveal">
+        <div><dt><span class="es">El desafío</span><span class="en">The challenge</span></dt>
+          <dd class="es">Responder consultas de usuarios con IA y que las tareas largas de los agentes terminen siempre, aunque algo falle en el medio.</dd>
+          <dd class="en">Answer user questions with AI and make long-running agent tasks always finish, even when something fails midway.</dd></div>
+        <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
+          <dd class="es">Un chatbot de IA y la orquestación de flujos de agentes con Temporal, sobre arquitectura hexagonal.</dd>
+          <dd class="en">An AI chatbot and agent workflow orchestration with Temporal, on a hexagonal architecture.</dd></div>
+        <div><dt>Stack</dt><dd class="stack"><span>Python</span><span>Pydantic AI</span><span>Temporal.io</span><span>Next.js</span><span>TypeScript</span></dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- NOW -->
+<section id="ahora" class="now-wrap section-pad">
+  <div class="wrap">
+    <p class="kicker"><span class="es">04 — Ahora</span><span class="en">04 — Now</span></p>
+    <h2 class="reveal"><span class="es">En qué ando <em>estos días</em></span><span class="en">What I'm up to <em>these days</em></span></h2>
+    <div class="now-grid">
+      <div class="now-card reveal"><span class="mono"><span class="pulse"></span><span class="es">Construyendo</span><span class="en">Building</span></span>
+        <h3>Strix Booking</h3><p class="es">Preparándolo para salir a la venta junto a mi socio.</p><p class="en">Getting it ready for launch with my co-founder.</p></div>
+      <div class="now-card reveal"><span class="mono"><span class="pulse"></span><span class="es">Desarrollando</span><span class="en">Developing</span></span>
+        <h3 class="es">Módulo de planta de alimento</h3><h3 class="en">Feed mill module</h3><p class="es">Operarios que cargan tareas desde una tablet y un informe semanal automático por email.</p><p class="en">Workers log tasks from a tablet; managers get an automatic weekly report by email.</p></div>
+      <div class="now-card reveal"><span class="mono"><span class="pulse"></span><span class="es">Aprendiendo</span><span class="en">Learning</span></span>
+        <h3>AI Engineering</h3><p class="es">LLMs, agentes y cómo llevarlos a producción sin que se rompan.</p><p class="en">LLMs, agents and how to ship them to production without breaking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFF CODE -->
+<section class="section-pad">
+  <div class="wrap">
+    <p class="kicker"><span class="es">05 — Fuera del código</span><span class="en">05 — Away from the keyboard</span></p>
+    <h2 class="reveal"><span class="es">Cuando cierro <em>la laptop</em></span><span class="en">When I close <em>the laptop</em></span></h2>
+    <div class="off-grid">
+      <div class="off reveal">
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h3 class="es">Música</h3><h3 class="en">Music</h3>
+        <p class="es">Siempre hay algo sonando mientras programo.</p><p class="en">There's always something playing while I code.</p>
+        <div class="fill"><span class="es">→ Sonando ahora: [tu disco / playlist]</span><span class="en">→ Now playing: [your album / playlist]</span></div>
+      </div>
+      <div class="off reveal">
+        <svg class="off-ico" viewBox="0 0 48 48" fill="none" stroke="var(--field)" stroke-width="2" aria-hidden="true"><rect x="4" y="14" width="40" height="22" rx="11"/><path d="M14 21v8M10 25h8"/><circle cx="32" cy="23" r="2" fill="var(--field)"/><circle cx="36" cy="27" r="2" fill="var(--field)"/></svg>
+        <h3 class="es">Videojuegos</h3><h3 class="en">Video games</h3>
+        <p class="es">Donde empezó la curiosidad por cómo funcionan las cosas por dentro.</p><p class="en">Where my curiosity for how things work inside began.</p>
+        <div class="fill"><span class="es">→ Jugando: [tu juego actual]</span><span class="en">→ Playing: [your current game]</span></div>
+      </div>
+      <div class="off reveal">
+        <svg class="off-ico" viewBox="0 0 48 48" fill="none" stroke="var(--field)" stroke-width="2" aria-hidden="true"><path d="M4 36c8 0 10-10 18-10s10 10 22 10"/><path d="M4 42h40" stroke-dasharray="3 4"/><circle cx="34" cy="12" r="5"/></svg>
+        <h3 class="es">Correr</h3><h3 class="en">Running</h3>
+        <p class="es">Kilómetros por las sierras de Tandil. Constancia, igual que un proyecto largo.</p><p class="en">Miles across Tandil's hills. Consistency, just like a long project.</p>
+        <div class="fill"><span class="es">→ [tus km / próxima carrera]</span><span class="en">→ [your km / next race]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section class="section-pad" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker"><span class="es">06 — Laboratorio</span><span class="en">06 — Lab</span></p>
+    <h2 class="reveal"><span class="es">Experimentos y <em>aprendizajes</em></span><span class="en">Experiments and <em>side quests</em></span></h2>
+    <div class="lab-list">
+      <a class="lab-row" href="https://github.com/ValenCMz/chat_cohereAi_react" target="_blank" rel="noopener"><h4>Cohere chat</h4><p class="es">Mi primer chatbot con un LLM.</p><p class="en">My first LLM chatbot.</p><span class="mono">React · Cohere</span><span class="arrow">↗</span></a>
+      <a class="lab-row" href="https://github.com/ValenCMz/RandomMovie" target="_blank" rel="noopener"><h4>Discord Movie Bot</h4><p class="es">Recomienda películas al azar.</p><p class="en">Random movie recommendations.</p><span class="mono">Node.js · Discord.js</span><span class="arrow">↗</span></a>
+      <a class="lab-row" href="https://github.com/ValenCMz/programacion3_2023/tree/main/programacion3/Tpe_segundaEntrega" target="_blank" rel="noopener"><h4 class="es">Rutas con grafos</h4><h4 class="en">Graph routing</h4><p class="es">Red de subte con greedy y backtracking.</p><p class="en">Subway network with greedy and backtracking.</p><span class="mono">Java</span><span class="arrow">↗</span></a>
+      <a class="lab-row" href="https://igrivas.github.io/Entregable_Interfaces/TP3/4EnLinea.html" target="_blank" rel="noopener"><h4 class="es">4 en línea</h4><h4 class="en">Connect four</h4><p class="es">Juego con Canvas, diseñado en Figma.</p><p class="en">Canvas game, designed in Figma.</p><span class="mono">JS · Canvas</span><span class="arrow">↗</span></a>
+      <a class="lab-row" href="https://valencmz.github.io/weather-app-react/" target="_blank" rel="noopener"><h4>Weather App</h4><p class="es">Clima en tiempo real.</p><p class="en">Real-time weather.</p><span class="mono">React · API</span><span class="arrow">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO EXPLORATION (solo para el prototipo) -->
+<section class="now-wrap section-pad">
+  <div class="wrap">
+    <p class="kicker"><span class="es">Prototipo — Exploración de logo</span><span class="en">Prototype — Logo exploration</span></p>
+    <h2><span class="es">Cuatro ideas para <em>cmz</em></span><span class="en">Four ideas for <em>cmz</em></span></h2>
+    <div class="logos">
+      <div class="logo-card"><svg viewBox="0 0 100 120"><use href="#tag"/></svg><span class="mono">A · <span class="es">Caravana</span><span class="en">Ear tag</span></span></div>
+      <div class="logo-card dark">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <g fill="none" stroke="var(--tag)" stroke-width="6" stroke-linecap="round">
+            <path d="M44 38a22 22 0 1 0 0 44"/><path d="M58 82V50m0 0c0-8 14-8 14 0v32m0-32c0-8 14-8 14 0v32"/>
+          </g>
+          <g stroke="var(--cream)" stroke-width="2" opacity=".35"><path d="M10 100h100M18 108h84M26 116h68"/></g>
+        </svg>
+        <span class="mono">B · <span class="es">Surcos</span><span class="en">Furrows</span></span></div>
+      <div class="logo-card">
+        <svg viewBox="0 0 160 80" aria-hidden="true"><text x="80" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="38" fill="var(--ink)">{cmz<tspan fill="var(--earth)">_</tspan>}</text></svg>
+        <span class="mono">C · <span class="es">Código</span><span class="en">Code</span></span></div>
+      <div class="logo-card yellow">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="60" y="76" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="50" fill="var(--ink)">vcm</text></svg>
+        <span class="mono">D · <span class="es">Sello</span><span class="en">Seal</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto" class="contact section-pad">
+  <div class="wrap">
+    <p class="kicker"><span class="es">07 — Contacto</span><span class="en">07 — Contact</span></p>
+    <h2 class="reveal"><span class="es">¿Tenés un problema <em>para resolver?</em></span><span class="en">Got a problem <em>to solve?</em></span></h2>
+    <div class="contact-links">
+      <a class="btn" href="mailto:caminosmartinezvalentin@gmail.com"><span class="es">Escribime</span><span class="en">Email me</span> →</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="#"><span class="es">Descargar CV</span><span class="en">Download CV</span> ↓</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap mono"><span>© 2026 Valentín Caminos Martínez</span><span>Tandil, AR · <span class="es">hecho a mano</span><span class="en">handmade</span></span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- language ---------- */
+  function setLang(l) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === l)));
+    try { localStorage.setItem("lang", l); } catch (e) {}
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  setLang(saved || ((navigator.language || "es").startsWith("en") ? "en" : "es"));
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+
+  /* ---------- nav ---------- */
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* ---------- furrows (hero background) ---------- */
+  const svg = document.getElementById("furrows");
+  function drawFurrows() {
+    const W = 1000, H = 1000, horizon = 520, cx = 640;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    let d = "";
+    for (let i = -22; i <= 22; i++) {
+      const xb = cx + i * 95, xt = cx + i * 9;
+      d += `<path d="M${xb} ${H} Q ${(xb + xt) / 2 + i * 6} ${(H + horizon) / 2} ${xt} ${horizon}"/>`;
+    }
+    d += `<path d="M0 ${horizon} H${W}" style="opacity:.5"/>`;
+    svg.innerHTML = d;
+  }
+  drawFurrows();
+
+  /* ---------- marquee duplicate ---------- */
+  const mq = document.getElementById("marquee");
+  mq.innerHTML += mq.innerHTML;
+
+  if (!window.gsap || reduce) {
+    document.querySelectorAll("[data-count]").forEach(el => el.textContent = Number(el.dataset.count).toLocaleString("es-AR") + (el.dataset.suffix || ""));
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- smooth scroll ---------- */
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.1 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+      const id = a.getAttribute("href"); if (id.length < 2) return;
+      e.preventDefault(); lenis.scrollTo(id === "#top" ? 0 : id, { offset: -60 });
+    }));
+  }
+
+  /* ---------- hero intro ---------- */
+  const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+  tl.from(".furrows path", { strokeDasharray: 1400, strokeDashoffset: 1400, duration: 2, stagger: { each: 0.02, from: "center" }, ease: "power2.inOut" }, 0)
+    .from(".sun", { scale: 0, duration: 1.4, ease: "elastic.out(1, .6)" }, .4)
+    .from(".hero h1 .ln > span", { yPercent: 110, duration: 1.1, stagger: .09 }, .3)
+    .from(".hero .kicker, .hero-meta > *", { y: 20, opacity: 0, duration: .8, stagger: .08 }, .9);
+
+  gsap.to(".sun", { yPercent: 120, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".furrows", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  /* ---------- marquee ---------- */
+  const mqTween = gsap.to(mq, { xPercent: -50, duration: 30, ease: "none", repeat: -1 });
+  ScrollTrigger.create({ onUpdate: s => gsap.to(mqTween, { timeScale: s.direction * (1 + Math.min(Math.abs(s.getVelocity()) / 400, 4)), duration: .3, overwrite: true, onComplete: () => gsap.to(mqTween, { timeScale: s.direction, duration: 1 }) }) });
+
+  /* ---------- reveals ---------- */
+  gsap.utils.toArray(".reveal").forEach(el => {
+    gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
+  });
+
+  /* ---------- timeline ---------- */
+  gsap.to("#tlProgress", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#timeline", start: "top 60%", end: "bottom 60%", scrub: true } });
+  gsap.utils.toArray(".tl-item").forEach(el => {
+    gsap.from(el, { x: 30, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 80%" } });
+  });
+
+  /* ---------- counters ---------- */
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const target = +el.dataset.count, obj = { v: 0 };
+    gsap.to(obj, { v: target, duration: 2, ease: "power2.out",
+      scrollTrigger: { trigger: el, start: "top 85%" },
+      onUpdate: () => el.textContent = Math.round(obj.v).toLocaleString(root.lang === "en" ? "en-US" : "es-AR") + (el.dataset.suffix || "") });
+  });
+
+  /* ---------- case visuals parallax ---------- */
+  gsap.utils.toArray(".case-visual .big").forEach(el => {
+    gsap.fromTo(el, { yPercent: 30 }, { yPercent: -10, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+  });
+})();
+</script>
+</body>
+</html>

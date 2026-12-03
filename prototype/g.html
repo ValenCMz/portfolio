@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="es" data-lang="es" class="js">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentín Caminos Martínez</title>
+<meta name="description" content="Cuatro proyectos de Valentín Caminos Martínez, contados por el problema que resolvieron." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --paper: #ffffff;
+    --ink: #121212;
+    --ink-2: #4b4b48;
+    --muted: #8a8984;
+    --line: rgba(18, 18, 18, 0.12);
+    --c: #ff5a1f; /* per-case accent, overridden on each case */
+    --display: "Schibsted Grotesk", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --gutter: clamp(16px, 4vw, 56px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; }
+  html { background: var(--bg); }
+  html.lenis, html.lenis body { height: auto; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--ink); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  html[data-lang="es"] .en, html[data-lang="en"] .es { display: none !important; }
+  .mono { font: 400 12px/1.5 var(--mono); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* NAV */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 40; pointer-events: none; }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .nav a, .nav .lang { pointer-events: auto; }
+  .brand { font: 800 17px/1 var(--display); letter-spacing: -0.02em; text-decoration: none; background: var(--bg); padding: 8px 12px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line); }
+  .nav-r { display: flex; gap: 8px; align-items: center; }
+  .nav-r a { text-decoration: none; font-size: 14px; background: var(--bg); padding: 8px 14px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line); transition: background-color .2s, color .2s; }
+  .nav-r a:hover { background: var(--ink); color: var(--bg); }
+  .lang { display: inline-flex; background: var(--bg); border-radius: 999px; box-shadow: 0 0 0 1px var(--line); padding: 3px; }
+  .lang button { border: 0; background: none; padding: 6px 10px; border-radius: 999px; font: 500 12px/1 var(--mono); color: var(--muted); cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  /* HERO */
+  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 104px 0 48px; }
+  .hero h1 { font: 900 clamp(48px, 8.4vw, 132px)/0.9 var(--display); letter-spacing: -0.045em; max-width: 13ch; }
+  .hero h1 span { color: var(--muted); }
+  .hero-sub { margin-top: 28px; max-width: 52ch; font-size: clamp(17px, 1.3vw, 20px); color: var(--ink-2); }
+  .hero-sub strong { color: var(--ink); font-weight: 600; }
+  .index { list-style: none; margin-top: 48px; border-top: 1px solid var(--ink); }
+  .index a { display: grid; grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 2fr) auto; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .35s var(--ease), background-color .25s; }
+  .index a:hover { padding-left: 12px; background: var(--paper); }
+  .index .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  .index b { font: 800 clamp(20px, 2vw, 28px)/1.1 var(--display); letter-spacing: -0.02em; }
+  .index .pr { color: var(--ink-2); font-size: 15px; }
+  .index .go { color: var(--muted); }
+
+  /* CASE: one pinned section per project, chapters move sideways */
+  .case { position: relative; background: var(--bg); border-top: 1px solid var(--line); }
+  .case-head { position: absolute; inset: 0 0 auto; z-index: 3; padding-top: 80px; }
+  .case-head .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+  .case-title { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .case-title .n { font: 500 13px/1 var(--mono); color: var(--c); }
+  .case-title h2 { font: 900 clamp(32px, 3.6vw, 56px)/1 var(--display); letter-spacing: -0.035em; }
+  .case-title .meta { color: var(--muted); }
+  .steps { list-style: none; display: flex; gap: 4px; }
+  .steps button { display: flex; flex-direction: column; gap: 8px; min-width: 112px; border: 0; background: none; text-align: left; cursor: pointer; padding: 6px 0; color: var(--muted); font: 500 13px/1 var(--body); transition: color .2s; }
+  .steps button::before { content: ""; height: 3px; border-radius: 3px; background: var(--line); transition: background-color .3s; }
+  .steps button .mono { font-size: 11px; }
+  .steps button:hover { color: var(--ink); }
+  .steps button.is-on { color: var(--ink); }
+  .steps button.is-on::before { background: var(--c); }
+  .case-track { display: flex; width: max-content; }
+  .ch { width: min(78vw, 1180px); height: 100svh; flex: 0 0 auto; padding: 200px var(--gutter) 56px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; border-right: 1px solid var(--line); }
+  .ch:first-child { padding-left: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); width: calc(min(78vw, 1180px) + max(0px, (100vw - 1440px) / 2)); }
+  .ch-label { display: inline-flex; align-items: center; gap: 10px; font: 700 14px/1 var(--display); text-transform: none; color: var(--ink); }
+  .ch-label i { width: 28px; height: 28px; border-radius: 8px; background: var(--c); display: grid; place-items: center; font: 500 12px/1 var(--mono); font-style: normal; color: var(--ink); }
+  .ch h3 { margin-top: 20px; font: 800 clamp(28px, 3vw, 46px)/1.08 var(--display); letter-spacing: -0.03em; max-width: 20ch; }
+  .ch p { margin-top: 18px; color: var(--ink-2); font-size: 17px; max-width: 46ch; }
+  .points { list-style: none; display: grid; gap: 10px; margin-top: 22px; }
+  .points li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 16px; color: var(--ink); }
+  .points li::before { content: "→"; color: var(--c); font-weight: 600; filter: brightness(.85); }
+  .vis { height: min(56svh, 560px); border-radius: 16px; overflow: hidden; background: var(--paper); box-shadow: 0 0 0 1px var(--line); position: relative; }
+  .vis img { width: 100%; height: 100%; object-fit: cover; }
+  .vis .cap { position: absolute; left: 12px; bottom: 12px; background: var(--ink); color: var(--bg); padding: 5px 10px; border-radius: 6px; }
+  /* "before" visual: a spreadsheet-ish block drawn from the facts, clearly labelled */
+  .before { padding: 28px; display: flex; flex-direction: column; gap: 10px; background: var(--paper); }
+  .sheet { display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font: 400 12px/1 var(--mono); }
+  .sheet span { padding: 10px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+  .sheet span.h { background: var(--bg); color: var(--ink); font-weight: 500; }
+  .sheet span.x { color: var(--c); filter: brightness(.8); }
+  .before .note { margin-top: auto; font: 800 clamp(22px, 2.2vw, 32px)/1.1 var(--display); letter-spacing: -0.02em; }
+  /* big facts */
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; background: var(--c); }
+  .facts div { padding: 28px; border-right: 1px solid rgba(18,18,18,.15); border-bottom: 1px solid rgba(18,18,18,.15); display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .facts b { font: 900 clamp(40px, 4.6vw, 76px)/0.9 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .facts span { font-size: 14px; color: rgba(18,18,18,.75); }
+  /* stack / architecture */
+  .arch { padding: 28px; display: grid; gap: 10px; align-content: center; background: var(--ink); color: var(--bg); }
+  .arch .row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; border-radius: 10px; background: rgba(255,255,255,.06); }
+  .arch .row .mono { color: var(--c); }
+  .arch .row b { font: 600 16px/1.3 var(--body); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 600 14px/1 var(--body); white-space: nowrap; transition: transform .2s var(--ease), background-color .2s, color .2s; }
+  .btn:hover { transform: translateY(-2px); background: var(--c); color: var(--ink); }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 6px 12px; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); font-size: 14px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .case-hint { position: absolute; right: var(--gutter); bottom: 24px; color: var(--muted); z-index: 3; }
+
+  /* per-case colours */
+  .case[data-c="salas"] { --c: #8fd694; }
+  .case[data-c="cga"]   { --c: #ffb547; }
+  .case[data-c="strix"] { --c: #7aa7ff; }
+  .case[data-c="genio"] { --c: #d6a6ff; }
+  .index li:nth-child(1) a { --c: #8fd694; } .index li:nth-child(2) a { --c: #ffb547; } .index li:nth-child(3) a { --c: #7aa7ff; } .index li:nth-child(4) a { --c: #d6a6ff; }
+
+  /* AFTER */
+  .after { padding: clamp(88px, 10vw, 160px) 0; border-top: 1px solid var(--line); }
+  .after-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+  .after h2 { font: 900 clamp(36px, 4.4vw, 68px)/0.95 var(--display); letter-spacing: -0.04em; }
+  .about-p { color: var(--ink-2); font-size: 18px; margin-top: 20px; max-width: 46ch; }
+  .lab { list-style: none; border-top: 1px solid var(--ink); }
+  .lab a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); text-decoration: none; align-items: baseline; transition: padding .3s var(--ease); }
+  .lab a:hover { padding-left: 8px; }
+  .lab b { font: 700 18px/1.2 var(--display); }
+  .lab span { color: var(--ink-2); font-size: 15px; }
+  .contact { background: var(--ink); color: var(--bg); padding: clamp(88px, 10vw, 160px) 0 32px; }
+  .contact h2 { font: 900 clamp(44px, 8vw, 128px)/0.9 var(--display); letter-spacing: -0.045em; max-width: 14ch; }
+  .contact .mail { display: inline-block; margin-top: 32px; font: 700 clamp(20px, 2.4vw, 36px)/1.1 var(--display); text-decoration: none; border-bottom: 2px solid currentColor; overflow-wrap: anywhere; }
+  .contact .links .btn { background: var(--bg); color: var(--ink); }
+  .contact .links .btn:hover { background: #8fd694; }
+  .contact .links .btn.ghost { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1px rgba(244,243,239,.35); }
+  .contact .links .btn.ghost:hover { background: var(--bg); color: var(--ink); }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 96px; padding-top: 20px; border-top: 1px solid rgba(244,243,239,.15); color: #8a8984; }
+
+  @media (max-width: 960px) {
+    .nav-r a { display: none; }
+    .index a { grid-template-columns: 24px minmax(0, 1fr) auto; }
+    .index .pr { grid-column: 2 / -1; }
+    .case-head { position: static; padding-top: 72px; }
+    .case-head .wrap { grid-template-columns: minmax(0, 1fr); }
+    .steps, .case-hint { display: none; }
+    .case-track { flex-direction: column; width: 100%; }
+    .ch, .ch:first-child { width: 100%; height: auto; padding: 40px var(--gutter); grid-template-columns: minmax(0, 1fr); border-right: 0; border-bottom: 1px solid var(--line); }
+    .vis { height: auto; aspect-ratio: 4 / 3; }
+    .facts, .arch, .before { aspect-ratio: auto; }
+    .after-grid { grid-template-columns: minmax(0, 1fr); }
+    .lab a { grid-template-columns: minmax(0, 1fr) auto; }
+    .lab a span:not(.mono) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .index a, .lab a, .steps button::before { transition: none; }
+  }
+
+  /* PROFILE — retro club poster: cream field, court-green ink, court border */
+  @font-face { font-family: "Anton"; src: url("fonts/anton.ttf") format("truetype"); font-display: swap; } /* SIL OFL, fonts/Anton-OFL.txt */
+  .profile { --cream: #f0ecdc; --court: #174c3c; --lime: #c6e85a; background: var(--cream); color: var(--court); padding: 76px var(--gutter) 20px; }
+  .pf-court { position: relative; min-height: calc(100svh - 96px); border: 1.5px solid var(--court); border-radius: 3px; padding: clamp(20px, 4cqi, 56px); container-type: inline-size; overflow: hidden; display: flex; flex-direction: column; }
+  .pf-court::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(23, 76, 60, 0.28); border-radius: 2px; pointer-events: none; }
+  .pf-top { position: relative; z-index: 1; text-align: center; font: 500 clamp(11px, 1.3cqi, 14px)/1 var(--mono); letter-spacing: 0.08em; }
+  .pf-art { position: absolute; z-index: 0; right: -9cqi; top: 50%; width: 52cqi; height: auto; translate: 0 -46%; color: var(--court); pointer-events: none; }
+  .pf-main { position: relative; z-index: 1; margin-block: auto; padding-top: clamp(24px, 4cqi, 56px); max-width: 66cqi; }
+  .pf-title { font-weight: 400; line-height: 0.86; }
+  .pf-big { display: block; font: 400 min(13.5cqi, 19svh)/0.86 "Anton", "Impact", "Arial Narrow", sans-serif; letter-spacing: -0.005em; text-transform: uppercase; }
+  .pf-serif { display: block; margin-top: 0.6cqi; font: italic 400 min(6.6cqi, 9svh)/1 "Instrument Serif", Georgia, serif; letter-spacing: -0.02em; }
+  .pf-lead { margin-top: clamp(18px, 2.4cqi, 32px); max-width: 44ch; font-size: clamp(16px, 1.6cqi, 20px); color: rgba(23, 76, 60, 0.86); }
+  .pf-facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(20px, 3cqi, 40px); border-top: 1px solid rgba(23, 76, 60, 0.3); max-width: 60cqi; }
+  .pf-facts li { padding: 12px 16px 0 0; font-size: 14px; line-height: 1.4; }
+  .pf-facts li + li { padding-left: 16px; border-left: 1px solid rgba(23, 76, 60, 0.2); }
+  .pf-facts span.k { display: block; font: 500 11px/1.4 var(--mono); opacity: 0.7; margin-bottom: 4px; }
+  .pf-cta { position: relative; z-index: 1; margin-top: clamp(24px, 3cqi, 44px); }
+
+  /* ORBIT looping button */
+  .orbit { display: inline-block; width: clamp(260px, min(34cqi, 44svh), 500px); text-decoration: none; border-radius: 40px; -webkit-tap-highlight-color: transparent; }
+  .orbit:focus { outline: none; }
+  .orbit:focus-visible { outline: 2px solid var(--court); outline-offset: 6px; }
+  .orbit-blob { position: relative; display: grid; place-items: center; aspect-ratio: 3.1 / 1; background: var(--court); color: var(--cream); clip-path: url(#orbit-blob); overflow: hidden; container-type: inline-size; }
+  .orbit-rest { font: 400 10.5cqi/1 "Anton", "Impact", sans-serif; letter-spacing: 0.01em; text-transform: uppercase; transition: opacity 100ms linear; white-space: nowrap; }
+  .orbit-tilt { position: absolute; left: -12%; right: -12%; top: 50%; translate: 0 -50%; rotate: -2.75deg; opacity: 0; transition: opacity 600ms linear; }
+  .orbit-track { display: flex; width: max-content; animation: orbit-roll 2.4s linear infinite; animation-play-state: paused; will-change: transform; }
+  .orbit-g { display: flex; align-items: center; gap: 0.34em; padding-right: 0.34em; font: 400 10.5cqi/1 "Anton", "Impact", sans-serif; text-transform: uppercase; white-space: nowrap; }
+  .orbit-g i { font-style: normal; color: var(--lime); font-size: 0.8em; }
+  @keyframes orbit-roll { from { transform: translateX(-25%); } to { transform: translateX(-50%); } }
+  .orbit:hover .orbit-rest, .orbit:focus .orbit-rest, .orbit.is-on .orbit-rest { opacity: 0; }
+  .orbit:hover .orbit-tilt, .orbit:focus .orbit-tilt, .orbit.is-on .orbit-tilt { opacity: 1; }
+  .orbit:hover .orbit-track, .orbit:focus .orbit-track, .orbit.is-on .orbit-track { animation-play-state: running; }
+  .profile.is-paused .orbit-track { animation-play-state: paused !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* entrance */
+  .js .pf-reveal { opacity: 0; translate: 0 28px; transition: opacity .9s var(--ease), translate .9s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+  .js .pf-art { opacity: 0; scale: .94; transition: opacity 1.4s var(--ease), scale 1.4s var(--ease); }
+  .profile.is-in .pf-reveal { opacity: 1; translate: 0 0; }
+  .profile.is-in .pf-art { opacity: 1; scale: 1; }
+
+  /* projects index (was the hero in E) */
+  .pindex { padding: clamp(72px, 9vw, 128px) 0 clamp(48px, 6vw, 80px); }
+  .pindex h2 { font: 900 clamp(34px, 4.4vw, 68px)/0.98 var(--display); letter-spacing: -0.04em; max-width: 18ch; }
+  .pindex h2 span { color: var(--muted); }
+  .pindex .index { margin-top: 40px; }
+
+  @media (max-width: 700px) {
+    .pf-art { width: 70cqi; right: -24cqi; top: 12%; translate: 0 0; opacity: .35 !important; }
+    .pf-main { max-width: none; }
+    .pf-big { font-size: 22cqi; }
+    .pf-serif { font-size: 10.5cqi; }
+    .pf-facts { grid-template-columns: minmax(0, 1fr); max-width: none; }
+    .pf-facts li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgba(23, 76, 60, 0.15); }
+    .pf-facts li { padding: 10px 0; }
+    .orbit { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-track { animation: none; transform: translateX(-25%); }
+    .orbit-rest, .orbit-tilt { transition: none; }
+    .js .pf-reveal, .js .pf-art { opacity: 1; translate: none; scale: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="#top" class="brand">valen.cmz</a>
+    <div class="nav-r">
+      <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#lab">Lab</a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PROFILE: who I am, with the looping CTA -->
+<header class="profile" id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="orbit-blob" clipPathUnits="objectBoundingBox"><path d="M0.045,0.36 C0.07,0.1 0.24,0.03 0.42,0.05 C0.6,0.07 0.8,0.0 0.93,0.12 C1.0,0.2 1.0,0.62 0.965,0.8 C0.93,0.97 0.72,0.99 0.55,0.96 C0.38,0.93 0.2,1.0 0.08,0.92 C-0.01,0.84 0.02,0.56 0.045,0.36 Z"/></clipPath></defs></svg>
+  <div class="pf-court">
+    <p class="pf-top pf-reveal"><span class="es">TANDIL, ARGENTINA / TRABAJO EN REMOTO</span><span class="en">TANDIL, ARGENTINA / WORKING REMOTELY</span></p>
+    <svg class="pf-art" viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="300" cy="300" r="290" stroke-width="2"/>
+      <circle cx="300" cy="300" r="268" stroke-width="1"/><circle cx="300" cy="300" r="246" stroke-width="1"/><circle cx="300" cy="300" r="226" stroke-width="1"/>
+      <circle cx="300" cy="300" r="204" stroke-width="1"/><circle cx="300" cy="300" r="186" stroke-width="1"/><circle cx="300" cy="300" r="166" stroke-width="1"/>
+      <circle cx="300" cy="300" r="148" stroke-width="1"/><circle cx="300" cy="300" r="130" stroke-width="1"/>
+      <circle cx="300" cy="300" r="96" stroke-width="2"/>
+      <circle cx="300" cy="300" r="10" stroke-width="2"/>
+      <path d="M240 236 A 96 96 0 0 1 364 236" stroke-width="1"/>
+      <path d="M120 120 A 255 255 0 0 1 300 45" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <div class="pf-main">
+      <h1 class="pf-title"><span class="pf-big pf-reveal" style="--d:1">Valentín</span><span class="pf-serif pf-reveal" style="--d:2">Caminos Martínez</span></h1>
+      <p class="pf-lead pf-reveal es" style="--d:3">Desarrollador full stack: Java, Spring Boot, React y agentes de IA. Me gusta entender cómo trabaja el cliente antes de escribir una línea de código.</p>
+      <p class="pf-lead pf-reveal en" style="--d:3">Full stack developer: Java, Spring Boot, React and AI agents. I like understanding how the client works before writing a line of code.</p>
+      <ul class="pf-facts pf-reveal" style="--d:4">
+        <li><span class="k"><span class="es">Hoy</span><span class="en">Now</span></span><span class="es">Freelance y cofundador de Strix Booking</span><span class="en">Freelance and co-founder of Strix Booking</span></li>
+        <li><span class="k"><span class="es">Estudié</span><span class="en">Studied</span></span>TUDAI · UNICEN</li>
+        <li><span class="k"><span class="es">Fuera del código</span><span class="en">Off the clock</span></span><span class="es">Música, videojuegos y correr</span><span class="en">Music, video games and running</span></li>
+      </ul>
+      <div class="pf-cta pf-reveal" style="--d:5">
+        <a class="orbit" href="mailto:caminosmartinezvalentin@gmail.com">
+          <span class="sr"><span class="es">Escribime por email</span><span class="en">Email me</span></span>
+          <span class="orbit-blob" aria-hidden="true">
+            <span class="orbit-rest"><span class="es">Escribime ↗</span><span class="en">Let's talk ↗</span></span>
+            <span class="orbit-tilt"><span class="orbit-track"><span class="orbit-g"><span class="es">Escribime</span><span class="en">Let's talk</span><i>★</i><span class="es">Escribime</span><span class="en">Let's talk</span><i>★</i></span><span class="orbit-g"><span class="es">Escribime</span><span class="en">Let's talk</span><i>★</i><span class="es">Escribime</span><span class="en">Let's talk</span><i>★</i></span><span class="orbit-g"><span class="es">Escribime</span><span class="en">Let's talk</span><i>★</i><span class="es">Escribime</span><span class="en">Let's talk</span><i>★</i></span><span class="orbit-g"><span class="es">Escribime</span><span class="en">Let's talk</span><i>★</i><span class="es">Escribime</span><span class="en">Let's talk</span><i>★</i></span></span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROJECTS INDEX -->
+<section class="pindex" id="proyectos">
+  <div class="wrap">
+    <h2 class="es">Cuatro proyectos, <span>contados por el problema que resolvieron.</span></h2>
+    <h2 class="en">Four projects, <span>told by the problem they solved.</span></h2>
+    <ul class="index">
+      <li><a href="#case-salas"><span class="dot" aria-hidden="true"></span><b><span class="es">Gestión de salas</span><span class="en">Barn management</span></b><span class="pr es">Un campo con 13.000 animales controlados en planillas</span><span class="pr en">A farm tracking 13,000 animals in spreadsheets</span><span class="go mono">2025 ↓</span></a></li>
+      <li><a href="#case-cga"><span class="dot" aria-hidden="true"></span><b>Estudio CGA</b><span class="pr es">Reclamos legales con mucho ida y vuelta manual</span><span class="pr en">Legal claims with endless manual back-and-forth</span><span class="go mono">2025 ↓</span></a></li>
+      <li><a href="#case-strix"><span class="dot" aria-hidden="true"></span><b>Strix Booking</b><span class="pr es">Turnos para negocios con varias sucursales</span><span class="pr en">Bookings for multi-branch businesses</span><span class="go mono">2026 ↓</span></a></li>
+      <li><a href="#case-genio"><span class="dot" aria-hidden="true"></span><b>Genio Contable</b><span class="pr es">Agentes de IA que tenían que terminar siempre</span><span class="pr en">AI agents that had to always finish</span><span class="go mono">2024 ↓</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CASE 1 -->
+<section class="case" id="case-salas" data-c="salas" aria-labelledby="t-salas">
+  <div class="case-head"><div class="wrap">
+    <div class="case-title"><span class="n">01</span><h2 id="t-salas"><span class="es">Gestión de salas</span><span class="en">Barn management</span></h2><span class="meta mono"><span class="es">Freelance · único desarrollador · 2025</span><span class="en">Freelance · sole developer · 2025</span></span></div>
+    <ol class="steps"></ol>
+  </div></div>
+  <div class="case-track">
+    <div class="ch" data-step="problema">
+      <div>
+        <span class="ch-label"><i>1</i><span class="es">El problema</span><span class="en">The problem</span></span>
+        <h3 class="es">12 salas y más de 13.000 animales, todo en planillas.</h3>
+        <h3 class="en">12 barns and 13,000+ animals, all in spreadsheets.</h3>
+        <ul class="points">
+          <li class="es">El stock de cada sala se cargaba a mano y era fácil olvidarse de actualizarlo.</li><li class="en">Each barn's stock was entered by hand and easy to forget.</li>
+          <li class="es">Los tratamientos pendientes y los medicamentos se seguían por separado.</li><li class="en">Pending treatments and medicine were tracked separately.</li>
+          <li class="es">Cada informe se armaba a mano.</li><li class="en">Every report was put together by hand.</li>
+        </ul>
+      </div>
+      <div class="vis before" aria-hidden="true">
+        <div class="sheet">
+          <span class="h">Sala</span><span class="h">Stock</span><span class="h">Trat.</span><span class="h">Med.</span><span class="h">Act.</span>
+          <span>Sala 1</span><span>102</span><span>?</span><span>ver hoja 3</span><span>lun</span>
+          <span>Sala 2</span><span class="x">—</span><span>2 pend.</span><span>?</span><span class="x">hace 4 días</span>
+          <span>Sala 3</span><span>36</span><span class="x">olvidado</span><span>ver hoja 5</span><span>mar</span>
+          <span>Sala 4</span><span class="x">—</span><span>?</span><span>?</span><span class="x">sin dato</span>
+        </div>
+        <span class="mono" style="color:var(--muted)"><span class="es">Ilustración del antes</span><span class="en">Illustration of the before</span></span>
+        <span class="note es">Antes: planillas sueltas.</span><span class="note en">Before: scattered spreadsheets.</span>
+      </div>
+    </div>
+    <div class="ch" data-step="solucion">
+      <div>
+        <span class="ch-label"><i>2</i><span class="es">Qué construí</span><span class="en">What I built</span></span>
+        <h3 class="es">Un sistema web con un semáforo por sala.</h3>
+        <h3 class="en">A web system with a status light per barn.</h3>
+        <ul class="points">
+          <li class="es">Stock de animales por sala, en tiempo real.</li><li class="en">Live animal stock per barn.</li>
+          <li class="es">Inventario de medicamentos y tratamientos pendientes.</li><li class="en">Medicine inventory and pending treatments.</li>
+          <li class="es">Alertas cuando una sala no se actualiza: al día, 2 días, 3 días.</li><li class="en">Alerts when a barn isn't updated: on time, 2 days, 3 days.</li>
+          <li class="es">Dashboards con indicadores.</li><li class="en">Dashboards with indicators.</li>
+        </ul>
+      </div>
+      <div class="vis"><img src="img/salas.jpg" width="1280" height="720" alt="Panel general de Gestión de salas con el semáforo por sala" loading="lazy" style="object-position: 50% 80%" /><span class="cap mono"><span class="es">Datos de ejemplo</span><span class="en">Sample data</span></span></div>
+    </div>
+    <div class="ch" data-step="como">
+      <div>
+        <span class="ch-label"><i>3</i><span class="es">Cómo</span><span class="en">How</span></span>
+        <h3 class="es">De punta a punta, solo.</h3>
+        <h3 class="en">End to end, on my own.</h3>
+        <p class="es">Modelé los datos, hice la API, la interfaz y el deploy. Los cambios de base se versionan con migraciones y el sistema corre en contenedores detrás de nginx.</p>
+        <p class="en">I modelled the data and built the API, the interface and the deploy. Database changes are versioned with migrations and it runs in containers behind nginx.</p>
+      </div>
+      <div class="vis arch">
+        <div class="row"><span class="mono">Frontend</span><b>React · Next.js</b></div>
+        <div class="row"><span class="mono">Backend</span><b>Java · Spring Boot <span class="es">(en capas)</span><span class="en">(layered)</span></b></div>
+        <div class="row"><span class="mono"><span class="es">Datos</span><span class="en">Data</span></span><b>PostgreSQL · Flyway</b></div>
+        <div class="row"><span class="mono">Deploy</span><b>Docker · nginx · CI</b></div>
+      </div>
+    </div>
+    <div class="ch" data-step="resultado">
+      <div>
+        <span class="ch-label"><i>4</i><span class="es">Resultado</span><span class="en">Result</span></span>
+        <h3 class="es">Los informes ya no se hacen a mano.</h3>
+        <h3 class="en">Reports are no longer made by hand.</h3>
+        <p class="es">Reportes PDF y Excel automáticos. El sistema está en producción y en soporte, y ahora estoy sumando un módulo para la planta de alimento: tareas desde una tablet e informe semanal por email.</p>
+        <p class="en">Automatic PDF and Excel reports. It's in production and in support, and I'm now adding a feed-mill module: tasks from a tablet and a weekly email report.</p>
+        <div class="links"><a class="btn" href="https://www.youtube.com/watch?v=rYUH2OcRMlk" target="_blank" rel="noopener"><span class="es">Ver la demo</span><span class="en">Watch the demo</span> ↗</a><a class="btn ghost" href="https://gestionsalas.cloud/" target="_blank" rel="noopener">gestionsalas.cloud ↗</a></div>
+      </div>
+      <div class="vis facts">
+        <div><b>13.000+</b><span class="es">animales en el sistema</span><span class="en">animals in the system</span></div>
+        <div><b>12</b><span class="es">salas con alertas</span><span class="en">barns with alerts</span></div>
+        <div><b>PDF · XLS</b><span class="es">reportes automáticos</span><span class="en">automatic reports</span></div>
+        <div><b>1</b><span class="es">desarrollador: yo</span><span class="en">developer: me</span></div>
+      </div>
+    </div>
+  </div>
+  <span class="case-hint mono" aria-hidden="true"><span class="es">seguí scrolleando →</span><span class="en">keep scrolling →</span></span>
+</section>
+
+<!-- CASE 2 -->
+<section class="case" id="case-cga" data-c="cga" aria-labelledby="t-cga">
+  <div class="case-head"><div class="wrap">
+    <div class="case-title"><span class="n">02</span><h2 id="t-cga">Estudio CGA</h2><span class="meta mono"><span class="es">Freelance · estudio de reclamos legales · 2025</span><span class="en">Freelance · legal claims firm · 2025</span></span></div>
+    <ol class="steps"></ol>
+  </div></div>
+  <div class="case-track">
+    <div class="ch" data-step="problema">
+      <div>
+        <span class="ch-label"><i>1</i><span class="es">El problema</span><span class="en">The problem</span></span>
+        <h3 class="es">Reclamos por vuelos con mucho ida y vuelta.</h3>
+        <h3 class="en">Flight claims with endless back-and-forth.</h3>
+        <ul class="points">
+          <li class="es">Casos, documentos y estados se manejaban a mano.</li><li class="en">Cases, documents and statuses were handled by hand.</li>
+          <li class="es">Avisar a cada persona de un cambio llevaba tiempo del equipo.</li><li class="en">Notifying each person of a change took the team's time.</li>
+          <li class="es">Administradores, asociados, brokers y clientes necesitaban ver cosas distintas.</li><li class="en">Admins, associates, brokers and clients needed to see different things.</li>
+        </ul>
+      </div>
+      <div class="vis arch" aria-hidden="true">
+        <div class="row"><span class="mono">Admin</span><b><span class="es">ve todo</span><span class="en">sees everything</span></b></div>
+        <div class="row"><span class="mono"><span class="es">Asociado</span><span class="en">Associate</span></span><b><span class="es">sus casos</span><span class="en">their cases</span></b></div>
+        <div class="row"><span class="mono">Broker</span><b><span class="es">sus clientes</span><span class="en">their clients</span></b></div>
+        <div class="row"><span class="mono"><span class="es">Cliente</span><span class="en">Client</span></span><b><span class="es">su reclamo</span><span class="en">their claim</span></b></div>
+      </div>
+    </div>
+    <div class="ch" data-step="solucion">
+      <div>
+        <span class="ch-label"><i>2</i><span class="es">Qué construí</span><span class="en">What I built</span></span>
+        <h3 class="es">Un sistema donde cada perfil tiene su panel.</h3>
+        <h3 class="en">A system where each role has its own panel.</h3>
+        <ul class="points">
+          <li class="es">Gestión de casos, documentos y estados.</li><li class="en">Case, document and status management.</li>
+          <li class="es">Avisos automáticos por email en cada cambio.</li><li class="en">Automatic email notices on every change.</li>
+          <li class="es">Permisos por rol: cada uno accede solo a lo suyo.</li><li class="en">Role permissions: each one only sees their own.</li>
+          <li class="es">Además, el sitio institucional del estudio.</li><li class="en">Plus the firm's public website.</li>
+        </ul>
+      </div>
+      <div class="vis"><img src="img/cga.jpg" width="1280" height="720" alt="Inicio de sesión del sistema de Estudio CGA" loading="lazy" style="object-position: 92% 50%" /></div>
+    </div>
+    <div class="ch" data-step="como">
+      <div>
+        <span class="ch-label"><i>3</i><span class="es">Cómo</span><span class="en">How</span></span>
+        <h3 class="es">Seguridad por roles desde el backend.</h3>
+        <h3 class="en">Role-based security from the backend.</h3>
+        <p class="es">La API valida cada pedido con JWT y el rol del usuario, así un cliente nunca puede ver un caso que no es suyo, aunque lo intente desde afuera de la interfaz.</p>
+        <p class="en">The API checks every request with JWT and the user's role, so a client can never see a case that isn't theirs, even from outside the interface.</p>
+      </div>
+      <div class="vis arch">
+        <div class="row"><span class="mono">Frontend</span><b>React · TypeScript</b></div>
+        <div class="row"><span class="mono">Backend</span><b>Java · Spring Boot · JWT</b></div>
+        <div class="row"><span class="mono"><span class="es">Datos</span><span class="en">Data</span></span><b>PostgreSQL</b></div>
+        <div class="row"><span class="mono">Deploy</span><b>Docker</b></div>
+      </div>
+    </div>
+    <div class="ch" data-step="resultado">
+      <div>
+        <span class="ch-label"><i>4</i><span class="es">Resultado</span><span class="en">Result</span></span>
+        <h3 class="es">Menos ida y vuelta para el equipo.</h3>
+        <h3 class="en">Less back-and-forth for the team.</h3>
+        <p class="es">Los avisos salen solos y cada persona entra a ver el estado de lo suyo, en vez de preguntar.</p>
+        <p class="en">Notices go out on their own and each person checks the status of their own work instead of asking.</p>
+        <div class="links"><a class="btn" href="https://youtu.be/zxMMSZWPzDI" target="_blank" rel="noopener"><span class="es">Ver la demo</span><span class="en">Watch the demo</span> ↗</a><a class="btn ghost" href="https://estudiocga.ar/" target="_blank" rel="noopener">estudiocga.ar ↗</a></div>
+      </div>
+      <div class="vis facts">
+        <div><b>4</b><span class="es">perfiles, cada uno con su panel</span><span class="en">roles, each with a panel</span></div>
+        <div><b>@</b><span class="es">avisos automáticos por email</span><span class="en">automatic email notices</span></div>
+        <div><b>2</b><span class="es">entregas: sistema y sitio</span><span class="en">deliverables: system and site</span></div>
+        <div><b>JWT</b><span class="es">permisos por rol</span><span class="en">role permissions</span></div>
+      </div>
+    </div>
+  </div>
+  <span class="case-hint mono" aria-hidden="true"><span class="es">seguí scrolleando →</span><span class="en">keep scrolling →</span></span>
+</section>
+
+<!-- CASE 3 -->
+<section class="case" id="case-strix" data-c="strix" aria-labelledby="t-strix">
+  <div class="case-head"><div class="wrap">
+    <div class="case-title"><span class="n">03</span><h2 id="t-strix">Strix Booking</h2><span class="meta mono"><span class="es">Cofundador · SaaS propio · 2026</span><span class="en">Co-founder · own SaaS · 2026</span></span></div>
+    <ol class="steps"></ol>
+  </div></div>
+  <div class="case-track">
+    <div class="ch" data-step="problema">
+      <div>
+        <span class="ch-label"><i>1</i><span class="es">El problema</span><span class="en">The problem</span></span>
+        <h3 class="es">Un negocio, varias sucursales, una sola agenda.</h3>
+        <h3 class="en">One business, many branches, one calendar.</h3>
+        <ul class="points">
+          <li class="es">Cada sede tiene su propia disponibilidad.</li><li class="en">Each location has its own availability.</li>
+          <li class="es">Los clientes quieren reservar online, sin crear otra cuenta más.</li><li class="en">Clients want to book online without yet another account.</li>
+          <li class="es">El negocio necesita pagar según lo que usa.</li><li class="en">The business needs to pay for what it uses.</li>
+        </ul>
+      </div>
+      <div class="vis arch" aria-hidden="true">
+        <div class="row"><span class="mono"><span class="es">Sede Centro</span><span class="en">Downtown</span></span><b>09:00 · 10:30 · 12:00</b></div>
+        <div class="row"><span class="mono"><span class="es">Sede Norte</span><span class="en">North</span></span><b>09:30 · 11:00</b></div>
+        <div class="row"><span class="mono"><span class="es">Sede Sur</span><span class="en">South</span></span><b>10:00 · 14:00 · 16:30</b></div>
+        <span class="mono" style="color:#8a8984"><span class="es">Ejemplo ilustrativo</span><span class="en">Illustrative example</span></span>
+      </div>
+    </div>
+    <div class="ch" data-step="solucion">
+      <div>
+        <span class="ch-label"><i>2</i><span class="es">Qué estoy construyendo</span><span class="en">What I'm building</span></span>
+        <h3 class="es">Turnos online, sede por sede.</h3>
+        <h3 class="en">Online bookings, branch by branch.</h3>
+        <ul class="points">
+          <li class="es">Agenda y disponibilidad por sucursal.</li><li class="en">Calendar and availability per branch.</li>
+          <li class="es">Reservas de clientes con login social.</li><li class="en">Client bookings with social login.</li>
+          <li class="es">Planes de suscripción para el negocio.</li><li class="en">Subscription plans for the business.</li>
+        </ul>
+      </div>
+      <div class="vis facts">
+        <div><b><span class="es">Sedes</span><span class="en">Branches</span></b><span class="es">agenda propia en cada una</span><span class="en">own calendar for each</span></div>
+        <div><b>Login</b><span class="es">social, con Auth0</span><span class="en">social, via Auth0</span></div>
+        <div><b><span class="es">Planes</span><span class="en">Plans</span></b><span class="es">de suscripción</span><span class="en">subscriptions</span></div>
+        <div><b>SaaS</b><span class="es">propio, con un socio</span><span class="en">my own, with a partner</span></div>
+      </div>
+    </div>
+    <div class="ch" data-step="como">
+      <div>
+        <span class="ch-label"><i>3</i><span class="es">Cómo</span><span class="en">How</span></span>
+        <h3 class="es">Pensado para muchos negocios desde el día uno.</h3>
+        <h3 class="en">Built for many businesses from day one.</h3>
+        <p class="es">Arquitectura hexagonal y multi-tenant: cada negocio tiene sus datos separados y la lógica no depende del framework, así puedo cambiar piezas sin romper el resto.</p>
+        <p class="en">Hexagonal, multi-tenant architecture: each business has its data kept apart and the logic doesn't depend on the framework, so I can swap pieces without breaking the rest.</p>
+      </div>
+      <div class="vis arch">
+        <div class="row"><span class="mono">Frontend</span><b>React 19 · TypeScript</b></div>
+        <div class="row"><span class="mono">Backend</span><b>Java 21 · Spring Boot 4</b></div>
+        <div class="row"><span class="mono"><span class="es">Datos</span><span class="en">Data</span></span><b>PostgreSQL · Redis</b></div>
+        <div class="row"><span class="mono">Auth · Deploy</span><b>Auth0 · Docker</b></div>
+      </div>
+    </div>
+    <div class="ch" data-step="resultado">
+      <div>
+        <span class="ch-label"><i>4</i><span class="es">Estado</span><span class="en">Status</span></span>
+        <h3 class="es">Preparándolo para salir a la venta.</h3>
+        <h3 class="en">Getting it ready to launch.</h3>
+        <p class="es">Lo desarrollo de punta a punta junto a mi socio. Cuando tenga capturas, este panel muestra la app real.</p>
+        <p class="en">I'm building it end to end with my partner. Once there are screenshots, this panel shows the real app.</p>
+        <span class="status"><i aria-hidden="true"></i><span class="es">En desarrollo</span><span class="en">In progress</span></span>
+      </div>
+      <div class="vis" style="display:grid; place-items:center; background: var(--c);"><span style="font: 900 clamp(48px, 6vw, 96px)/0.9 var(--display); letter-spacing:-0.04em;"><span class="es">Pronto.</span><span class="en">Soon.</span></span></div>
+    </div>
+  </div>
+  <span class="case-hint mono" aria-hidden="true"><span class="es">seguí scrolleando →</span><span class="en">keep scrolling →</span></span>
+</section>
+
+<!-- CASE 4 -->
+<section class="case" id="case-genio" data-c="genio" aria-labelledby="t-genio">
+  <div class="case-head"><div class="wrap">
+    <div class="case-title"><span class="n">04</span><h2 id="t-genio">Genio Contable</h2><span class="meta mono"><span class="es">Backend · Productoria, startup de IA · 2024 a 2025</span><span class="en">Backend · Productoria, AI startup · 2024 to 2025</span></span></div>
+    <ol class="steps"></ol>
+  </div></div>
+  <div class="case-track">
+    <div class="ch" data-step="problema">
+      <div>
+        <span class="ch-label"><i>1</i><span class="es">El problema</span><span class="en">The problem</span></span>
+        <h3 class="es">Tareas de IA largas que no podían quedar a medias.</h3>
+        <h3 class="en">Long AI tasks that couldn't be left half done.</h3>
+        <ul class="points">
+          <li class="es">Los usuarios hacían consultas que había que responder bien.</li><li class="en">Users asked questions that needed good answers.</li>
+          <li class="es">Algunas tareas de los agentes llevaban varios pasos y podían fallar en el medio.</li><li class="en">Some agent tasks took several steps and could fail halfway.</li>
+        </ul>
+      </div>
+      <div class="vis arch" aria-hidden="true">
+        <div class="row"><span class="mono">paso 1</span><b>plan ✓</b></div>
+        <div class="row"><span class="mono">paso 2</span><b>tool ✓</b></div>
+        <div class="row"><span class="mono">paso 3</span><b style="color:#ff8a7a">error ✕</b></div>
+        <div class="row"><span class="mono">paso 4</span><b style="opacity:.4">…</b></div>
+      </div>
+    </div>
+    <div class="ch" data-step="solucion">
+      <div>
+        <span class="ch-label"><i>2</i><span class="es">Qué construí</span><span class="en">What I built</span></span>
+        <h3 class="es">Un chatbot y flujos de agentes que se reintentan solos.</h3>
+        <h3 class="en">A chatbot and agent workflows that retry on their own.</h3>
+        <ul class="points">
+          <li class="es">Chatbot de IA para responder consultas de usuarios.</li><li class="en">An AI chatbot to answer user questions.</li>
+          <li class="es">Flujos de agentes orquestados con Temporal: si un paso falla, se reintenta sin perder lo hecho.</li><li class="en">Agent workflows orchestrated with Temporal: if a step fails, it retries without losing progress.</li>
+        </ul>
+      </div>
+      <div class="vis arch" aria-hidden="true">
+        <div class="row"><span class="mono">paso 1</span><b>plan ✓</b></div>
+        <div class="row"><span class="mono">paso 2</span><b>tool ✓</b></div>
+        <div class="row"><span class="mono">paso 3</span><b>retry 1/3 → ✓</b></div>
+        <div class="row"><span class="mono">paso 4</span><b>answer ✓</b></div>
+      </div>
+    </div>
+    <div class="ch" data-step="como">
+      <div>
+        <span class="ch-label"><i>3</i><span class="es">Cómo</span><span class="en">How</span></span>
+        <h3 class="es">Python, agentes tipados y arquitectura hexagonal.</h3>
+        <h3 class="en">Python, typed agents and hexagonal architecture.</h3>
+        <p class="es">Pydantic AI para definir los agentes con datos validados y Temporal para que cada flujo sea durable.</p>
+        <p class="en">Pydantic AI to define agents with validated data, and Temporal to make every workflow durable.</p>
+      </div>
+      <div class="vis arch">
+        <div class="row"><span class="mono"><span class="es">Agentes</span><span class="en">Agents</span></span><b>Python · Pydantic AI</b></div>
+        <div class="row"><span class="mono"><span class="es">Orquestación</span><span class="en">Orchestration</span></span><b>Temporal.io</b></div>
+        <div class="row"><span class="mono"><span class="es">Arquitectura</span><span class="en">Architecture</span></span><b><span class="es">Hexagonal</span><span class="en">Hexagonal</span></b></div>
+        <div class="row"><span class="mono">Frontend</span><b>Next.js · TypeScript</b></div>
+      </div>
+    </div>
+    <div class="ch" data-step="resultado">
+      <div>
+        <span class="ch-label"><i>4</i><span class="es">Resultado</span><span class="en">Result</span></span>
+        <h3 class="es">Las tareas largas se completan de forma confiable.</h3>
+        <h3 class="en">Long tasks complete reliably.</h3>
+        <p class="es">Y para mí, el comienzo en AI engineering, que hoy es lo que más estoy estudiando.</p>
+        <p class="en">And for me, the start of AI engineering, which is what I'm studying most today.</p>
+      </div>
+      <div class="vis" style="display:grid; place-items:center; background: var(--c);"><span style="font: 900 clamp(48px, 6vw, 96px)/0.9 var(--display); letter-spacing:-0.04em;">✓ done</span></div>
+    </div>
+  </div>
+  <span class="case-hint mono" aria-hidden="true"><span class="es">seguí scrolleando →</span><span class="en">keep scrolling →</span></span>
+</section>
+
+<!-- LAB -->
+<section class="after" id="lab">
+  <div class="wrap after-grid">
+    <div>
+      <h2>Lab</h2>
+      <p class="about-p es">Cosas que hice para aprender algo nuevo.</p>
+      <p class="about-p en">Things I built to learn something new.</p>
+    </div>
+    <div>
+      <ul class="lab">
+        <li><a href="https://github.com/ValenCMz/chat_cohereAi_react" target="_blank" rel="noopener"><b>Cohere chat</b><span class="es">Mi primer chatbot con un LLM</span><span class="en">My first LLM chatbot</span><span class="mono">↗</span></a></li>
+        <li><a href="https://github.com/ValenCMz/RandomMovie" target="_blank" rel="noopener"><b>Discord Movie Bot</b><span class="es">Películas al azar en Discord</span><span class="en">Random movies on Discord</span><span class="mono">↗</span></a></li>
+        <li><a href="https://github.com/ValenCMz/programacion3_2023/tree/main/programacion3/Tpe_segundaEntrega" target="_blank" rel="noopener"><b><span class="es">Rutas con grafos</span><span class="en">Graph routing</span></b><span>Greedy & backtracking</span><span class="mono">↗</span></a></li>
+        <li><a href="https://igrivas.github.io/Entregable_Interfaces/TP3/4EnLinea.html" target="_blank" rel="noopener"><b><span class="es">4 en línea</span><span class="en">Connect four</span></b><span>Canvas + Figma</span><span class="mono">↗</span></a></li>
+        <li><a href="https://valencmz.github.io/weather-app-react/" target="_blank" rel="noopener"><b>Weather App</b><span class="es">Clima en tiempo real</span><span class="en">Live weather</span><span class="mono">↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2 class="es">¿Qué problema hay que resolver?</h2>
+    <h2 class="en">What problem needs solving?</h2>
+    <a class="mail" href="mailto:caminosmartinezvalentin@gmail.com">caminosmartinezvalentin@gmail.com</a>
+    <div class="links">
+      <a class="btn" href="cv-valentin-caminos-martinez.pdf" download><span class="es">Descargar CV</span><span class="en">Download CV</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot mono"><span>© 2026 Valentín Caminos Martínez</span><span>Tandil, Argentina</span></div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STEP = { problema: { es: 'Problema', en: 'Problem' }, solucion: { es: 'Solución', en: 'Solution' }, como: { es: 'Cómo', en: 'How' }, resultado: { es: 'Resultado', en: 'Result' } };
+
+  /* build each case's stepper from its chapters */
+  document.querySelectorAll('.case').forEach((c) => {
+    const ol = c.querySelector('.steps');
+    c.querySelectorAll('.ch').forEach((ch, i) => {
+      const key = ch.dataset.step;
+      const label = c.id === 'case-strix' && key === 'resultado' ? { es: 'Estado', en: 'Status' } : STEP[key];
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" data-i="${i}"><span class="mono">0${i + 1}</span><span class="es">${label.es}</span><span class="en">${label.en}</span></button>`;
+      ol.appendChild(li);
+    });
+  });
+
+  function setLang(l) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'es').startsWith('en') ? 'en' : 'es'));
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  const go = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.2 }) : window.scrollTo({ top: y }));
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+    e.preventDefault(); go(el.getBoundingClientRect().top + window.scrollY);
+  }));
+
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 961px)', () => {
+    document.querySelectorAll('.case').forEach((c) => {
+      const track = c.querySelector('.case-track');
+      const chs = [...track.children];
+      const btns = [...c.querySelectorAll('.steps button')];
+      const dist = () => track.scrollWidth - window.innerWidth;
+      const setOn = (i) => btns.forEach((b, k) => b.classList.toggle('is-on', k === i));
+      setOn(0);
+      const tween = gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: {
+          trigger: c, pin: true, scrub: reduce ? true : 0.8, invalidateOnRefresh: true,
+          end: () => '+=' + dist(),
+          snap: reduce ? false : { snapTo: 1 / (chs.length - 1), duration: { min: 0.2, max: 0.5 }, delay: 0.1, ease: 'power2.out' },
+          onUpdate: (s) => setOn(Math.round(s.progress * (chs.length - 1))),
+        },
+      });
+      btns.forEach((b) => b.addEventListener('click', () => {
+        const st = tween.scrollTrigger;
+        go(st.start + (st.end - st.start) * (+b.dataset.i / (chs.length - 1)));
+      }));
+      if (!reduce) {
+        chs.forEach((ch) => {
+          const txt = ch.firstElementChild;
+          gsap.from(txt.children, { y: 30, opacity: 0, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: ch, containerAnimation: tween, start: 'left 80%', end: 'left 40%', scrub: true } });
+        });
+      }
+    });
+    return () => document.querySelectorAll('.case-track').forEach((t) => gsap.set(t, { clearProps: 'transform' }));
+  });
+})();
+
+/* PROFILE: entrance + ORBIT button (touch toggles, pauses offscreen / hidden) */
+(() => {
+  const profile = document.querySelector('.profile');
+  const orbit = profile.querySelector('.orbit');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = true;
+  const syncPause = () => profile.classList.toggle('is-paused', document.hidden || !visible);
+  const io = new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) profile.classList.add('is-in');
+    syncPause();
+  }, { threshold: 0.15 });
+  io.observe(profile);
+  if (reduce) profile.classList.add('is-in');
+  document.addEventListener('visibilitychange', syncPause);
+
+  // touch: first tap activates the strip, second tap follows the link; tapping elsewhere deactivates
+  let touchDown = false;
+  const onDown = (e) => { touchDown = e.pointerType === 'touch'; };
+  const onClick = (e) => {
+    if (!touchDown) return;
+    touchDown = false;
+    if (!orbit.classList.contains('is-on')) { e.preventDefault(); orbit.classList.add('is-on'); }
+  };
+  const onOutside = (e) => { if (!orbit.contains(e.target)) orbit.classList.remove('is-on'); };
+  const onKey = (e) => { if (e.key === 'Escape') { orbit.classList.remove('is-on'); orbit.blur(); } };
+  orbit.addEventListener('pointerdown', onDown);
+  orbit.addEventListener('click', onClick);
+  orbit.addEventListener('keydown', onKey);
+  document.addEventListener('pointerdown', onOutside);
+
+  addEventListener('pagehide', (e) => {
+    if (e.persisted) return;
+    io.disconnect();
+    document.removeEventListener('visibilitychange', syncPause);
+    document.removeEventListener('pointerdown', onOutside);
+    orbit.removeEventListener('pointerdown', onDown);
+    orbit.removeEventListener('click', onClick);
+    orbit.removeEventListener('keydown', onKey);
+  });
+})();
+</script>
+</body>
+</html>

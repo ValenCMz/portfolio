@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Narrative Index",
+  "theme": "solstice",
+  "axes": "light/high-contrast-serif/warm",
+  "hero": "Corridor",
+  "nav": "edge-aligned",
+  "footer": "index columns",
+  "imagery": "product capture + owner portrait",
+  "photos": [],
+  "entry": "prototype/index.html",
+  "sections": [
+   "hero",
+   "case split",
+   "road band",
+   "index",
+   "where split",
+   "marks",
+   "contact",
+   "footer"
+  ],
+  "signature": "cmz ear tag swinging over the headline",
+  "waived": [],
+  "prompt": "bilingual portfolio, agricultural technician turned full stack developer",
+  "date": "2026-11-22"
+ }
+]

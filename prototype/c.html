@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valen · Full stack developer</title>
+<meta name="description" content="Valentín Caminos Martínez: desarrollador full stack en Tandil. Proyectos, recorrido y contacto." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f3f2ee;
+    --tile: #ffffff;
+    --ink: #151515;
+    --ink-2: #55554f;
+    --muted: #8b8a83;
+    --line: rgba(21, 21, 21, 0.08);
+    --blue: #2b59ff;
+    --blue-ink: #ffffff;
+    --coral: #ff6a45;
+    --butter: #f6d25b;
+    --mint: #bfe6cf;
+    --lilac: #d9d2ff;
+    --dark: #151515;
+    --on-dark: #f3f2ee;
+    --on-dark-2: #a3a29b;
+    --radius: 22px;
+    --gap: 12px;
+    --sans: "Geist", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100svh; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  ::selection { background: var(--blue); color: var(--blue-ink); }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  html[data-lang="es"] .en, html[data-lang="en"] .es { display: none !important; }
+  .mono { font: 400 12px/1.4 var(--mono); }
+
+  /* top bar */
+  .bar { max-width: 1320px; margin: 0 auto; padding: 20px 20px 8px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 17px/1 var(--sans); letter-spacing: -0.02em; }
+  .mark i { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font: 600 13px/1 var(--mono); font-style: normal; }
+  .bar-r { display: flex; align-items: center; gap: 8px; }
+  .seg { display: inline-flex; background: var(--tile); border-radius: 999px; padding: 4px; box-shadow: 0 0 0 1px var(--line); }
+  .seg button { border: 0; background: none; padding: 7px 12px; border-radius: 999px; font: 500 12px/1 var(--mono); cursor: pointer; color: var(--ink-2); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .seg button:hover:not([aria-pressed="true"]) { color: var(--ink); }
+
+  /* grid */
+  .grid { max-width: 1320px; margin: 0 auto; padding: 8px 20px 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(180px, auto); grid-auto-flow: dense; gap: var(--gap); }
+  .tile { position: relative; background: var(--tile); border-radius: var(--radius); padding: 22px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: transform .5s var(--ease), box-shadow .3s; transform-style: preserve-3d; }
+  .tile.hoverable { cursor: pointer; }
+  .tile.hoverable:hover { box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(21,21,21,.25); }
+  .tile .k { color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tile h2, .tile h3 { letter-spacing: -0.03em; }
+  .w2 { grid-column: span 2; } .w3 { grid-column: span 3; } .w4 { grid-column: span 4; }
+  .h2 { grid-row: span 2; }
+  .tile.dark { background: var(--dark); color: var(--on-dark); }
+  .tile.dark .k { color: var(--on-dark-2); }
+  .tile.blue { background: var(--blue); color: var(--blue-ink); }
+  .tile.blue .k { color: rgba(255,255,255,.7); }
+  .tile.coral { background: var(--coral); }
+  .tile.butter { background: var(--butter); }
+  .tile.mint { background: var(--mint); }
+  .tile.lilac { background: var(--lilac); }
+  .tile.coral .k, .tile.butter .k, .tile.mint .k, .tile.lilac .k { color: rgba(21,21,21,.6); }
+  .open { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(21,21,21,.08); font-size: 15px; transition: transform .4s var(--ease), background-color .2s; flex-shrink: 0; }
+  .tile.dark .open, .tile.blue .open { background: rgba(255,255,255,.14); }
+  .tile.hoverable:hover .open { transform: rotate(-45deg); }
+
+  /* intro tile */
+  .intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; padding: 22px; }
+  .intro-txt { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--bg); width: max-content; font-size: 13px; color: var(--ink-2); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #23b26d; box-shadow: 0 0 0 3px rgba(35,178,109,.18); }
+  .intro h1 { font: 700 clamp(38px, 4.4vw, 64px)/0.95 var(--sans); letter-spacing: -0.045em; }
+  .intro h1 span { color: var(--muted); }
+  .intro p { color: var(--ink-2); font-size: 16px; max-width: 36ch; }
+  .intro-photo { border-radius: 16px; overflow: hidden; background: var(--bg); min-height: 260px; }
+  .intro-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .intro-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); font: 500 14px/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .2s var(--ease), background-color .2s; }
+  .btn:hover { background: var(--blue); }
+  .btn:active { transform: scale(.97); }
+  .btn.soft { background: var(--bg); color: var(--ink); }
+  .btn.soft:hover { background: var(--ink); color: var(--bg); }
+
+  /* clock */
+  .clock b { font: 600 clamp(40px, 4vw, 56px)/1 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .clock small { display: block; color: var(--on-dark-2); margin-top: 6px; font-size: 13px; }
+
+  /* now */
+  .now h3 { font: 700 26px/1.05 var(--sans); }
+  .now p { font-size: 14px; opacity: .85; margin-top: 6px; }
+  .prog { height: 6px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 0; background: var(--blue-ink); border-radius: 99px; transition: width 1.6s var(--ease); }
+
+  /* project tiles */
+  .proj h3 { font: 700 clamp(24px, 2.2vw, 32px)/1 var(--sans); }
+  .proj .sub { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+  .tile.dark.proj .sub, .tile.blue.proj .sub { color: inherit; opacity: .75; }
+  .proj-img { margin: 0 -22px -22px; height: 220px; overflow: hidden; border-top: 1px solid var(--line); }
+  .proj-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .tile.hoverable:hover .proj-img img { transform: scale(1.05); }
+  .mini-cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .mini-cal span { height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); font: 500 11px/30px var(--mono); text-align: center; }
+  .mini-cal span.on { background: var(--blue-ink); color: var(--blue); border-color: var(--blue-ink); }
+  .log { font: 400 12px/1.9 var(--mono); color: var(--on-dark-2); }
+  .log b { color: var(--butter); font-weight: 400; }
+  .big-num { font: 700 clamp(48px, 5vw, 72px)/0.9 var(--sans); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+
+  /* stack */
+  .stack-wrap { overflow: hidden; margin: 0 -22px; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .stack-row { display: flex; gap: 8px; width: max-content; animation: slide 28s linear infinite; }
+  .stack-row.rev { animation-direction: reverse; margin-top: 8px; }
+  .stack-row span { padding: 8px 14px; border-radius: 999px; background: var(--bg); font-size: 14px; white-space: nowrap; }
+  .stack-wrap:hover .stack-row { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* personal tiles */
+  .eq { display: flex; align-items: flex-end; gap: 4px; height: 40px; }
+  .eq i { width: 6px; height: 100%; background: var(--ink); border-radius: 2px; transform-origin: bottom; animation: eq 1s ease-in-out infinite alternate; }
+  .eq i:nth-child(2) { animation-delay: -.4s; } .eq i:nth-child(3) { animation-delay: -.7s; } .eq i:nth-child(4) { animation-delay: -.2s; } .eq i:nth-child(5) { animation-delay: -.55s; }
+  @keyframes eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+  .fill { display: inline-block; border: 1px dashed currentColor; border-radius: 8px; padding: 4px 8px; opacity: .7; font: 400 12px/1.4 var(--mono); }
+  .personal h3 { font: 700 22px/1.1 var(--sans); }
+  .pad { display: grid; grid-template-columns: repeat(3, 14px); grid-template-rows: repeat(3, 14px); gap: 2px; }
+  .pad i { background: var(--ink); border-radius: 3px; }
+  .pad i:nth-child(odd) { background: transparent; }
+  .run-line { height: 40px; width: 100%; }
+  .run-line path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset 1.8s var(--ease); }
+  .tile:hover .run-line path, .run-line.drawn path { stroke-dashoffset: 0; }
+
+  /* lab */
+  .lab ul { list-style: none; }
+  .lab a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; transition: padding .3s var(--ease), color .2s; }
+  .lab a:hover { color: var(--blue); padding-left: 6px; }
+  .lab a span:first-child { font-weight: 500; }
+
+  /* path */
+  .path ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; position: relative; }
+  .path ol::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: var(--line); }
+  .path li { position: relative; padding-top: 22px; }
+  .path li::before { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--tile); border: 2px solid var(--ink); }
+  .path li.now::before { background: var(--blue); border-color: var(--blue); }
+  .path li b { display: block; font-weight: 600; margin-top: 4px; }
+  .path li span { color: var(--ink-2); font-size: 13px; }
+
+  /* contact */
+  .contact h2 { font: 700 clamp(30px, 3.2vw, 46px)/1 var(--sans); letter-spacing: -0.04em; }
+  .copy { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 14px; border: 0; background: rgba(255,255,255,.1); color: var(--on-dark); cursor: pointer; font: 500 15px/1.2 var(--sans); text-align: left; transition: background-color .2s; }
+  .copy:hover { background: rgba(255,255,255,.18); }
+  .copy .mono { color: var(--butter); flex-shrink: 0; }
+  .contact .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .contact .btn { background: var(--on-dark); color: var(--dark); }
+  .contact .btn:hover { background: var(--butter); }
+  .contact .btn.soft { background: rgba(255,255,255,.1); color: var(--on-dark); }
+  .contact .btn.soft:hover { background: var(--on-dark); color: var(--dark); }
+
+  footer { max-width: 1320px; margin: 0 auto; padding: 0 20px 28px; display: flex; justify-content: space-between; color: var(--muted); gap: 12px; flex-wrap: wrap; }
+
+  /* drawer */
+  dialog.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(560px, 100%); max-width: 100%; border: 0; padding: 0; background: var(--tile); color: var(--ink); border-radius: var(--radius) 0 0 var(--radius); overflow: auto; }
+  dialog.drawer::backdrop { background: rgba(21,21,21,.35); backdrop-filter: blur(2px); }
+  dialog.drawer[open] { animation: in .5s var(--ease); }
+  @keyframes in { from { transform: translateX(40px); opacity: 0; } }
+  .d-inner { padding: 28px; display: grid; gap: 20px; }
+  .d-top { display: flex; justify-content: space-between; align-items: center; }
+  .x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--bg); cursor: pointer; font-size: 18px; }
+  .x:hover { background: var(--ink); color: var(--bg); }
+  .d-inner h2 { font: 700 40px/1 var(--sans); letter-spacing: -0.04em; }
+  .d-media { border-radius: 16px; overflow: hidden; background: var(--bg); }
+  .d-media img { width: 100%; }
+  .d-inner dl { display: grid; gap: 0; }
+  .d-inner dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .d-inner dt { color: var(--muted); font: 400 12px/1.6 var(--mono); }
+  .d-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .4s var(--ease); z-index: 30; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1060px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .w3, .w4 { grid-column: span 2; }
+    .path ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+    .path ol::before { display: none; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: minmax(0, 1fr); padding-inline: 12px; }
+    .bar { padding-inline: 12px; }
+    .w2, .w3, .w4 { grid-column: span 1; }
+    .h2 { grid-row: auto; }
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .intro-photo { order: -1; min-height: 0; aspect-ratio: 1 / 1; }
+    .path ol { grid-template-columns: minmax(0, 1fr); }
+    dialog.drawer { border-radius: var(--radius) var(--radius) 0 0; margin: auto 0 0; height: 88dvh; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack-row, .eq i { animation: none; }
+    .tile, .btn, .proj-img img, .open, .prog i, .run-line path, .lab a { transition: none; }
+    dialog.drawer[open] { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="#" aria-label="Valen, inicio"><i>cmz</i>valen</a>
+  <div class="bar-r">
+    <div class="seg" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="grid" id="grid">
+
+  <!-- intro -->
+  <section class="tile intro w2 h2" data-tile>
+    <div class="intro-txt">
+      <span class="status"><i aria-hidden="true"></i><span class="es">Disponible para proyectos</span><span class="en">Open to projects</span></span>
+      <div>
+        <h1>Valentín <span>Caminos Martínez</span></h1>
+        <p class="es" style="margin-top:14px">Desarrollador full stack en Tandil. Hago sistemas de gestión y productos SaaS con Java, Spring Boot y React.</p>
+        <p class="en" style="margin-top:14px">Full stack developer in Tandil. I build management systems and SaaS products with Java, Spring Boot and React.</p>
+      </div>
+      <div class="intro-actions">
+        <a class="btn" href="#contacto"><span class="es">Hablemos</span><span class="en">Let's talk</span> →</a>
+        <a class="btn soft" href="cv-valentin-caminos-martinez.pdf" download>CV ↓</a>
+      </div>
+    </div>
+    <div class="intro-photo"><img src="img/me.png" width="1024" height="1536" alt="Valentín Caminos Martínez" /></div>
+  </section>
+
+  <!-- clock -->
+  <section class="tile dark clock" data-tile>
+    <span class="k mono"><span>Tandil, AR</span><span>GMT-3</span></span>
+    <div><b id="clock">--:--</b><small id="clockNote"></small></div>
+  </section>
+
+  <!-- now -->
+  <section class="tile blue now hoverable" data-tile data-open="strix" tabindex="0" role="button" aria-label="Strix Booking">
+    <span class="k mono"><span><span class="es">Ahora</span><span class="en">Now</span></span><span class="open" aria-hidden="true">↗</span></span>
+    <div>
+      <h3>Strix Booking</h3>
+      <p class="es">Mi SaaS de turnos, rumbo a la venta.</p>
+      <p class="en">My booking SaaS, heading to launch.</p>
+    </div>
+    <span class="mono" style="opacity:.75">Java 21 · Spring Boot 4 · React 19</span>
+  </section>
+
+  <!-- gestion de salas -->
+  <section class="tile proj w2 hoverable" data-tile data-open="salas" tabindex="0" role="button" aria-label="Gestión de salas">
+    <div class="k mono"><span>Freelance · 2025</span><span class="open" aria-hidden="true">↗</span></div>
+    <div>
+      <h3><span class="es">Gestión de salas</span><span class="en">Barn management</span></h3>
+      <p class="sub es">De planillas a un sistema web para 12 salas.</p>
+      <p class="sub en">From spreadsheets to a web system for 12 barns.</p>
+    </div>
+    <div class="proj-img"><img src="img/salas.jpg" width="1280" height="720" alt="" style="object-position: 50% 70%" /></div>
+  </section>
+
+  <!-- number -->
+  <section class="tile butter" data-tile>
+    <span class="k mono"><span class="es">Animales en el sistema</span><span class="en">Animals in the system</span></span>
+    <span class="big-num" data-count="13000">13.000+</span>
+  </section>
+
+  <!-- music -->
+  <section class="tile mint personal" data-tile>
+    <span class="k mono"><span class="es">En loop</span><span class="en">On repeat</span><span class="eq" aria-hidden="true" style="height:22px"><i></i><i></i><i></i><i></i><i></i></span></span>
+    <div>
+      <h3 class="es">Música, siempre</h3><h3 class="en">Music, always</h3>
+      <span class="fill"><span class="es">tu canción del momento</span><span class="en">your song right now</span></span>
+    </div>
+  </section>
+
+  <!-- cga -->
+  <section class="tile proj dark hoverable" data-tile data-open="cga" tabindex="0" role="button" aria-label="Estudio CGA">
+    <div class="k mono"><span>Freelance · 2025</span><span class="open" aria-hidden="true">↗</span></div>
+    <div>
+      <h3>Estudio CGA</h3>
+      <p class="sub es">Casos, documentos y 4 perfiles.</p>
+      <p class="sub en">Cases, documents and 4 roles.</p>
+    </div>
+    <div class="log">
+      <div>admin · <b>OK</b></div><div><span class="es">asociado</span><span class="en">associate</span> · <b>OK</b></div><div>broker · <b>OK</b></div><div><span class="es">cliente</span><span class="en">client</span> · <b>OK</b></div>
+    </div>
+  </section>
+
+  <!-- stack -->
+  <section class="tile w2" data-tile>
+    <span class="k mono"><span>Stack</span><span class="es">pasá el mouse para frenar</span><span class="en">hover to pause</span></span>
+    <div class="stack-wrap">
+      <div class="stack-row"><span>Java 21</span><span>Spring Boot</span><span>Spring Security</span><span>PostgreSQL</span><span>Flyway</span><span>Redis</span><span>Docker</span><span>nginx</span><span>Java 21</span><span>Spring Boot</span><span>Spring Security</span><span>PostgreSQL</span><span>Flyway</span><span>Redis</span><span>Docker</span><span>nginx</span></div>
+      <div class="stack-row rev"><span>React 19</span><span>TypeScript</span><span>Next.js</span><span>Tailwind</span><span>Python</span><span>Pydantic AI</span><span>Temporal</span><span>Playwright</span><span>React 19</span><span>TypeScript</span><span>Next.js</span><span>Tailwind</span><span>Python</span><span>Pydantic AI</span><span>Temporal</span><span>Playwright</span></div>
+    </div>
+  </section>
+
+  <!-- genio -->
+  <section class="tile proj lilac hoverable" data-tile data-open="genio" tabindex="0" role="button" aria-label="Genio Contable">
+    <div class="k mono"><span><span class="es">Startup de IA</span><span class="en">AI startup</span> · 2024</span><span class="open" aria-hidden="true">↗</span></div>
+    <div>
+      <h3>Genio Contable</h3>
+      <p class="sub es">Chatbot y agentes de IA con Temporal.</p>
+      <p class="sub en">Chatbot and AI agents on Temporal.</p>
+    </div>
+  </section>
+
+  <!-- games -->
+  <section class="tile personal" data-tile>
+    <span class="k mono"><span class="es">Jugando</span><span class="en">Playing</span><span class="pad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <div>
+      <h3>Videojuegos</h3>
+      <span class="fill"><span class="es">tu juego actual</span><span class="en">your current game</span></span>
+    </div>
+  </section>
+
+  <!-- running -->
+  <section class="tile coral personal" data-tile>
+    <span class="k mono"><span class="es">Corriendo</span><span class="en">Running</span><span>km</span></span>
+    <svg class="run-line" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 30 C 30 30, 40 10, 70 14 S 110 34, 140 20 S 180 6, 198 10"/></svg>
+    <div>
+      <h3 class="es">Para despejar</h3><h3 class="en">To clear my head</h3>
+      <span class="fill"><span class="es">tus km del mes</span><span class="en">your km this month</span></span>
+    </div>
+  </section>
+
+  <!-- lab -->
+  <section class="tile lab w2" data-tile>
+    <span class="k mono"><span>Lab</span><span class="es">cosas que hice para aprender</span><span class="en">things I built to learn</span></span>
+    <ul>
+      <li><a href="https://github.com/ValenCMz/chat_cohereAi_react" target="_blank" rel="noopener"><span>Cohere chat</span><span class="mono">React ↗</span></a></li>
+      <li><a href="https://github.com/ValenCMz/RandomMovie" target="_blank" rel="noopener"><span>Discord Movie Bot</span><span class="mono">Node ↗</span></a></li>
+      <li><a href="https://github.com/ValenCMz/programacion3_2023/tree/main/programacion3/Tpe_segundaEntrega" target="_blank" rel="noopener"><span><span class="es">Rutas con grafos</span><span class="en">Graph routing</span></span><span class="mono">Java ↗</span></a></li>
+      <li><a href="https://igrivas.github.io/Entregable_Interfaces/TP3/4EnLinea.html" target="_blank" rel="noopener"><span><span class="es">4 en línea</span><span class="en">Connect four</span></span><span class="mono">Canvas ↗</span></a></li>
+      <li><a href="https://valencmz.github.io/weather-app-react/" target="_blank" rel="noopener"><span>Weather App</span><span class="mono">React ↗</span></a></li>
+    </ul>
+  </section>
+
+  <!-- contact -->
+  <section class="tile dark contact w2 h2" id="contacto" data-tile>
+    <span class="k mono"><span><span class="es">Contacto</span><span class="en">Contact</span></span><span><span class="es">remoto</span><span class="en">remote</span></span></span>
+    <h2 class="es">¿Tenés un problema para resolver?</h2>
+    <h2 class="en">Got a problem to solve?</h2>
+    <div style="display:grid; gap:10px">
+      <button class="copy" type="button" id="copyMail" data-mail="caminosmartinezvalentin@gmail.com"><span>caminosmartinezvalentin@gmail.com</span><span class="mono"><span class="es">copiar</span><span class="en">copy</span></span></button>
+      <div class="row">
+        <a class="btn" href="mailto:caminosmartinezvalentin@gmail.com"><span class="es">Escribir</span><span class="en">Write</span></a>
+        <a class="btn soft" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn soft" href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- path -->
+  <section class="tile path w2" data-tile>
+    <span class="k mono"><span class="es">Recorrido</span><span class="en">Path</span></span>
+    <ol>
+      <li><span class="mono">2021</span><b>TUDAI</b><span>UNICEN</span></li>
+      <li><span class="mono">2024</span><b>Productoria</b><span>Backend + IA</span></li>
+      <li><span class="mono">2025</span><b>Freelance</b><span>CGA</span></li>
+      <li><span class="mono">2025</span><b>Freelance</b><span><span class="es">Gestión de salas</span><span class="en">Barn mgmt</span></span></li>
+      <li class="now"><span class="mono">2026</span><b>Strix</b><span><span class="es">Cofundador</span><span class="en">Co-founder</span></span></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="mono"><span>© 2026 Valentín Caminos Martínez</span><span class="es">Tocá una tarjeta para ver el proyecto</span><span class="en">Tap a card to see the project</span></footer>
+
+<!-- project drawer -->
+<dialog class="drawer" id="drawer" aria-labelledby="dTitle">
+  <div class="d-inner" id="dBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="t-strix">
+  <div class="d-top"><span class="mono">2026 · <span class="es">Cofundador</span><span class="en">Co-founder</span></span><button class="x" type="button" data-close aria-label="Cerrar">✕</button></div>
+  <h2 id="dTitle">Strix Booking</h2>
+  <div class="d-media" style="background:var(--blue); padding:20px"><div class="mini-cal" aria-hidden="true"><span>09:00</span><span class="on">09:30</span><span>10:00</span><span>10:30</span><span class="on">11:00</span><span>11:30</span><span>12:00</span><span class="on">12:30</span></div></div>
+  <p class="es">Plataforma para que negocios con varias sucursales gestionen sus turnos online: agenda y disponibilidad por sucursal, reservas de clientes con inicio de sesión social y planes de suscripción. La desarrollo de punta a punta con mi socio.</p>
+  <p class="en">A platform for multi-branch businesses to manage online bookings: per-branch calendars and availability, social-login reservations and subscription plans. I build it end to end with my partner.</p>
+  <dl><div><dt><span class="es">Arquitectura</span><span class="en">Architecture</span></dt><dd>Hexagonal, multi-tenant</dd></div><div><dt>Stack</dt><dd>Java 21, Spring Boot 4, React 19, TypeScript, PostgreSQL, Redis, Auth0, Docker</dd></div><div><dt><span class="es">Estado</span><span class="en">Status</span></dt><dd><span class="es">En desarrollo</span><span class="en">In progress</span></dd></div></dl>
+</template>
+<template id="t-salas">
+  <div class="d-top"><span class="mono">2025 · Freelance</span><button class="x" type="button" data-close aria-label="Cerrar">✕</button></div>
+  <h2 id="dTitle"><span class="es">Gestión de salas</span><span class="en">Barn management</span></h2>
+  <div class="d-media"><img src="img/salas.jpg" width="1280" height="720" alt="Panel general de Gestión de salas" /></div>
+  <p class="es">Reemplacé el control en planillas de un establecimiento con 12 salas y más de 13.000 animales por un sistema web, como único desarrollador. Stock por sala, inventario de medicamentos, tratamientos pendientes, dashboards, alertas y reportes PDF/Excel automáticos.</p>
+  <p class="en">I replaced the spreadsheets of an operation with 12 barns and 13,000+ animals with a web system, as the sole developer. Per-barn stock, medicine inventory, pending treatments, dashboards, alerts and automatic PDF/Excel reports.</p>
+  <dl><div><dt>Stack</dt><dd>Java, Spring Boot, PostgreSQL, Flyway, React, Next.js, Docker, nginx, CI</dd></div><div><dt><span class="es">Estado</span><span class="en">Status</span></dt><dd><span class="es">En producción, en soporte</span><span class="en">In production, in support</span></dd></div></dl>
+  <div class="d-links"><a class="btn" href="https://www.youtube.com/watch?v=rYUH2OcRMlk" target="_blank" rel="noopener"><span class="es">Ver demo</span><span class="en">Watch demo</span> ↗</a><a class="btn soft" href="https://gestionsalas.cloud/" target="_blank" rel="noopener">gestionsalas.cloud ↗</a></div>
+</template>
+<template id="t-cga">
+  <div class="d-top"><span class="mono">2025 · Freelance</span><button class="x" type="button" data-close aria-label="Cerrar">✕</button></div>
+  <h2 id="dTitle">Estudio CGA</h2>
+  <div class="d-media"><img src="img/cga.jpg" width="1280" height="720" alt="Inicio de sesión del sistema de Estudio CGA" /></div>
+  <p class="es">Digitalicé la gestión de reclamos por vuelos e incidentes: casos, documentos, estados y avisos automáticos por email. Administradores, asociados, brokers y clientes acceden solo a lo suyo, cada uno con su panel. También entregué el sitio institucional.</p>
+  <p class="en">I digitized flight and incident claims: cases, documents, statuses and automatic email notices. Admins, associates, brokers and clients only see their own, each with a panel. I also delivered the public website.</p>
+  <dl><div><dt>Stack</dt><dd>Java, Spring Boot, PostgreSQL, React, TypeScript, JWT, Docker</dd></div></dl>
+  <div class="d-links"><a class="btn" href="https://youtu.be/zxMMSZWPzDI" target="_blank" rel="noopener"><span class="es">Ver demo</span><span class="en">Watch demo</span> ↗</a><a class="btn soft" href="https://estudiocga.ar/" target="_blank" rel="noopener">estudiocga.ar ↗</a></div>
+</template>
+<template id="t-genio">
+  <div class="d-top"><span class="mono">2024 – 2025 · Backend</span><button class="x" type="button" data-close aria-label="Cerrar">✕</button></div>
+  <h2 id="dTitle">Genio Contable</h2>
+  <div class="d-media" style="background:var(--dark); padding:20px"><div class="log" aria-hidden="true"><div>&gt; agent: <b>plan</b> → <b>tool</b> → <b>answer</b></div><div>&gt; temporal: retry 1/3 … <b>ok</b></div><div>&gt; workflow <b>completed</b></div></div></div>
+  <p class="es">En Productoria, una startup de IA, desarrollé un chatbot que responde consultas de usuarios y orquesté flujos de agentes para que las tareas largas se completen de forma confiable.</p>
+  <p class="en">At Productoria, an AI startup, I built a chatbot that answers user questions and orchestrated agent workflows so long tasks complete reliably.</p>
+  <dl><div><dt>Stack</dt><dd>Python, Pydantic AI, Temporal.io, <span class="es">arquitectura hexagonal</span><span class="en">hexagonal architecture</span>, Next.js, TypeScript</dd></div></dl>
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* language */
+  function setLang(l) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    tick();
+  }
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  /* live clock in Tandil */
+  const clock = document.getElementById('clock'), note = document.getElementById('clockNote');
+  function tick() {
+    const now = new Date();
+    const t = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Argentina/Buenos_Aires' }).format(now);
+    const h = +t.slice(0, 2);
+    clock.textContent = t;
+    const en = root.lang === 'en';
+    note.textContent = h >= 9 && h < 19 ? (en ? 'Working hours here' : 'Horario de trabajo acá') : h >= 19 && h < 24 ? (en ? 'Evening here, I reply tomorrow' : 'Es de noche acá, respondo mañana') : (en ? 'Sleeping, probably' : 'Durmiendo, seguramente');
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'es').startsWith('en') ? 'en' : 'es'));
+  setInterval(tick, 15000);
+
+  /* tiles: entrance, tilt */
+  const tiles = [...document.querySelectorAll('[data-tile]')];
+  if (window.gsap && !reduce) {
+    gsap.from(tiles, { y: 30, opacity: 0, scale: 0.97, duration: 0.8, ease: 'power3.out', stagger: { each: 0.045, from: 'start' } });
+  }
+  if (fine && !reduce) {
+    tiles.filter((t) => t.classList.contains('hoverable')).forEach((t) => {
+      t.addEventListener('pointermove', (e) => {
+        const r = t.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        t.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-3px)`;
+      });
+      t.addEventListener('pointerleave', () => { t.style.transform = ''; });
+    });
+  }
+
+  /* progress + counter */
+  const num = document.querySelector('[data-count]');
+  if (window.gsap && !reduce) {
+    const o = { v: 0 };
+    gsap.to(o, { v: 13000, duration: 2, delay: 0.6, ease: 'power2.out', onUpdate: () => { num.textContent = Math.round(o.v).toLocaleString(root.lang === 'en' ? 'en-US' : 'es-AR') + '+'; } });
+  }
+  if (!fine) document.querySelectorAll('.run-line').forEach((s) => s.classList.add('drawn'));
+
+  /* drawer */
+  const drawer = document.getElementById('drawer'), body = document.getElementById('dBody');
+  function open(key) {
+    body.innerHTML = document.getElementById('t-' + key).innerHTML;
+    drawer.showModal();
+    body.querySelector('[data-close]').focus();
+  }
+  document.querySelectorAll('[data-open]').forEach((t) => {
+    t.addEventListener('click', () => open(t.dataset.open));
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(t.dataset.open); } });
+  });
+  drawer.addEventListener('click', (e) => { if (e.target === drawer || e.target.closest('[data-close]')) drawer.close(); });
+
+  /* copy email */
+  const toast = document.getElementById('toast');
+  document.getElementById('copyMail').addEventListener('click', async (e) => {
+    const mail = e.currentTarget.dataset.mail;
+    let ok = true;
+    try { await navigator.clipboard.writeText(mail); } catch (err) { ok = false; }
+    toast.textContent = ok ? (root.lang === 'en' ? 'Email copied' : 'Email copiado') : mail;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  });
+})();
+</script>
+</body>
+</html>

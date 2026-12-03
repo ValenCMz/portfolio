@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentín Caminos Martínez · Proyectos</title>
+<meta name="description" content="Proyectos de Valentín Caminos Martínez en un carrete 3D: qué problema resolvió cada uno." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --paper: #ffffff;
+    --ink: #121212;
+    --ink-2: #4b4b48;
+    --muted: #8a8984;
+    --line: rgba(18, 18, 18, 0.12);
+    --display: "Schibsted Grotesk", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --gutter: clamp(16px, 4vw, 56px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; }
+  html { background: var(--bg); }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--ink); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  html[data-lang="es"] .en, html[data-lang="en"] .es { display: none !important; }
+  .mono { font: 400 12px/1.5 var(--mono); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* NAV (same as E) */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 40; pointer-events: none; }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .nav a, .nav .lang { pointer-events: auto; }
+  .brand { font: 800 17px/1 var(--display); letter-spacing: -0.02em; text-decoration: none; background: var(--bg); padding: 8px 12px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line); }
+  .nav-r { display: flex; gap: 8px; align-items: center; }
+  .nav-r a { text-decoration: none; font-size: 14px; background: var(--bg); padding: 8px 14px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line); transition: background-color .2s, color .2s; }
+  .nav-r a:hover { background: var(--ink); color: var(--bg); }
+  .lang { display: inline-flex; background: var(--bg); border-radius: 999px; box-shadow: 0 0 0 1px var(--line); padding: 3px; }
+  .lang button { border: 0; background: none; padding: 6px 10px; border-radius: 999px; font: 500 12px/1 var(--mono); color: var(--muted); cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  /* REEL: tall section, sticky paper stage, scroll progress = project index */
+  .reel { position: relative; height: calc(100svh + var(--steps, 5) * 62svh); }
+  .stage {
+    position: sticky; top: 0; height: 100svh; overflow: hidden;
+    background-color: #f1efe8;
+    background-image:
+      radial-gradient(rgba(30, 26, 18, 0.07) 0.6px, transparent 0.9px),
+      radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.75), transparent 60%),
+      radial-gradient(90% 80% at 85% 90%, rgba(196, 186, 160, 0.22), transparent 65%);
+    background-size: 6px 6px, 100% 100%, 100% 100%;
+  }
+  .stage h1 {
+    position: absolute; inset: 0; z-index: 0; display: grid; place-content: center; text-align: center;
+    font: 900 clamp(40px, 7.4vw, 132px)/0.92 var(--display); letter-spacing: -0.055em; color: #111;
+    padding-inline: var(--gutter); pointer-events: none; user-select: none;
+  }
+  .stage h1 span { display: block; }
+  #reel-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; outline: none; }
+  #reel-canvas.is-drag { cursor: grabbing; }
+  #reel-canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+  .hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2; color: rgba(18,18,18,.5); white-space: nowrap; pointer-events: none; transition: opacity .5s; }
+  .hint.is-gone { opacity: 0; }
+  html.is-gallery .hint { display: none; }
+  html.is-gallery .reel { height: 100svh; }
+
+  /* static fallback when WebGL is unavailable */
+  .fallback { display: none; padding: 96px var(--gutter) 48px; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); max-width: 1440px; margin: 0 auto; }
+  .fallback img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+  html.no-webgl .reel { height: auto; }
+  html.no-webgl .stage { position: relative; height: auto; overflow: visible; }
+  html.no-webgl .stage h1 { position: relative; padding-top: 120px; }
+  html.no-webgl #reel-canvas, html.no-webgl .hint { display: none; }
+  html.no-webgl .fallback { display: grid; }
+
+  /* DETAIL: readable version of each card */
+  .detail { padding: clamp(88px, 10vw, 150px) 0; border-top: 1px solid var(--line); }
+  .detail h2 { font: 900 clamp(34px, 4.2vw, 64px)/0.98 var(--display); letter-spacing: -0.04em; max-width: 20ch; }
+  .detail h2 span { color: var(--muted); }
+  .rows { list-style: none; margin-top: 48px; border-top: 1px solid var(--ink); }
+  .rows li { display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.4fr) auto; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .rows .n { font: 500 13px/1.6 var(--mono); color: var(--muted); }
+  .rows .n i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; }
+  .rows b { display: block; font: 800 clamp(20px, 1.8vw, 26px)/1.15 var(--display); letter-spacing: -0.02em; }
+  .rows .meta { color: var(--muted); }
+  .rows .k { display: block; font: 500 11px/1.5 var(--mono); color: var(--muted); margin-bottom: 4px; }
+  .rows p { color: var(--ink-2); font-size: 15px; }
+  .rows .acts { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .rows .acts a { font: 500 13px/1.4 var(--mono); text-decoration: none; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .rows .acts a:hover { border-color: var(--ink); }
+
+  /* ABOUT + LAB + CONTACT (same as E) */
+  .after { padding: clamp(88px, 10vw, 160px) 0; border-top: 1px solid var(--line); }
+  .after-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+  .after h2 { font: 900 clamp(36px, 4.4vw, 68px)/0.95 var(--display); letter-spacing: -0.04em; }
+  .about-p { color: var(--ink-2); font-size: 18px; margin-top: 20px; max-width: 46ch; }
+  .lab { list-style: none; border-top: 1px solid var(--ink); }
+  .lab a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); text-decoration: none; align-items: baseline; transition: padding .3s var(--ease); }
+  .lab a:hover { padding-left: 8px; }
+  .lab b { font: 700 18px/1.2 var(--display); }
+  .lab a > span { color: var(--ink-2); font-size: 15px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 600 14px/1 var(--body); white-space: nowrap; transition: transform .2s var(--ease), background-color .2s, color .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .contact { background: var(--ink); color: var(--bg); padding: clamp(88px, 10vw, 160px) 0 32px; }
+  .contact h2 { font: 900 clamp(44px, 8vw, 128px)/0.9 var(--display); letter-spacing: -0.045em; max-width: 14ch; }
+  .contact .mail { display: inline-block; margin-top: 32px; font: 700 clamp(20px, 2.4vw, 36px)/1.1 var(--display); text-decoration: none; border-bottom: 2px solid currentColor; overflow-wrap: anywhere; }
+  .contact .links .btn { background: var(--bg); color: var(--ink); }
+  .contact .links .btn:hover { background: #8fd694; }
+  .contact .links .btn.ghost { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1px rgba(244,243,239,.35); }
+  .contact .links .btn.ghost:hover { background: var(--bg); color: var(--ink); }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 96px; padding-top: 20px; border-top: 1px solid rgba(244,243,239,.15); color: #8a8984; }
+
+  @media (max-width: 699px) {
+    .stage h1 { place-content: start center; padding-top: 120px; font-size: clamp(36px, 11vw, 60px); }
+  }
+  @media (max-width: 960px) {
+    .nav-r a { display: none; }
+    .rows li { grid-template-columns: 32px minmax(0, 1fr); gap: 10px 14px; }
+    .rows li > :nth-child(n+3) { grid-column: 2; }
+    .rows .acts { flex-direction: row; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .after-grid { grid-template-columns: minmax(0, 1fr); }
+    .lab a { grid-template-columns: minmax(0, 1fr) auto; }
+    .lab a > span:not(.mono) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .lab a, .hint { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="#top" class="brand">valen.cmz</a>
+    <div class="nav-r">
+      <a href="#detalle"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- REEL -->
+<section class="reel" id="top" aria-label="Proyectos">
+  <div class="stage">
+    <h1 class="es"><span>Problemas reales.</span><span>Software que los resuelve.</span></h1>
+    <h1 class="en"><span>Real problems.</span><span>Software that solves them.</span></h1>
+    <canvas id="reel-canvas" tabindex="0" role="img" aria-roledescription="carrusel" aria-label="Proyectos"></canvas>
+    <span class="hint mono" aria-hidden="true"><span class="es">Scrolleá o arrastrá para explorar</span><span class="en">Scroll or drag to explore</span></span>
+    <div class="fallback" id="fallback"></div>
+  </div>
+</section>
+
+<!-- DETAIL: the same projects, as readable text -->
+<section class="detail" id="detalle">
+  <div class="wrap">
+    <h2 class="es">Valentín Caminos Martínez, <span>full stack. Qué resolvió cada proyecto.</span></h2>
+    <h2 class="en">Valentín Caminos Martínez, <span>full stack. What each project solved.</span></h2>
+    <ol class="rows" id="rows"></ol>
+  </div>
+</section>
+
+<!-- ABOUT + LAB -->
+<section class="after" id="sobre-mi">
+  <div class="wrap after-grid">
+    <div>
+      <h2 class="es">Sobre mí</h2><h2 class="en">About</h2>
+      <p class="about-p es">Soy de Tandil y trabajo en remoto. Estudié la TUDAI en la UNICEN. Me gusta entender cómo trabaja el cliente antes de escribir código. Fuera de eso: música, videojuegos y salir a correr.</p>
+      <p class="about-p en">I'm from Tandil and work remotely. I studied at UNICEN (TUDAI). I like understanding how the client works before writing code. Outside of that: music, video games and running.</p>
+    </div>
+    <div>
+      <p class="mono" style="color:var(--muted); margin-bottom:12px">Lab · <span class="es">cosas que hice para aprender</span><span class="en">things I built to learn</span></p>
+      <ul class="lab">
+        <li><a href="https://github.com/ValenCMz/chat_cohereAi_react" target="_blank" rel="noopener"><b>Cohere chat</b><span class="es">Mi primer chatbot con un LLM</span><span class="en">My first LLM chatbot</span><span class="mono">↗</span></a></li>
+        <li><a href="https://github.com/ValenCMz/RandomMovie" target="_blank" rel="noopener"><b>Discord Movie Bot</b><span class="es">Películas al azar en Discord</span><span class="en">Random movies on Discord</span><span class="mono">↗</span></a></li>
+        <li><a href="https://github.com/ValenCMz/programacion3_2023/tree/main/programacion3/Tpe_segundaEntrega" target="_blank" rel="noopener"><b><span class="es">Rutas con grafos</span><span class="en">Graph routing</span></b><span>Greedy & backtracking</span><span class="mono">↗</span></a></li>
+        <li><a href="https://igrivas.github.io/Entregable_Interfaces/TP3/4EnLinea.html" target="_blank" rel="noopener"><b><span class="es">4 en línea</span><span class="en">Connect four</span></b><span>Canvas + Figma</span><span class="mono">↗</span></a></li>
+        <li><a href="https://valencmz.github.io/weather-app-react/" target="_blank" rel="noopener"><b>Weather App</b><span class="es">Clima en tiempo real</span><span class="en">Live weather</span><span class="mono">↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2 class="es">¿Qué problema hay que resolver?</h2>
+    <h2 class="en">What problem needs solving?</h2>
+    <a class="mail" href="mailto:caminosmartinezvalentin@gmail.com">caminosmartinezvalentin@gmail.com</a>
+    <div class="links">
+      <a class="btn" href="cv-valentin-caminos-martinez.pdf" download><span class="es">Descargar CV</span><span class="en">Download CV</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot mono"><span>© 2026 Valentín Caminos Martínez</span><span>Tandil, Argentina</span></div>
+  </div>
+</section>
+
+<script type="module">
+/* ------------------------------------------------------------------
+   DATA: one editable array. name, category, description (problem),
+   cover (drawn below from these fields + image), destination.
+------------------------------------------------------------------- */
+const PROJECTS = [
+  {
+    id: 'salas', year: '2025', accent: '#8fd694', theme: { bg: '#f7f6f1', ink: '#121212', soft: '#5a5a55', mark: '#2f7d3b' },
+    name: { es: 'Gestión de salas', en: 'Barn management' },
+    category: { es: 'Sistema web · Freelance', en: 'Web system · Freelance' },
+    problem: { es: '12 salas y 13.000 animales, todo en planillas.', en: '12 barns and 13,000 animals, all in spreadsheets.' },
+    built: { es: ['Stock por sala en tiempo real', 'Alertas si una sala no se actualiza', 'Reportes PDF y Excel automáticos'], en: ['Live stock per barn', 'Alerts when a barn isn\'t updated', 'Automatic PDF and Excel reports'] },
+    result: { es: 'Los informes ya no se hacen a mano. En producción.', en: 'Reports are no longer made by hand. In production.' },
+    stack: 'React · Next.js · Spring Boot · PostgreSQL · Docker',
+    image: 'img/salas.jpg', imagePos: [0.5, 0.8],
+    url: 'gestionsalas.cloud', href: 'https://gestionsalas.cloud/', demo: 'https://www.youtube.com/watch?v=rYUH2OcRMlk',
+  },
+  {
+    id: 'cga', year: '2025', accent: '#ffb547', theme: { bg: '#151515', ink: '#f4f3ef', soft: '#a9a8a2', mark: '#ffb547' },
+    name: { es: 'Estudio CGA', en: 'Estudio CGA' },
+    category: { es: 'Sistema legal · Freelance', en: 'Legal system · Freelance' },
+    problem: { es: 'Reclamos legales con mucho ida y vuelta manual.', en: 'Legal claims with endless manual back-and-forth.' },
+    built: { es: ['Casos, documentos y estados', 'Avisos automáticos por email', 'Un panel por rol, con permisos'], en: ['Cases, documents and statuses', 'Automatic email notices', 'One panel per role, with permissions'] },
+    result: { es: 'Los avisos salen solos y cada uno ve lo suyo.', en: 'Notices go out on their own; everyone sees their own.' },
+    stack: 'React · TypeScript · Spring Boot · JWT · PostgreSQL',
+    image: 'img/cga.jpg', imagePos: [0.92, 0.5],
+    url: 'estudiocga.ar', href: 'https://estudiocga.ar/', demo: 'https://youtu.be/zxMMSZWPzDI',
+  },
+  {
+    id: 'strix', year: '2026', accent: '#7aa7ff', theme: { bg: '#eef3ff', ink: '#0f1a33', soft: '#4d5a78', mark: '#3466d8' },
+    name: { es: 'Strix Booking', en: 'Strix Booking' },
+    category: { es: 'SaaS propio · Cofundador', en: 'Own SaaS · Co-founder' },
+    problem: { es: 'Turnos para negocios con varias sucursales.', en: 'Bookings for businesses with many branches.' },
+    built: { es: ['Agenda y disponibilidad por sede', 'Reservas con login social', 'Planes de suscripción'], en: ['Calendar and availability per branch', 'Bookings with social login', 'Subscription plans'] },
+    result: { es: 'En desarrollo, preparándolo para salir a la venta.', en: 'In progress, getting it ready to launch.' },
+    stack: 'React 19 · Java 21 · Spring Boot 4 · Redis · Auth0',
+    rows: { es: [['Sede Centro', '09:00 · 10:30 · 12:00'], ['Sede Norte', '09:30 · 11:00'], ['Sede Sur', '10:00 · 14:00 · 16:30']], en: [['Downtown', '09:00 · 10:30 · 12:00'], ['North', '09:30 · 11:00'], ['South', '10:00 · 14:00 · 16:30']] },
+    rowsNote: { es: 'Ejemplo ilustrativo', en: 'Illustrative example' },
+    url: { es: 'en desarrollo', en: 'in progress' },
+  },
+  {
+    id: 'genio', year: '2024', accent: '#d6a6ff', theme: { bg: '#1c1724', ink: '#f3ecff', soft: '#b3a8c4', mark: '#d6a6ff' },
+    name: { es: 'Genio Contable', en: 'Genio Contable' },
+    category: { es: 'IA · Productoria', en: 'AI · Productoria' },
+    problem: { es: 'Agentes de IA que tenían que terminar siempre.', en: 'AI agents that had to always finish.' },
+    built: { es: ['Chatbot para consultas de usuarios', 'Flujos de agentes con Temporal', 'Si un paso falla, se reintenta solo'], en: ['A chatbot for user questions', 'Agent workflows with Temporal', 'A failed step retries on its own'] },
+    result: { es: 'Las tareas largas se completan de forma confiable.', en: 'Long tasks complete reliably.' },
+    stack: 'Python · Pydantic AI · Temporal · Next.js',
+    rows: { es: [['paso 1', 'plan ✓'], ['paso 2', 'tool ✓'], ['paso 3', 'reintento 1/3 → ✓'], ['paso 4', 'respuesta ✓']], en: [['step 1', 'plan ✓'], ['step 2', 'tool ✓'], ['step 3', 'retry 1/3 → ✓'], ['step 4', 'answer ✓']] },
+    rowsNote: { es: 'Ejemplo ilustrativo', en: 'Illustrative example' },
+    url: 'productoria',
+  },
+  {
+    id: 'lab', year: '2023–26', accent: '#ff5a1f', theme: { bg: '#ffffff', ink: '#121212', soft: '#5a5a55', mark: '#e0461a' },
+    name: { es: 'Lab', en: 'Lab' },
+    category: { es: 'Para aprender', en: 'To learn' },
+    problem: { es: 'Cosas que armé para aprender algo nuevo.', en: 'Things I built to learn something new.' },
+    built: { es: ['Mi primer chatbot con un LLM', 'Grafos: greedy y backtracking', 'Juegos con Canvas'], en: ['My first LLM chatbot', 'Graphs: greedy and backtracking', 'Games with Canvas'] },
+    stack: 'React · Java · Canvas · APIs',
+    rows: { es: [['Cohere chat', 'LLM'], ['Discord Movie Bot', 'bot'], ['Rutas con grafos', 'Java'], ['4 en línea', 'Canvas'], ['Weather App', 'React']], en: [['Cohere chat', 'LLM'], ['Discord Movie Bot', 'bot'], ['Graph routing', 'Java'], ['Connect four', 'Canvas'], ['Weather App', 'React']] },
+    url: 'github.com/ValenCMz', href: 'https://github.com/ValenCMz',
+  },
+  {
+    id: 'vos', year: '2027', accent: '#8fd694', theme: { bg: '#121212', ink: '#f4f3ef', soft: '#a9a8a2', mark: '#8fd694' },
+    name: { es: 'Tu proyecto', en: 'Your project' },
+    category: { es: 'Contacto', en: 'Contact' },
+    problem: { es: '¿Qué problema hay que resolver?', en: 'What problem needs solving?' },
+    built: { es: ['Trabajo en remoto desde Tandil', 'Java, Spring Boot, React e IA', 'Escribime y lo vemos'], en: ['Remote, from Tandil', 'Java, Spring Boot, React and AI', 'Write to me and let\'s see'] },
+    stack: 'CV · LinkedIn · GitHub',
+    big: 'caminosmartinezvalentin@gmail.com',
+    url: 'valen.cmz', href: '#contacto',
+  },
+];
+
+const root = document.documentElement;
+const params = new URLSearchParams(location.search);
+const GALLERY = params.has('gallery');
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+let reduce = reduceMQ.matches;
+const N = PROJECTS.length;
+const L = (v, lang) => (v && typeof v === 'object' && !Array.isArray(v) ? v[lang] : v);
+const T = { es: { problem: 'El problema', built: 'Qué construí', result: 'Resultado', of: 'de' }, en: { problem: 'The problem', built: 'What I built', result: 'Result', of: 'of' } };
+if (GALLERY) root.classList.add('is-gallery');
+document.querySelector('.reel').style.setProperty('--steps', String(N - 1));
+
+/* ---------------- language ---------------- */
+let lang = 'es';
+const langListeners = [];
+function setLang(l) {
+  lang = l; root.dataset.lang = l; root.lang = l;
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  langListeners.forEach((f) => f());
+}
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch (e) {}
+setLang(saved || ((navigator.language || 'es').startsWith('en') ? 'en' : 'es'));
+document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+/* ---------------- readable detail rows ---------------- */
+function renderRows() {
+  const t = T[lang];
+  document.getElementById('rows').innerHTML = PROJECTS.filter((p) => p.result).map((p, i) => `
+    <li style="--c:${p.accent}">
+      <span class="n"><i aria-hidden="true"></i>0${i + 1}</span>
+      <div><b>${L(p.name, lang)}</b><span class="meta mono">${L(p.category, lang)} · ${p.year}</span></div>
+      <div><span class="k">${t.problem}</span><p>${L(p.problem, lang)}</p></div>
+      <div><span class="k">${t.built} → ${t.result}</span><p>${L(p.built, lang).join(', ')}. ${L(p.result, lang)}</p></div>
+      <div class="acts">${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">demo ↗</a>` : ''}${p.href ? `<a href="${p.href}" target="_blank" rel="noopener">${L(p.url, lang)} ↗</a>` : `<span class="mono" style="color:var(--muted)">${L(p.url, lang)}</span>`}</div>
+    </li>`).join('');
+}
+renderRows();
+langListeners.push(renderRows);
+
+/* ---------------- cover textures (Canvas 2D) ---------------- */
+const CW = 1600, CH = 1060; // 2.38 : 1.5771
+const images = {};
+const loadImg = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+
+function wrapLines(ctx, text, maxW) {
+  const words = text.split(' '); const lines = []; let line = '';
+  for (const w of words) { const test = line ? line + ' ' + w : w; if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test; }
+  if (line) lines.push(line); return lines;
+}
+function fitText(ctx, text, maxW, maxLines, size, minSize, weight, family) {
+  let s = size, lines;
+  const tooWide = () => lines.some((ln) => ctx.measureText(ln).width > maxW);
+  do { ctx.font = `${weight} ${s}px ${family}`; lines = wrapLines(ctx, text, maxW); s -= 4; } while ((lines.length > maxLines || tooWide()) && s >= minSize);
+  return { lines, size: s + 4 };
+}
+const F_DISPLAY = '"Schibsted Grotesk", system-ui, sans-serif';
+const F_BODY = 'Inter, system-ui, sans-serif';
+const F_MONO = '"JetBrains Mono", ui-monospace, monospace';
+
+function drawVisual(ctx, p, x, y, w, h) {
+  const th = p.theme;
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, 22); ctx.clip();
+  const img = p.image && images[p.image];
+  if (img) {
+    const s = Math.max(w / img.width, h / img.height); const iw = img.width * s, ih = img.height * s;
+    const [px, py] = p.imagePos || [0.5, 0.5];
+    ctx.drawImage(img, x - (iw - w) * px, y - (ih - h) * py, iw, ih);
+  } else if (p.rows) {
+    ctx.fillStyle = th.bg === '#ffffff' || th.bg.startsWith('#f') || th.bg.startsWith('#e') ? '#121212' : 'rgba(255,255,255,0.06)';
+    ctx.fillRect(x, y, w, h);
+    const rows = L(p.rows, lang); const pad = 36; const gap = 16;
+    const rh = Math.min(96, (h - pad * 2 - gap * (rows.length - 1) - (p.rowsNote ? 50 : 0)) / rows.length);
+    let ry = y + pad;
+    rows.forEach(([k, v]) => {
+      ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.roundRect(x + pad, ry, w - pad * 2, rh, 14); ctx.fill();
+      ctx.fillStyle = p.accent; ctx.font = `500 ${Math.round(rh * 0.3)}px ${F_MONO}`; ctx.textBaseline = 'middle';
+      ctx.fillText(k, x + pad + 28, ry + rh / 2);
+      ctx.fillStyle = '#f4f3ef'; ctx.font = `600 ${Math.round(rh * 0.36)}px ${F_BODY}`;
+      ctx.textAlign = 'right'; ctx.fillText(v, x + w - pad - 28, ry + rh / 2); ctx.textAlign = 'left';
+      ry += rh + gap;
+    });
+    if (p.rowsNote) { ctx.fillStyle = 'rgba(244,243,239,0.5)'; ctx.font = `400 26px ${F_MONO}`; ctx.fillText(L(p.rowsNote, lang), x + pad, y + h - pad - 6); }
+    ctx.textBaseline = 'alphabetic';
+  } else {
+    ctx.fillStyle = p.accent; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = '#121212';
+    const f = fitText(ctx, p.big || '', w - 80, 3, 72, 24, 800, F_DISPLAY);
+    ctx.textBaseline = 'alphabetic';
+    f.lines.forEach((ln, i) => ctx.fillText(ln, x + 40, y + h - 48 - (f.lines.length - 1 - i) * f.size * 1.1));
+  }
+  ctx.restore();
+}
+
+function drawCover(ctx, p, i, compact) {
+  const th = p.theme; const t = T[lang];
+  ctx.clearRect(0, 0, CW, CH);
+  ctx.fillStyle = th.bg; ctx.fillRect(0, 0, CW, CH);
+  const M = 72;
+  // nav strip
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = th.ink; ctx.font = `800 ${compact ? 40 : 30}px ${F_DISPLAY}`; ctx.fillText('valen.cmz', M, 56);
+  ctx.fillStyle = th.soft; ctx.font = `400 ${compact ? 34 : 26}px ${F_MONO}`;
+  const right = `${L(p.category, lang)} · ${p.year}`;
+  if (!compact) { ctx.textAlign = 'center'; ctx.fillText(`0${i + 1} — ${L(p.name, lang)}`, CW / 2, 56); }
+  ctx.textAlign = 'right'; ctx.fillText(compact ? `0${i + 1} / 0${N}` : right, CW - M, 56); ctx.textAlign = 'left';
+  ctx.fillStyle = th.ink; ctx.globalAlpha = 0.14; ctx.fillRect(M, 104, CW - M * 2, 2); ctx.globalAlpha = 1;
+  ctx.textBaseline = 'alphabetic';
+
+  if (compact) {
+    // phone: name + one big problem line + visual, sized to stay readable at 77% width
+    ctx.fillStyle = th.mark; ctx.font = `800 64px ${F_DISPLAY}`; ctx.fillText(L(p.name, lang), M, 196);
+    ctx.fillStyle = th.ink;
+    const f = fitText(ctx, L(p.problem, lang), CW - M * 2, 3, 112, 72, 900, F_DISPLAY);
+    f.lines.forEach((ln, k) => ctx.fillText(ln, M, 316 + k * f.size * 0.98));
+    const vy = 316 + (f.lines.length - 1) * f.size * 0.98 + 56;
+    drawVisual(ctx, p, M, vy, CW - M * 2, Math.max(180, CH - 120 - vy));
+    ctx.fillStyle = th.soft; ctx.font = `400 36px ${F_MONO}`; ctx.fillText(L(p.url, lang) + ' ↗', M, CH - 50);
+    return;
+  }
+
+  const colW = 700;
+  ctx.fillStyle = th.mark; ctx.font = `500 28px ${F_MONO}`; ctx.fillText(t.problem, M, 186);
+  ctx.fillStyle = th.ink;
+  const f = fitText(ctx, L(p.problem, lang), colW, 4, 84, 56, 900, F_DISPLAY);
+  f.lines.forEach((ln, k) => ctx.fillText(ln, M, 186 + 26 + f.size * 0.9 + k * f.size * 0.98));
+  let y = 186 + 26 + f.size * 0.9 + (f.lines.length - 1) * f.size * 0.98 + 92;
+  ctx.fillStyle = th.mark; ctx.font = `500 28px ${F_MONO}`; ctx.fillText(t.built, M, y);
+  y += 58;
+  let bs = 38; ctx.font = `500 ${bs}px ${F_BODY}`;
+  while (bs > 28 && Math.max(...L(p.built, lang).map((b) => ctx.measureText(b).width)) > colW - 54) { bs -= 2; ctx.font = `500 ${bs}px ${F_BODY}`; }
+  L(p.built, lang).forEach((b) => {
+    ctx.fillStyle = th.mark; ctx.fillText('→', M, y);
+    ctx.fillStyle = th.ink; ctx.fillText(b, M + 54, y); y += 56;
+  });
+  drawVisual(ctx, p, 840, 150, CW - 840 - M, 760);
+  // footer
+  ctx.fillStyle = th.ink; ctx.globalAlpha = 0.14; ctx.fillRect(M, 950, CW - M * 2, 2); ctx.globalAlpha = 1;
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = th.soft; ctx.font = `400 26px ${F_MONO}`; ctx.fillText(p.stack, M, 1004);
+  ctx.textAlign = 'right'; ctx.fillStyle = th.ink; ctx.fillText(L(p.url, lang) + ' ↗', CW - M, 1004); ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+}
+
+const covers = PROJECTS.map(() => { const c = document.createElement('canvas'); c.width = CW; c.height = CH; return c; });
+let compact = innerWidth < 700;
+function drawAll() { covers.forEach((c, i) => drawCover(c.getContext('2d'), PROJECTS[i], i, compact)); }
+
+const describe = (i) => {
+  const p = PROJECTS[i]; const t = T[lang];
+  return `${i + 1} ${t.of} ${N}: ${L(p.name, lang)}. ${L(p.category, lang)}, ${p.year}. ${t.problem}: ${L(p.problem, lang)} ${t.built}: ${L(p.built, lang).join(', ')}.`;
+};
+
+/* ---------------- WebGL reel ---------------- */
+const canvas = document.getElementById('reel-canvas');
+const stage = document.querySelector('.stage');
+const section = document.querySelector('.reel');
+const hint = document.querySelector('.hint');
+
+function hasWebGL() {
+  if (params.has('nowebgl')) return false;
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+}
+
+function buildFallback() {
+  root.classList.add('no-webgl');
+  const fb = document.getElementById('fallback');
+  const render = () => { drawAll(); fb.innerHTML = covers.map((c, i) => `<img src="${c.toDataURL('image/jpeg', 0.86)}" width="${CW}" height="${CH}" alt="${describe(i).replace(/"/g, '&quot;')}" loading="lazy" />`).join(''); };
+  render(); langListeners.push(render);
+}
+
+async function boot() {
+  await Promise.all([
+    document.fonts.load(`900 80px ${F_DISPLAY}`), document.fonts.load(`800 40px ${F_DISPLAY}`),
+    document.fonts.load(`500 38px ${F_BODY}`), document.fonts.load(`600 38px ${F_BODY}`), document.fonts.load(`400 26px ${F_MONO}`), document.fonts.load(`500 26px ${F_MONO}`),
+    ...PROJECTS.filter((p) => p.image).map(async (p) => { images[p.image] = await loadImg(p.image); }),
+  ]).catch(() => {});
+
+  if (!hasWebGL()) { buildFallback(); return; }
+  let THREE;
+  try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); } catch (e) { buildFallback(); return; }
+
+  drawAll();
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch (e) { buildFallback(); return; }
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(65.7, 1, 0.1, 40);
+  camera.position.set(0, 0, 8.1);
+
+  const PW = 2.38, PH = 1.5771;
+  const geometry = new THREE.PlaneGeometry(PW, PH, 48, 24);
+  const vertexShader = `
+    uniform float uBend; uniform float uTime; uniform float uRipple;
+    varying vec2 vUv; varying float vCos;
+    void main() {
+      vUv = uv;
+      vec3 p = position;
+      float hw = 1.19;
+      float b = max(uBend, 0.0001);
+      float ang = (p.x / hw) * b;
+      float r = hw / b;
+      p.x = sin(ang) * r;
+      p.z += (cos(ang) - 1.0) * r;
+      p.z += sin(position.y * 2.6 + position.x * 1.1 + uTime * 0.45) * uRipple;
+      vCos = cos(ang);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }`;
+  const fragmentShader = `
+    uniform sampler2D uMap; uniform float uOpacity;
+    varying vec2 vUv; varying float vCos;
+    float sdRoundBox(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+    void main() {
+      vec4 c = texture2D(uMap, vUv);
+      vec2 asp = vec2(${(PW / PH).toFixed(5)}, 1.0);
+      vec2 p = (vUv - 0.5) * asp;
+      float d = sdRoundBox(p, asp * 0.5, 0.04);
+      float aa = max(fwidth(d), 1e-4);
+      float a = 1.0 - smoothstep(-aa, aa, d);
+      float shade = 1.0 - (1.0 - vCos) * 1.8;
+      gl_FragColor = vec4(c.rgb * shade, a * uOpacity);
+      #include <colorspace_fragment>
+    }`;
+
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const meshes = covers.map((c) => {
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = Math.min(8, maxAniso);
+    tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uMap: { value: tex }, uBend: { value: 0.3 }, uTime: { value: 0 }, uRipple: { value: reduce ? 0 : 0.006 }, uOpacity: { value: 1 } },
+      vertexShader, fragmentShader, transparent: true, depthWrite: true, side: THREE.FrontSide,
+    });
+    const m = new THREE.Mesh(geometry, mat); m.rotation.order = 'YXZ';
+    scene.add(m); return m;
+  });
+
+  const refreshTextures = () => { drawAll(); meshes.forEach((m) => { m.material.uniforms.uMap.value.needsUpdate = true; }); updateLabel(true); };
+  langListeners.push(refreshTextures);
+
+  /* viewport-dependent geometry */
+  const TRACK_DEPTH = 2.4;
+  let scale = 1, trackR = 6, pitch = 0.5, vw = 0, vh = 0;
+  function resize() {
+    vw = stage.clientWidth; vh = stage.clientHeight;
+    renderer.setSize(vw, vh, false);
+    camera.aspect = vw / vh; camera.updateProjectionMatrix();
+    const dist = camera.position.z - (TRACK_DEPTH - 0.28);
+    const visH = 2 * Math.tan(THREE.MathUtils.degToRad(65.7 / 2)) * dist;
+    const visW = visH * camera.aspect;
+    const frac = vw < 700 ? 0.77 : vw < 1100 ? 0.52 : 0.37;
+    scale = Math.min((frac * visW) / PW, (0.62 * visH) / PH);
+    const cardW = PW * scale;
+    // keep each neighbour's inner edge clear of the front card so tangents never cut through it
+    trackR = Math.max(vw < 700 ? 0 : 0.42 * visW + 0.3 * cardW, 1.52 * cardW);
+    pitch = 0.52 * scale;
+    const nowCompact = vw < 700;
+    if (nowCompact !== compact) { compact = nowCompact; refreshTextures(); }
+  }
+
+  /* motion state */
+  let phase = 0, target = 0, velS = 0, time = 0, last = null, raf = 0;
+  let onScreen = true, active = true, running = false;
+  const wrapRel = (r) => ((((r + N / 2) % N) + N) % N) - N / 2;
+
+  function layout() {
+    const bend = reduce ? 0.3 : 0.3 + 0.12 * Math.min(1, Math.abs(velS) / 2.5);
+    const lean = reduce ? 0 : Math.max(-0.07, Math.min(0.07, velS * 0.02));
+    meshes.forEach((m, i) => {
+      const rel = wrapRel(i - phase);
+      const theta = rel * 0.73;
+      const op = 1 - THREE.MathUtils.smoothstep(Math.abs(rel), 1.35, 1.8);
+      m.visible = op > 0.01 && Math.cos(theta) > 0;
+      if (!m.visible) return;
+      m.position.set(Math.sin(theta) * trackR, rel * pitch, Math.cos(theta) * TRACK_DEPTH - 0.28);
+      m.rotation.y = Math.atan2(TRACK_DEPTH * Math.sin(theta), trackR * Math.cos(theta));
+      m.rotation.x = rel * -0.01 + lean * 0.4;
+      m.rotation.z = -lean * 0.5;
+      m.scale.setScalar(scale);
+      const u = m.material.uniforms; u.uBend.value = bend; u.uTime.value = time; u.uOpacity.value = op; u.uRipple.value = reduce ? 0 : 0.006;
+    });
+  }
+
+  let shown = -1;
+  function updateLabel(force) {
+    const i = ((Math.round(phase) % N) + N) % N;
+    if (i === shown && !force) return; shown = i;
+    canvas.setAttribute('aria-label', describe(i));
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (last === null) last = now;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (GALLERY && active && !reduce) target += dt * 0.12;
+    const prev = phase;
+    phase = reduce ? target : phase + (target - phase) * (1 - Math.exp(-13 * dt));
+    const vel = dt > 0 ? (phase - prev) / dt : 0;
+    velS += (vel - velS) * (1 - Math.exp(-10 * dt));
+    if (!reduce) time += dt;
+    layout(); updateLabel();
+    renderer.render(scene, camera);
+  }
+  function syncRunning() {
+    const should = onScreen && !document.hidden && active;
+    if (should && !running) { running = true; last = null; raf = requestAnimationFrame(frame); }
+    else if (!should && running) { running = false; cancelAnimationFrame(raf); last = null; }
+  }
+
+  /* scroll progress → target index (page mode) */
+  const range = () => section.offsetHeight - innerHeight;
+  const posFor = (idx) => section.offsetTop + (idx / (N - 1)) * range();
+  function fromScroll() {
+    if (GALLERY) return;
+    const pr = Math.min(1, Math.max(0, (scrollY - section.offsetTop) / Math.max(1, range())));
+    target = pr * (N - 1);
+    if (pr > 0.02 && hint) hint.classList.add('is-gone');
+  }
+  let snapT = 0, drag = null;
+  function goTo(idx) {
+    idx = GALLERY ? idx : Math.max(0, Math.min(N - 1, idx));
+    if (GALLERY) { target = idx; if (reduce) phase = idx; return; }
+    // jump the scroll instantly; the damped phase provides the motion
+    window.scrollTo({ top: posFor(idx), behavior: 'instant' });
+    target = idx; if (reduce) phase = idx;
+  }
+  addEventListener('scroll', () => {
+    fromScroll();
+    clearTimeout(snapT);
+    if (drag || GALLERY) return;
+    snapT = setTimeout(() => {
+      const top = section.offsetTop, bottom = top + range();
+      if (scrollY <= top + 1 || scrollY >= bottom - 1) return; // only snap inside the reel
+      const near = Math.round(target);
+      if (Math.abs(target - near) > 0.01) goTo(near);
+    }, 180);
+  }, { passive: true });
+
+  /* drag: horizontal left advances; vertical down advances (mouse/pen). Touch keeps native vertical scroll. */
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t0: GALLERY ? target : Math.round(target * 1000) / 1000, touch: e.pointerType === 'touch' };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    canvas.classList.add('is-drag');
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    const adv = (drag.touch ? -dx : -dx + dy) / Math.max(240, vw * 0.32);
+    let t = drag.t0 + adv;
+    if (!GALLERY) { t = Math.max(0, Math.min(N - 1, t)); window.scrollTo({ top: posFor(t), behavior: 'instant' }); }
+    target = t;
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    try { if (canvas.hasPointerCapture(drag.id)) canvas.releasePointerCapture(drag.id); } catch (err) {}
+    drag = null; canvas.classList.remove('is-drag');
+    goTo(Math.round(target));
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('lostpointercapture', (e) => { if (drag && e.pointerId === drag.id) endDrag(e); });
+
+  /* keyboard */
+  canvas.addEventListener('keydown', (e) => {
+    const cur = Math.round(target);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  });
+
+  /* lifecycle */
+  const io = new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; syncRunning(); });
+  io.observe(stage);
+  const onVis = () => syncRunning();
+  document.addEventListener('visibilitychange', onVis);
+  const onReduce = (e) => { reduce = e.matches; if (reduce) phase = target; };
+  reduceMQ.addEventListener('change', onReduce);
+  const ro = new ResizeObserver(() => { resize(); if (!running) { layout(); renderer.render(scene, camera); } });
+  ro.observe(stage);
+
+  /* embedded gallery preview: same-origin handshake with the parent */
+  if (GALLERY && window.parent !== window) {
+    addEventListener('message', (e) => {
+      if (e.origin !== location.origin || e.source !== window.parent) return;
+      const d = e.data || {};
+      if (d.type === 'set-active') { active = !!d.active; syncRunning(); }
+      if (d.type === 'still-active?') window.parent.postMessage({ type: 'still-active' }, location.origin);
+    });
+    window.parent.postMessage({ type: 'website-ready' }, location.origin);
+  }
+
+  function destroy() {
+    cancelAnimationFrame(raf); running = false;
+    io.disconnect(); ro.disconnect();
+    document.removeEventListener('visibilitychange', onVis);
+    reduceMQ.removeEventListener('change', onReduce);
+    meshes.forEach((m) => { m.material.uniforms.uMap.value.dispose(); m.material.dispose(); });
+    geometry.dispose(); renderer.dispose();
+  }
+  addEventListener('pagehide', (e) => { if (!e.persisted) destroy(); });
+
+  resize(); fromScroll(); phase = target; layout(); updateLabel(true);
+  renderer.render(scene, camera);
+  syncRunning();
+  window.__reel = { get phase() { return phase; }, get target() { return target; }, get running() { return running; }, meshes, goTo };
+}
+boot();
+
+/* anchor links: plain smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+  const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+  e.preventDefault(); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: reduce ? 'instant' : 'smooth' });
+}));
+</script>
+</body>
+</html>

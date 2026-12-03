@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentín Caminos Martínez, desarrollador full stack</title>
+<meta name="description" content="Técnico agropecuario y desarrollador full stack en Tandil: sistemas de gestión en Java y React para clientes reales." />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet" />
+<style>
+/* Hallmark · shape: Narrative Index (swapped from Long Document: the owner asked for scroll animation and a timeline) · genre: editorial · theme: Solstice (deal 3/3, seed personal-portfolio-full-stack-e323·cb236bfa·2026-11-22·r0) · redesign: full · job: hire · draw: f2e705
+ * hero: Corridor · nav: edge-aligned (wordmark, work, language, email) · footer: index columns · imagery: the product (one demo capture) and the owner's portrait · signature: the cmz ear tag hanging over the headline, swinging once · solstice: long-light
+ * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, the index ran long; products set a step larger than the lab rows */
+/* Hallmark · dropped #furrows, #marquee · the drawn furrows were an illustration (80) and the stack marquee a loop; the stack lives in each case now */
+/* Hallmark · dismissed 58 · the page holds ES and EN, one always hidden by data-lang; each language stays near the budget */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --nav-h: 72px;
+  --hero-head: clamp(3rem, 5vw + 1rem, 5.75rem);
+  --figure: clamp(2.5rem, 2.5vw + 1.25rem, 4rem);
+  --band-text: var(--color-paper);
+  --band-soft: color-mix(in oklab, var(--color-paper) 72%, var(--color-ink));
+  --band-rule: color-mix(in oklab, var(--color-paper) 22%, var(--color-ink));
+}
+
+html[data-lang="es"] .en, html[data-lang="en"] .es { display: none !important; }
+html.lenis, html.lenis body { height: auto; }
+
+.small { font: 600 var(--text-xs)/1.35 var(--font-outlier); color: var(--color-muted); }
+.lead { color: var(--color-ink-2); }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-outlier); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); font: 600 var(--text-md)/1 var(--font-outlier); text-decoration: none; border-bottom: var(--rule-bar) solid var(--color-ink); transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.link:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.link:active { transform: translateY(1px); }
+.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid transparent; transition: border-color var(--dur-short) var(--ease-out); }
+.nav.is-scrolled { border-color: var(--color-rule); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav-h); }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); color: var(--color-ink); text-decoration: none; font: 400 var(--text-lg)/1 var(--font-display); white-space: nowrap; }
+.wordmark svg { width: 26px; height: 32px; flex-shrink: 0; }
+.wordmark:focus-visible, .nav a:focus-visible, .lang button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.nav-right { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-right > a { color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.nav-right > a:hover { color: var(--color-accent); }
+.lang { display: inline-flex; border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); }
+.lang button { min-height: 32px; min-width: 40px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 600 var(--text-xs)/1 var(--font-outlier); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.lang button:hover { background: var(--color-paper-3); }
+.lang button:active { transform: translateY(1px); }
+.lang button[aria-pressed="true"] { background: var(--color-paper-3); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* hero: Corridor */
+.hero { min-height: calc(100svh - var(--nav-h)); display: grid; place-items: center; padding: var(--space-2xl) var(--gutter) var(--space-3xl); }
+.hero-col { width: 100%; max-width: 52rem; font-size: var(--text-lead); }
+.tag-mark { width: 84px; height: 101px; margin-bottom: var(--space-lg); transform-origin: 50% 12%; }
+.hero h1 { font-size: var(--hero-head); line-height: 0.98; max-width: 14ch; }
+.hero .lead { margin-top: var(--space-lg); max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
+
+/* the case */
+.case { padding-block: var(--section-gap-s) var(--section-gap); }
+.case .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.case h2 { max-width: 12ch; }
+.case .lead { margin-top: var(--space-md); }
+.figures { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); margin-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); }
+.figures > div { padding: var(--space-md) var(--space-lg) 0; border-left: var(--rule-hair) solid var(--color-rule); }
+.figures > div:first-child { padding-left: 0; border-left: 0; }
+.figures b { display: block; font: 400 var(--figure)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.figures span { display: block; margin-top: var(--space-xs); }
+.facts { margin: var(--space-xl) 0 0; display: grid; gap: var(--space-md); }
+.facts div { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.facts dt { font: 600 var(--text-xs)/1.5 var(--font-outlier); color: var(--color-muted); }
+.facts dd { margin: 0; color: var(--color-ink-2); }
+.case .actions { margin-top: var(--space-xl); }
+.shot { margin: 0; }
+.shot [data-slot] { aspect-ratio: 2 / 1; border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); }
+.shot [data-slot] > img { object-position: 50% 66%; outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; filter: none; }
+.shot figcaption { margin-top: var(--space-md); }
+
+/* the road: ink band */
+.road { background: var(--color-ink); color: var(--band-text); padding-block: var(--section-gap-s); }
+.road h2 { color: var(--band-text); }
+.road .lead { margin-top: var(--space-md); color: var(--band-soft); }
+.stops-wrap { position: relative; margin-top: var(--space-2xl); }
+.stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap-columns); }
+.stops-wrap::before, .road-fill { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--band-rule); }
+.road-fill { height: 2px; top: 6px; background: var(--color-gold); transform-origin: left center; transform: scaleX(1); }
+.js .road-fill { transform: scaleX(0); }
+.stop { position: relative; padding-top: var(--space-xl); }
+.stop::before { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--color-ink); border: var(--rule-bar) solid var(--band-soft); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.stop.is-lit::before { border-color: var(--color-gold); }
+.stop.is-now::before { background: var(--color-gold); border-color: var(--color-gold); }
+.stop time { display: block; font: 600 var(--text-xs)/1.3 var(--font-outlier); color: var(--color-gold-2); }
+.stop h3 { margin-top: var(--space-sm); color: var(--band-text); font-size: var(--text-title); }
+.stop p { margin-top: var(--space-xs); color: var(--band-soft); font-size: var(--text-sm); max-width: 28ch; }
+
+/* the index */
+.work { padding-block: var(--section-gap) var(--section-gap-s); }
+.work-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.work-head .lead { justify-self: end; }
+.index { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; border-top: var(--rule-bar) solid var(--color-ink); }
+.index li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.index a, .index .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 1fr) minmax(0, 3fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-lg); color: inherit; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.index a:hover { background: var(--color-paper-2); }
+.index a:hover h3 { color: var(--color-accent); }
+.index a:active { transform: translateY(1px); }
+.index a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.index h3 { font-size: var(--text-xl); transition: color var(--dur-short) var(--ease-out); }
+.index .is-product h3 { font-size: var(--text-2xl); }
+.index .is-product a, .index .is-product .row { padding-block: var(--space-xl); }
+.index-note { margin-top: var(--space-lg); }
+.index-note a { color: var(--color-ink); }
+.index-note a:hover { color: var(--color-accent); }
+.index p { color: var(--color-ink-2); max-width: 46ch; }
+.index .year { font-variant-numeric: tabular-nums; }
+.index .lab-start { border-top: var(--rule-bar) solid var(--color-ink); }
+
+/* where */
+.where { padding-block: var(--section-gap-s) var(--section-gap); }
+.where .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.portrait { margin: 0; }
+.portrait [data-slot] { aspect-ratio: 4 / 5; }
+.portrait [data-slot] > img { object-position: 50% 30%; outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
+.portrait figcaption { margin-top: var(--space-md); }
+.where h2 { max-width: 14ch; }
+.where .facts div { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); padding-block: var(--space-md) 0; }
+.where .facts dd { font-size: var(--text-lg); color: var(--color-ink); }
+.fill { padding: 0 var(--space-2xs); border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent); border-radius: 3px; color: var(--color-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; font-size: var(--text-md); }
+
+/* logo exploration */
+.marks { background: var(--color-paper-2); padding-block: var(--section-gap-s); border-block: var(--rule-hair) solid var(--color-rule); }
+.marks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-2xl); border-top: var(--rule-bar) solid var(--color-ink); }
+.marks-grid figure { margin: 0; padding: var(--space-xl) var(--space-lg) 0; border-left: var(--rule-hair) solid var(--color-rule); display: grid; justify-items: center; gap: var(--space-lg); }
+.marks-grid figure:first-child { border-left: 0; }
+.marks-grid svg { height: 120px; width: auto; }
+.marks-grid figcaption { text-align: center; }
+
+/* contact */
+.contact { padding-block: var(--section-gap) var(--section-gap-s); }
+.contact .mail { display: inline-block; margin-top: var(--space-xl); font: 400 var(--text-section)/1.05 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; overflow-wrap: anywhere; transition: color var(--dur-short) var(--ease-out); }
+.contact .mail:hover { color: var(--color-accent); }
+.contact .mail:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.contact .actions { gap: var(--space-xl); }
+
+/* footer: index columns */
+.footer { border-top: var(--rule-bar) solid var(--color-ink); padding-block: var(--space-2xl) var(--space-xl); }
+.footer .container { display: grid; grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 2fr)) minmax(0, 3fr); gap: var(--gap-columns); }
+.footer ul { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: grid; gap: var(--space-xs); }
+.footer a { color: var(--color-ink-2); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+.footer a:hover { color: var(--color-accent); text-decoration: underline; }
+.footer a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.footer .wordmark { font-size: var(--text-xl); }
+.footer p.small { margin-top: var(--space-sm); }
+
+/* one reveal */
+.js [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 40ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (max-width: 60rem) {
+  .nav-right > a.nav-work { display: none; }
+  .case .container, .where .container, .work-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .work-head .lead { justify-self: start; }
+  .stops { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-left: var(--space-xl); }
+  .stops-wrap::before, .road-fill { left: 7px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+  .road-fill { width: 2px; left: 6px; transform-origin: center top; transform: scaleY(1); }
+  .js .road-fill { transform: scaleY(0); }
+  .stop { padding-top: 0; }
+  .stop::before { left: calc(-1 * var(--space-xl)); top: var(--space-3xs); }
+  .index a, .index .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .index li p, .index li .stack { display: none; }
+  .marks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .marks-grid figure:nth-child(3) { border-left: 0; }
+  .marks-grid figure { padding-bottom: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .footer .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .nav-right { gap: var(--space-md); }
+  .nav .wordmark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .facts div, .where .facts div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .footer .container { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .js .road-fill { transform: none; }
+  .btn, .link, .lang button, .index a { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="tag" viewBox="0 0 100 120">
+      <path d="M50 3c11 0 19 8 19 18v8l17 11c6 4 9 10 9 17v42c0 11-8 18-18 18H23C13 117 5 110 5 99V57c0-7 3-13 9-17l17-11v-8C31 11 39 3 50 3Z" fill="var(--color-gold)" stroke="var(--color-ink)" stroke-width="4"/>
+      <circle cx="50" cy="20" r="7" fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="4"/>
+      <text x="50" y="88" text-anchor="middle" font-family="var(--font-outlier)" font-weight="600" font-size="30" fill="var(--color-ink)">cmz</text>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="nav" id="nav" aria-label="Principal">
+  <div class="container">
+    <a href="#top" class="wordmark" aria-label="Valentín Caminos Martínez, inicio">
+      <svg aria-hidden="true"><use href="#tag"/></svg>
+      <span>Valentín Caminos</span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-work" href="#casos"><span class="es">Trabajo</span><span class="en">Work</span></a>
+      <a class="nav-work" href="#historia"><span class="es">Historia</span><span class="en">Story</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#contacto"><span class="es">Escribime</span><span class="en">Email me</span></a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- hero -->
+<header class="hero" id="top">
+  <div class="hero-col">
+    <svg class="tag-mark" id="tagMark" viewBox="0 0 100 120" role="img" aria-label="Logo cmz, una caravana de ganado"><use href="#tag"/></svg>
+    <h1>
+      <span class="es">De la Escuela Granja al backend.</span>
+      <span class="en">From farm school to the backend.</span>
+    </h1>
+    <p class="lead es">Hago sistemas de gestión para clientes reales, en Java y React.</p>
+    <p class="lead en">I build management systems for real clients, in Java and React.</p>
+    <div class="actions">
+      <a class="btn" href="#casos"><span class="es">Ver el trabajo</span><span class="en">See the work</span></a>
+      <a class="link" href="mailto:caminosmartinezvalentin@gmail.com"><span class="es">Escribime</span><span class="en">Email me</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- the case, opened -->
+<section class="case" id="casos" aria-labelledby="case-h">
+  <div class="container">
+    <div>
+      <h2 id="case-h"><span class="es">Doce salas, una sola pantalla.</span><span class="en">Twelve barns, one screen.</span></h2>
+      <p class="lead es">Gestión de salas: un campo que llevaba todo en planillas.</p>
+      <p class="lead en">Barn management: a farm that ran on spreadsheets.</p>
+      <div class="figures">
+        <div><b class="num" data-count="13000" data-suffix="+">13.000+</b><span class="small"><span class="es">animales en el sistema</span><span class="en">animals in the system</span></span></div>
+        <div><b class="num" data-count="12">12</b><span class="small"><span class="es">salas con stock y alertas</span><span class="en">barns with stock and alerts</span></span></div>
+      </div>
+      <dl class="facts">
+        <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
+          <dd class="es">Stock por sala, medicamentos, tratamientos pendientes y reportes PDF y Excel automáticos. Único desarrollador.</dd>
+          <dd class="en">Per-barn stock, medicine, pending treatments and automatic PDF and Excel reports. Sole developer.</dd></div>
+        <div><dt>Stack</dt><dd class="stack">Java, Spring Boot, PostgreSQL, Flyway, Next.js, Docker</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="link" href="https://www.youtube.com/watch?v=rYUH2OcRMlk" target="_blank" rel="noopener"><span class="es">Ver la demo</span><span class="en">Watch the demo</span></a>
+        <a class="link" href="https://gestionsalas.cloud/" target="_blank" rel="noopener">gestionsalas.cloud</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <div data-slot="salas" data-kind="product" data-alt="Panel general de salas con el semáforo de carga de datos">
+        <img src="img/salas.jpg" width="1280" height="720" alt="Panel general de Gestión de salas: tarjetas por sala con stock, ocupación y estado de carga" loading="lazy" />
+      </div>
+      <figcaption class="small"><span class="es">El panel general, con datos de ejemplo.</span><span class="en">The main dashboard, with sample data.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- the road -->
+<section class="road" id="historia" aria-labelledby="road-h">
+  <div class="container">
+    <h2 id="road-h"><span class="es">El camino, en cinco paradas.</span><span class="en">The road, in five stops.</span></h2>
+    <p class="lead es">Primero el campo, después el código. Hoy, las dos cosas.</p>
+    <p class="lead en">First the farm, then the code. Now, both.</p>
+    <div class="stops-wrap" id="timeline">
+    <span class="road-fill" id="tlProgress" aria-hidden="true"></span>
+    <ol class="stops">
+      <li class="stop"><time datetime="2019"><span class="es">2012 a 2019</span><span class="en">2012 to 2019</span></time>
+        <h3>Escuela Granja</h3>
+        <p class="es">Técnico en Producción Agropecuaria, en Tandil.</p><p class="en">Agricultural Production Technician, in Tandil.</p></li>
+      <li class="stop"><time datetime="2021">2021</time>
+        <h3>TUDAI, UNICEN</h3>
+        <p class="es">La primera línea de código.</p><p class="en">The first line of code.</p></li>
+      <li class="stop"><time datetime="2024">2024</time>
+        <h3>Genio Contable</h3>
+        <p class="es">Un chatbot y agentes de IA sobre Temporal.</p><p class="en">A chatbot and AI agents on Temporal.</p></li>
+      <li class="stop"><time datetime="2025">2025</time>
+        <h3 class="es">Freelance</h3><h3 class="en">Freelance</h3>
+        <p class="es">Un estudio legal, y de vuelta al campo.</p><p class="en">A law firm, and back to the farm.</p></li>
+      <li class="stop is-now"><time datetime="2026"><span class="es">2026, hoy</span><span class="en">2026, now</span></time>
+        <h3>Strix Booking</h3>
+        <p class="es">Mi propio SaaS, con un socio.</p><p class="en">My own SaaS, with a partner.</p></li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<!-- the work as an index -->
+<section class="work" aria-labelledby="work-h">
+  <div class="container">
+    <div class="work-head">
+      <h2 id="work-h"><span class="es">Tres productos y cinco experimentos.</span><span class="en">Three products, five experiments.</span></h2>
+      <p class="lead es">Arriba lo que usan clientes. Abajo, lo que hice para aprender.</p>
+      <p class="lead en">Above, what clients use. Below, what I built to learn.</p>
+    </div>
+    <ul class="index">
+      <li class="is-product" data-reveal style="--i:0"><div class="row">
+        <h3>Strix Booking</h3>
+        <p class="es">Turnos para negocios con varias sucursales. Multi-tenant, hexagonal.</p><p class="en">Bookings for multi-branch businesses. Multi-tenant, hexagonal.</p>
+        <span class="small year">2026</span>
+        <span class="small stack">Java 21, Spring Boot 4, React 19, Redis, Auth0</span></div></li>
+      <li class="is-product" data-reveal style="--i:1"><a href="https://estudiocga.ar/" target="_blank" rel="noopener">
+        <h3>Estudio CGA</h3>
+        <p class="es">Reclamos por vuelos: casos, documentos y avisos por email, con cuatro perfiles.</p><p class="en">Flight claims: cases, documents and email notices, across four roles.</p>
+        <span class="small year">2025</span>
+        <span class="small stack">Java, Spring Boot, PostgreSQL, React, JWT</span></a></li>
+      <li class="is-product" data-reveal style="--i:2"><div class="row">
+        <h3>Genio Contable</h3>
+        <p class="es">Backend de una startup de IA: chatbot y flujos de agentes confiables.</p><p class="en">Backend at an AI startup: a chatbot and reliable agent workflows.</p>
+        <span class="small year">2024</span>
+        <span class="small stack">Python, Pydantic AI, Temporal.io</span></div></li>
+      <li class="lab-start" data-reveal style="--i:3"><a href="https://github.com/ValenCMz/chat_cohereAi_react" target="_blank" rel="noopener">
+        <h3>Cohere chat</h3><p class="es">Mi primer chatbot con un LLM.</p><p class="en">My first LLM chatbot.</p>
+        <span class="small year">2023</span><span class="small stack">React, Cohere</span></a></li>
+      <li data-reveal style="--i:4"><a href="https://github.com/ValenCMz/RandomMovie" target="_blank" rel="noopener">
+        <h3>Discord Movie Bot</h3><p class="es">Recomienda películas al azar.</p><p class="en">Random movie picks.</p>
+        <span class="small year">2023</span><span class="small stack">Node.js, Discord.js</span></a></li>
+      <li data-reveal style="--i:5"><a href="https://github.com/ValenCMz/programacion3_2023/tree/main/programacion3/Tpe_segundaEntrega" target="_blank" rel="noopener">
+        <h3 class="es">Rutas con grafos</h3><h3 class="en">Graph routing</h3><p class="es">Una red de subte con greedy y backtracking.</p><p class="en">A subway network with greedy and backtracking.</p>
+        <span class="small year">2023</span><span class="small stack">Java</span></a></li>
+      <li data-reveal style="--i:6"><a href="https://igrivas.github.io/Entregable_Interfaces/TP3/4EnLinea.html" target="_blank" rel="noopener">
+        <h3 class="es">4 en línea</h3><h3 class="en">Connect four</h3><p class="es">Un juego en Canvas, diseñado en Figma.</p><p class="en">A Canvas game, designed in Figma.</p>
+        <span class="small year">2023</span><span class="small stack">JavaScript, Canvas</span></a></li>
+      <li data-reveal style="--i:7"><a href="https://valencmz.github.io/weather-app-react/" target="_blank" rel="noopener">
+        <h3>Weather App</h3><p class="es">El clima en tiempo real.</p><p class="en">Live weather.</p>
+        <span class="small year">2023</span><span class="small stack">React, API</span></a></li>
+    </ul>
+    <p class="small index-note"><span class="es">El sistema interno del estudio, por dentro:</span><span class="en">The firm’s internal system, from the inside:</span> <a href="https://youtu.be/zxMMSZWPzDI" target="_blank" rel="noopener"><span class="es">la demo de Estudio CGA</span><span class="en">the Estudio CGA demo</span></a>.</p>
+  </div>
+</section>
+
+<!-- where it is -->
+<section class="where" id="ahora" aria-labelledby="where-h">
+  <div class="container">
+    <figure class="portrait">
+      <div data-slot="portrait" data-alt="Retrato de Valentín">
+        <img src="img/me.png" width="1024" height="1536" alt="Valentín Caminos Martínez, sonriendo, con remera gris" loading="lazy" />
+      </div>
+      <figcaption class="small">Tandil, Buenos Aires.</figcaption>
+    </figure>
+    <div>
+      <h2 id="where-h"><span class="es">Desde Tandil, en remoto.</span><span class="en">From Tandil, working remotely.</span></h2>
+      <dl class="facts">
+        <div><dt><span class="es">Construyendo</span><span class="en">Building</span></dt>
+          <dd class="es">Strix Booking, rumbo a la venta.</dd><dd class="en">Strix Booking, heading to launch.</dd></div>
+        <div><dt><span class="es">Desarrollando</span><span class="en">Developing</span></dt>
+          <dd class="es">Un módulo para la planta de alimento: tareas desde una tablet y un informe semanal por email.</dd>
+          <dd class="en">A feed mill module: tasks logged from a tablet and a weekly email report.</dd></div>
+        <div><dt><span class="es">Aprendiendo</span><span class="en">Learning</span></dt>
+          <dd class="es">AI engineering: LLMs y agentes en producción.</dd><dd class="en">AI engineering: LLMs and agents in production.</dd></div>
+        <div><dt><span class="es">Fuera del código</span><span class="en">Off the clock</span></dt>
+          <dd class="es">Música mientras programo, videojuegos y correr. <span class="fill" data-fill="hobbies">qué estás escuchando, jugando o corriendo</span></dd>
+          <dd class="en">Music while I code, video games and running. <span class="fill" data-fill="hobbies">what you are listening to, playing or running</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- logo exploration (prototype only) -->
+<section class="marks" aria-labelledby="marks-h">
+  <div class="container">
+    <h2 id="marks-h"><span class="es">Cuatro ideas para el logo.</span><span class="en">Four ideas for the logo.</span></h2>
+    <div class="marks-grid">
+      <figure><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#tag"/></svg><figcaption class="small"><span class="es">A, la caravana</span><span class="en">A, the ear tag</span></figcaption></figure>
+      <figure>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="var(--color-ink)" stroke-width="6" stroke-linecap="round"><path d="M44 30a22 22 0 1 0 0 44"/><path d="M58 74V42m0 0c0-8 14-8 14 0v32m0-32c0-8 14-8 14 0v32"/></g><g stroke="var(--color-gold)" stroke-width="2"><path d="M10 92h100M18 100h84M26 108h68"/></g></svg>
+        <figcaption class="small"><span class="es">B, los surcos</span><span class="en">B, the furrows</span></figcaption></figure>
+      <figure>
+        <svg viewBox="0 0 160 120" aria-hidden="true"><text x="80" y="74" text-anchor="middle" font-family="var(--font-display)" font-size="44" fill="var(--color-ink)">{cmz}</text></svg>
+        <figcaption class="small"><span class="es">C, el código</span><span class="en">C, the code</span></figcaption></figure>
+      <figure>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-ink)" stroke-width="3"/><circle cx="60" cy="60" r="43" fill="none" stroke="var(--color-gold)" stroke-width="1"/><text x="60" y="74" text-anchor="middle" font-family="var(--font-display)" font-size="40" fill="var(--color-ink)">vcm</text></svg>
+        <figcaption class="small"><span class="es">D, el sello</span><span class="en">D, the seal</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- contact -->
+<section class="contact" id="contacto" aria-labelledby="contact-h">
+  <div class="container">
+    <h2 id="contact-h"><span class="es">Contame qué hay que resolver.</span><span class="en">Tell me what needs solving.</span></h2>
+    <a class="mail" href="mailto:caminosmartinezvalentin@gmail.com">caminosmartinezvalentin@gmail.com</a>
+    <div class="actions">
+      <a class="link" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="cv-valentin-caminos-martinez.pdf" download><span class="es">Descargar el CV</span><span class="en">Download the CV</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>
+      <a href="#top" class="wordmark" aria-label="Volver arriba"><svg aria-hidden="true"><use href="#tag"/></svg><span>Valentín Caminos</span></a>
+      <p class="small"><span class="es">Desarrollador full stack y técnico agropecuario.</span><span class="en">Full stack developer and agricultural technician.</span></p>
+    </div>
+    <div><p class="small"><span class="es">En esta página</span><span class="en">On this page</span></p>
+      <ul><li><a href="#casos"><span class="es">Trabajo</span><span class="en">Work</span></a></li><li><a href="#historia"><span class="es">Historia</span><span class="en">Story</span></a></li><li><a href="#ahora"><span class="es">Ahora</span><span class="en">Now</span></a></li></ul></div>
+    <div><p class="small"><span class="es">En otros lados</span><span class="en">Elsewhere</span></p>
+      <ul><li><a href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><p class="small">Tandil, 2026</p>
+      <p class="small"><span class="es">Hecho a mano, en HTML y CSS.</span><span class="en">Handmade, in HTML and CSS.</span></p></div>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* language */
+  function setLang(l) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'es').startsWith('en') ? 'en' : 'es'));
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  /* nav rule */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* one reveal */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach((el) => (reduce ? el.classList.add('is-in') : io.observe(el)));
+
+  const stops = [...document.querySelectorAll('.stop')];
+  const fill = document.getElementById('tlProgress');
+  if (reduce || !window.gsap || !window.ScrollTrigger) { stops.forEach((s) => s.classList.add('is-lit')); fill.style.transform = 'none'; return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* smooth scroll */
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.12 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href'); if (id.length < 2) return;
+      e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : id, { offset: -72 });
+    }));
+  }
+
+  /* hero: the tag swings once, the column settles */
+  gsap.from('.hero-col > :not(.tag-mark)', { y: 8, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out' });
+  gsap.fromTo('#tagMark', { rotation: -14 }, { rotation: 0, duration: 1.6, ease: 'elastic.out(1, 0.35)', delay: 0.1 });
+
+  /* the road fills as you read it */
+  const vertical = matchMedia('(max-width: 60rem)');
+  const prop = () => (vertical.matches ? 'scaleY' : 'scaleX');
+  ScrollTrigger.create({
+    trigger: '#timeline', start: 'top 75%', end: 'bottom 45%', scrub: true,
+    onUpdate: (s) => {
+      gsap.set(fill, { [prop()]: s.progress, [vertical.matches ? 'scaleX' : 'scaleY']: 1 });
+      stops.forEach((st, i) => st.classList.toggle('is-lit', s.progress >= i / (stops.length - 1) - 0.01));
+    },
+  });
+
+  /* the two figures count up once */
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const target = +el.dataset.count, obj = { v: 0 };
+    const fmt = () => Math.round(obj.v).toLocaleString(root.lang === 'en' ? 'en-US' : 'es-AR') + (el.dataset.suffix || '');
+    ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(obj, { v: target, duration: 1.6, ease: 'power2.out', onUpdate: () => (el.textContent = fmt()) }) });
+  });
+})();
+</script>
+</body>
+</html>
