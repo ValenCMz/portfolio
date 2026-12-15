@@ -55,7 +55,7 @@
     <div class="hero-foot">
       <figure class="hero-cat">
         <figcaption>Kaori</figcaption>
-        <img src="/img/kaori-juega.png" width="979" height="663" alt="Dibujo de Kaori, mi gatito, jugando con un ovillo" />
+        <img src="/img/kaori-juega.png" width="913" height="700" alt="Dibujo de Kaori, mi gatito, jugando con un ovillo" />
       </figure>
       <div class="cta">
         <a class="btn" href="#trabajo"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
@@ -304,8 +304,8 @@
         const [, R] = xs(), H = box.offsetHeight, k = rel(box.querySelector('.hero-cat img'), box);
         /* the drawing's yarn is cut where it leaves the ball; the page thread takes over from there,
            following the same wave the illustration had (points in the image's own pixels, 663 tall) */
-        const s = k.h / 663, at = (x, y) => [k.x + x * s, k.y + y * s];
-        const p = [at(829, 84), at(862, 80), at(896, 79), at(930, 93), at(958, 132), at(990, 167), at(1036, 180)];
+        const s = k.h / 700, at = (x, y) => [k.x + x * s, k.y + y * s];
+        const p = [at(596, 86), at(640, 78), at(686, 81), at(721, 107), at(748, 146), at(778, 174), at(824, 180)];
         const e = p[p.length - 1];
         const x = Math.max(e[0] + 30, R);
         /* end exactly where the work thread starts, coming in straight down */
