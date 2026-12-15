@@ -1,22 +1,406 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/portfolio/vite.svg" />
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentín Caminos Martínez · Full stack developer</title>
+<link rel="icon" href="/portfolio/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/portfolio/favicon.png" />
+<link rel="apple-touch-icon" href="/portfolio/apple-touch-icon.png" />
+<meta name="description" content="Desarrollador full stack en Tandil. Construyo sistemas en Java y React que usan negocios reales." />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/portfolio/assets/common-BBuhlwTC.js"></script>
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/common-B8PGHN3b.css">
+</head>
+<body>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+<a href="#top" class="logo-fix" aria-label="ValenCMz, inicio">
+  <img class="on-light" src="/portfolio/img/logo-full.png" width="900" height="114" alt="" />
+  <img class="on-dark" src="/portfolio/img/logo-full-on-dark.png" width="900" height="114" alt="" />
+</a>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <span class="brand-slot" aria-hidden="true"></span>
+    <div class="nav-r">
+      <span class="where mono">Tandil, AR · <span data-clock>--:--</span> <span class="tz">GMT-3</span></span>
+      <a class="hide-m" href="#trabajo"><span class="es">Trabajo</span><span class="en">Work</span></a>
+      <a class="hide-m" href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>valencmz</title>
-    <script type="module" crossorigin src="/portfolio/assets/index-LsqrLvnd.js"></script>
-    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-WpLdXiUr.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+  <svg class="thread" aria-hidden="true"><path/></svg>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="hero-lead es">Desarrollador full stack. Construyo <strong>sistemas que usan negocios reales</strong>, desde la base de datos hasta el deploy.</p>
+        <p class="hero-lead en">Full stack developer. I build <strong>systems real businesses run on</strong>, from the database to the deploy.</p>
+      </div>
+    </div>
+    <h1 class="name" aria-label="Valentín Caminos Martínez">
+      <span class="ln"><span>Valentín</span></span>
+      <span class="ln"><span>Caminos</span></span>
+      <span class="ln"><span>Martínez</span></span>
+    </h1>
+    <div class="hero-foot">
+      <figure class="hero-cat">
+        <figcaption>Kaori</figcaption>
+        <img src="/portfolio/img/kaori-juega.png" width="979" height="663" alt="Dibujo de Kaori, mi gatito, jugando con un ovillo" />
+      </figure>
+      <div class="cta">
+        <a class="btn" href="#trabajo"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
+        <a class="btn ghost" href="mailto:caminosmartinezvalentin@gmail.com"><span class="es">Escribime</span><span class="en">Email me</span></a>
+      </div>
+      <span class="scroll-hint mono" aria-hidden="true"><b></b><span class="es">Scrolleá, los proyectos van de costado</span><span class="en">Scroll, the work moves sideways</span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HORIZONTAL WORK -->
+<section class="work" id="trabajo" aria-label="Proyectos" data-dark>
+  <div class="track" id="track">
+    <svg class="thread" aria-hidden="true"><path/></svg>
+    <img class="kaori-salta" src="/portfolio/img/kaori-salta.png" width="858" height="626" alt="" />
+    <img class="kaori-trepa" src="/portfolio/img/kaori-trepa.png" width="271" height="760" alt="" />
+
+    <article class="panel">
+      <div class="p-info">
+        <p class="mono p-num"><span class="es">Proyecto propio</span><span class="en">Own project</span></p>
+        <h3>Strix Booking</h3>
+        <p class="mono p-role"><span class="es">Cofundador de Strix</span><span class="en">Co-founder of Strix</span></p>
+        <p class="p-desc es">Turnos online para cualquier negocio que trabaje con agenda, de una o de varias sucursales: agenda por profesional, reserva desde el celular con Google, Facebook o email, y suscripción por cuenta.</p>
+        <p class="p-desc en">Online booking for any business that runs on appointments, with one location or many: per-professional schedules, booking from a phone with Google, Facebook or email, and account-level subscriptions.</p>
+        <dl class="p-facts">
+          <div><dt><span class="es">Arquitectura</span><span class="en">Architecture</span></dt><dd><span class="es">Hexagonal por módulo, multi-tenant por cuenta</span><span class="en">Hexagonal per module, multi-tenant by account</span></dd></div>
+          <div><dt>Stack</dt><dd>Java 21, Spring Boot 4, React 19, PostgreSQL 16, Auth0, Docker</dd></div>
+        </dl>
+        <div class="p-links">
+          <a class="case" href="proyectos/strix-booking/"><span class="es">Ver caso</span><span class="en">Read the case</span> →</a>
+        </div>
+      </div>
+      <div class="p-visual">
+        <img src="/portfolio/img/panel-strix.jpg" width="1400" height="1100" alt="Agenda del negocio y tarjeta de reserva de Strix Booking" loading="lazy" />
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="p-info">
+        <p class="mono p-num"><span class="es">Cliente</span><span class="en">Client</span></p>
+        <h3><span class="es">Gestión de salas</span><span class="en">Room management</span></h3>
+        <p class="mono p-role"><span class="es">Freelance · Porcap · desde 2025 · en producción</span><span class="en">Freelance · Porcap · since 2025 · in production</span></p>
+        <p class="p-desc es">Reemplacé las planillas de Porcap, un establecimiento con 12 salas y más de 13.000 animales por un sistema web con semáforo por sala. Le sumé Planta, ya en producción, para planificar la semana de la planta de alimento. Único desarrollador.</p>
+        <p class="p-desc en">I replaced the spreadsheets of Porcap, an operation with 12 rooms and 13,000+ animals with a web app with a traffic light per room. I've added Plant, now in production, to plan the feed mill's week. Sole developer.</p>
+        <dl class="p-facts">
+          <div><dt><span class="es">Resultado</span><span class="en">Result</span></dt><dd><span class="es">Semáforo por sala y reportes PDF/Excel de 9 secciones</span><span class="en">Per-room traffic light and 9-section PDF/Excel reports</span></dd></div>
+          <div><dt>Stack</dt><dd>Java, Spring Boot, PostgreSQL, Next.js, Docker, nginx</dd></div>
+        </dl>
+        <div class="p-links">
+          <a class="case" href="proyectos/gestion-salas/"><span class="es">Ver caso</span><span class="en">Read the case</span> →</a>
+          <a href="proyectos/gestion-salas/#video"><span class="es">Ver video</span><span class="en">Watch video</span></a>
+          <a href="https://gestionsalas.cloud/" target="_blank" rel="noopener">gestionsalas.cloud ↗</a>
+        </div>
+      </div>
+      <div class="p-visual">
+        <img src="/portfolio/img/panel-salas.jpg" width="1400" height="1100" alt="Panel general de Gestión de salas con el semáforo de cada sala" loading="lazy" />
+        <span class="tag mono"><span class="es">Datos de ejemplo</span><span class="en">Sample data</span></span>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="p-info">
+        <p class="mono p-num"><span class="es">Cliente</span><span class="en">Client</span></p>
+        <h3>Estudio CGA</h3>
+        <p class="mono p-role"><span class="es">Freelance · 2025</span><span class="en">Freelance · 2025</span></p>
+        <p class="p-desc es">Un sistema para un estudio jurídico que lleva reclamos de seguros y aéreos: casos, documentos, estados, notas y avisos por email, con cuatro perfiles. También hice el sitio institucional.</p>
+        <p class="p-desc en">A system for a law firm handling insurance and airline claims: cases, documents, statuses, notes and email notices, across four roles. I also built the public site.</p>
+        <dl class="p-facts">
+          <div><dt><span class="es">Perfiles</span><span class="en">Roles</span></dt><dd><span class="es">Admin, asociado, broker y cliente</span><span class="en">Admin, associate, broker and client</span></dd></div>
+          <div><dt>Stack</dt><dd>Java, Spring Boot, PostgreSQL, React, Tailwind CSS, JWT</dd></div>
+        </dl>
+        <div class="p-links">
+          <a class="case" href="proyectos/estudio-cga/"><span class="es">Ver caso</span><span class="en">Read the case</span> →</a>
+          <a href="proyectos/estudio-cga/#video"><span class="es">Ver video</span><span class="en">Watch video</span></a>
+          <a href="https://estudiocga.ar/" target="_blank" rel="noopener">estudiocga.ar ↗</a>
+        </div>
+      </div>
+      <div class="p-visual">
+        <img src="/portfolio/img/panel-cga.jpg" width="1400" height="1100" alt="Panel de administración y panel del cliente de Estudio CGA" loading="lazy" />
+        <span class="tag mono"><span class="es">Datos de prueba</span><span class="en">Test data</span></span>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="p-info">
+        <p class="mono p-num">Startup</p>
+        <h3>Genio Contable</h3>
+        <p class="mono p-role"><span class="es">Backend · startup de IA · 2024 a 2025</span><span class="en">Backend · AI startup · 2024 to 2025</span></p>
+        <p class="p-desc es">Un chatbot de IA que responde consultas de usuarios y flujos de agentes orquestados para que las tareas largas terminen siempre.</p>
+        <p class="p-desc en">An AI chatbot answering user questions, and orchestrated agent workflows so long tasks always finish.</p>
+        <dl class="p-facts">
+          <div><dt>Stack</dt><dd>Python, Pydantic AI, Temporal.io, Next.js</dd></div>
+        </dl>
+      </div>
+      <div class="p-visual">
+        <img src="/portfolio/img/panel-genio.jpg" width="1400" height="1100" alt="" loading="lazy" />
+      </div>
+    </article>
+
+    <div class="panel panel-lab">
+      <div class="lab">
+        <p class="mono p-num">Lab</p>
+        <h3><span class="es">Otros proyectos.</span><span class="en">Other projects.</span></h3>
+        <p class="es">Proyectos chicos, experimentos y trabajos de la facultad.</p>
+        <p class="en">Side projects, experiments and university coursework.</p>
+      </div>
+      <ul class="lab-list">
+        <li><a href="https://github.com/ValenCMz/chat_cohereAi_react" target="_blank" rel="noopener"><strong>Cohere chat</strong><span class="d es">Mi primer chatbot con un LLM</span><span class="d en">My first LLM chatbot</span><span class="mono">React ↗</span></a></li>
+        <li><a href="https://github.com/ValenCMz/RandomMovie" target="_blank" rel="noopener"><strong>Discord Movie Bot</strong><span class="d es">Recomienda películas al azar</span><span class="d en">Random movie picks</span><span class="mono">Node ↗</span></a></li>
+        <li><a href="https://github.com/ValenCMz/programacion3_2023/tree/main/programacion3/Tpe_segundaEntrega" target="_blank" rel="noopener"><strong><span class="es">Rutas con grafos</span><span class="en">Graph routing</span></strong><span class="d es">Greedy y backtracking en Java</span><span class="d en">Greedy and backtracking in Java</span><span class="mono">Java ↗</span></a></li>
+        <li><a href="https://igrivas.github.io/Entregable_Interfaces/TP3/4EnLinea.html" target="_blank" rel="noopener"><strong><span class="es">4 en línea</span><span class="en">Connect four</span></strong><span class="d es">Juego en Canvas, diseñado en Figma</span><span class="d en">Canvas game, designed in Figma</span><span class="mono">JS ↗</span></a></li>
+        <li><a href="https://valencmz.github.io/weather-app-react/" target="_blank" rel="noopener"><strong>Weather App</strong><span class="d es">Clima en tiempo real</span><span class="d en">Live weather</span><span class="mono">React ↗</span></a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="progress" aria-hidden="true"><span class="bar"><i id="pBar"></i></span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre-mi">
+  <svg class="thread" aria-hidden="true"><path/></svg>
+  <div class="wrap about-grid">
+    <div class="photo-col">
+      <figure class="photo"><img src="/portfolio/img/me.png" width="1024" height="1536" alt="Valentín Caminos Martínez" loading="lazy" /></figure>
+      <img class="kaori-duerme" src="/portfolio/img/kaori-duerme.png" width="704" height="413" alt="" loading="lazy" />
+    </div>
+    <div>
+      <p class="statement es">Soy Valentín, desarrollador full stack de Tandil. Me formé en la UNICEN como Desarrollador de Aplicaciones Informáticas. Kaori, el de arriba, era mi compañero de escritorio.</p>
+      <p class="statement en">I'm Valentín, a full stack developer from Tandil, Argentina. I trained as a Software Application Developer at UNICEN. Kaori, the one up top, was my desk buddy.</p>
+      <p class="looking"><span class="es">Busco sumarme a un equipo como desarrollador full stack o backend, remoto o en Tandil. También tomo proyectos freelance.</span><span class="en">I'm looking to join a team as a full stack or backend developer, remote or in Tandil. I also take on freelance projects.</span></p>
+      <div class="about-cols">
+        <div>
+          <h4><span class="es">Recorrido</span><span class="en">Path</span></h4>
+          <ul class="rows">
+            <li><span>2026 — <span class="es">hoy</span><span class="en">now</span></span><span><span class="es">Cofundador de Strix</span><span class="en">Co-founder of Strix</span><small>Strix Booking</small></span></li>
+            <li><span>2025 — <span class="es">hoy</span><span class="en">now</span></span><span><span class="es">Freelance full stack, Porcap</span><span class="en">Freelance full stack, Porcap</span><small><span class="es">Gestión de salas y Planta, con soporte</span><span class="en">Room management and Plant, with ongoing support</span></small></span></li>
+            <li><span>2025</span><span><span class="es">Freelance full stack, Estudio CGA</span><span class="en">Freelance full stack, Estudio CGA</span><small><span class="es">Sistema de casos y sitio institucional</span><span class="en">Case system and company website</span></small></span></li>
+            <li><span>2024 — 2025</span><span><span class="es">Backend en Productoria</span><span class="en">Backend at Productoria</span><small>Genio Contable</small></span></li>
+            <li><span>2021</span><span>TUDAI, UNICEN<small><span class="es">Tecnicatura en Desarrollo de Aplicaciones</span><span class="en">Application Development degree</span></small></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="stack">
+        <h4>Stack</h4>
+        <dl>
+          <div><dt>Backend</dt><dd>Java, Spring Boot, PHP, Python, Node</dd></div>
+          <div><dt>Frontend</dt><dd>JavaScript, TypeScript, React, Next.js, Tailwind CSS</dd></div>
+          <div><dt><span class="es">Datos</span><span class="en">Data</span></dt><dd>PostgreSQL, Redis, Flyway</dd></div>
+          <div><dt>Infra</dt><dd>Docker, nginx</dd></div>
+          <div><dt><span class="es">IA</span><span class="en">AI</span></dt><dd>Pydantic AI, Temporal, LLMs</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <svg class="thread" aria-hidden="true"><path/></svg>
+  <div class="wrap">
+    <img class="kaori-ovillo" src="/portfolio/img/kaori-ovillo.png" width="583" height="760" alt="" loading="lazy" />
+    <p class="mono"><span class="es">Contacto</span><span class="en">Contact</span></p>
+    <h2><span class="es">¿Armamos<br/>algo?</span><span class="en">Let's build<br/>something.</span></h2>
+    <a class="mail" href="mailto:caminosmartinezvalentin@gmail.com">caminosmartinezvalentin@gmail.com</a>
+    <div class="cta">
+      <a class="btn" href="cv-valentin-caminos-martinez.pdf" download><span class="es">Descargar CV</span><span class="en">Download CV</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot mono"><span>© 2026 Valentín Caminos Martínez</span><span>Tandil, Buenos Aires, Argentina</span></div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero: the green blobs lean a little toward the pointer */
+  (() => {
+    const hero = document.querySelector('.hero');
+    if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+  })();
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* smooth scroll */
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(id === '#top' ? 0 : id); else document.querySelector(id).scrollIntoView();
+  }));
+
+  /* hero: the name rises line by line */
+  if (!reduce) {
+    gsap.from('.name .ln > span', { yPercent: 105, duration: 1.1, stagger: 0.08, ease: 'power4.out', delay: 0.1 });
+    gsap.from('.hero-top > *, .hero-foot', { y: 16, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.4 });
+  }
+
+  /* Kaori's yarn: one thread per section, joined at the edges so it reads as one */
+  const threadMM = gsap.matchMedia();
+  threadMM.add('(min-width: 901px)', () => {
+    const vw = () => document.documentElement.clientWidth;
+    /* --gutter is a clamp(), so read the real value off an element that uses it */
+    const gut = () => parseFloat(getComputedStyle(document.querySelector('.hero > .wrap')).paddingLeft) || 48;
+    /* L/R: the gutters of the 1440px content column (hero, about, contact) */
+    const xs = () => { const g = gut(); const l = Math.max(g / 2, (vw() - 1440) / 2 + g / 2); return [l, vw() - l]; };
+    /* the work panels are full width, so there the thread runs in the screen's own right gutter */
+    const RW = () => vw() - gut() / 2;
+    const smooth = (p) => {
+      let d = `M${p[0][0]},${p[0][1]}`;
+      for (let i = 0; i < p.length - 1; i++) {
+        const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+        d += ` C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6},${c[1] - (e[1] - b[1]) / 6} ${c[0]},${c[1]}`;
+      }
+      return d;
+    };
+    /* layout position inside the section, ignoring transforms (the hero intro still has things mid-animation when this runs) */
+    const rel = (el, box) => {
+      let x = 0, y = 0, n = el;
+      while (n && n !== box) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    const pad = (el) => parseFloat(getComputedStyle(el).paddingTop);
+    const EXIT = () => Math.round(vw() * 0.8); /* where the thread crosses from the work section into About */
+
+    const parts = [
+      { box: document.querySelector('.hero'), still: true, intro: true, pts: (box) => {
+        const [, R] = xs(), H = box.offsetHeight, k = rel(box.querySelector('.hero-cat img'), box);
+        /* the drawing's yarn is cut where it leaves the ball; the page thread takes over from there,
+           following the same wave the illustration had (points in the image's own pixels, 663 tall) */
+        const s = k.h / 663, at = (x, y) => [k.x + x * s, k.y + y * s];
+        const p = [at(829, 84), at(862, 80), at(896, 79), at(930, 93), at(958, 132), at(990, 167), at(1036, 180)];
+        const e = p[p.length - 1];
+        const x = Math.max(e[0] + 30, R);
+        /* end exactly where the work thread starts, coming in straight down */
+        const r = RW();
+        return [...p, [x - 10, e[1] + 22], [x, e[1] + 70], [(x + r) / 2, (e[1] + H) / 2], [r, H - 120], [r, H]];
+      } },
+      { box: document.getElementById('track'), still: true, pts: (box) => {
+        const [L, R] = xs(), W = box.scrollWidth, H = box.offsetHeight, y = H - 62, k = rel(box.querySelector('.kaori-salta'), box);
+        const paw = [k.x + k.w * 0.999, k.y + k.h * 0.463];
+        const r = RW(), p = [[r, 0], [r, y - 70], [r + 40, y]];
+        for (let x = r + 220; x < k.x - 80; x += 260) p.push([x, y + ((p.length % 2) ? 9 : -9)]);
+        p.push([k.x - 40, y - 6], [k.x + k.w * 0.55, paw[1] + 40], [paw[0] + 26, paw[1] - 6], [paw[0] + 120, paw[1] + 34], [paw[0] + 240, y]);
+        /* leave the track well inside the screen, where the about thread picks it up */
+        const end = W - vw() + EXIT();
+        /* on Genio Contable the yarn climbs the card: up the left side, over the top, down the right */
+        const v = rel(box.querySelectorAll('.panel')[3].querySelector('.p-visual'), box), o = 18;
+        /* Kaori hangs on the left side of the card, front paws on the yarn (paws sit at 93% of the drawing's width) */
+        /* low on the card, below the project text, as if it just started the climb */
+        const cl = box.querySelector('.kaori-trepa'), ch = Math.min(v.h * 0.5, 190), cw = ch * 271 / 760;
+        const info = rel(box.querySelectorAll('.panel')[3].querySelector('.p-info'), box);
+        Object.assign(cl.style, { height: ch + 'px', left: (v.x - o - cw * 0.93) + 'px', top: Math.max(v.y + v.h - ch * 0.82, info.y + info.h + 12) + 'px' });
+        for (let x = paw[0] + 500; x < v.x - 160; x += 260) p.push([x, y + ((p.length % 2) ? 9 : -9)]);
+        p.push([v.x - 70, y - 4], [v.x - o, v.y + v.h - 24], [v.x - o, v.y + v.h * 0.5], [v.x - o, v.y + 30],
+               [v.x + 34, v.y - o], [v.x + v.w * 0.5, v.y - o - 6], [v.x + v.w - 34, v.y - o],
+               [v.x + v.w + o, v.y + 30], [v.x + v.w + o + 4, v.y + v.h * 0.5], [v.x + v.w + o, v.y + v.h - 24], [v.x + v.w + 70, y + 4]);
+        for (let x = v.x + v.w + 300; x < end - 300; x += 260) p.push([x, y + ((p.length % 2) ? 9 : -9)]);
+        p.push([end - 150, y - 4], [end - 30, y + 22], [end, H]);
+        return p;
+      } },
+      { box: document.querySelector('.about'), start: 'top 85%', end: 'center 40%', pts: (box) => {
+        const [L, R] = xs(), H = box.offsetHeight, P = pad(box), k = rel(box.querySelector('.kaori-duerme'), box);
+        const x0 = EXIT();
+        return [[x0, 0], [x0 - 8, P * 0.22], [x0 - vw() * 0.12, P * 0.5], [vw() * 0.5, P * 0.62], [k.x + k.w * 1.05, k.y + k.h * 0.2], [k.x + k.w * 0.5, k.y + k.h * 0.92], [k.x + k.w * 0.05, k.y + k.h * 0.7], [L + 10, k.y + k.h * 1.6], [L, H * 0.7], [L, H]];
+      } },
+      { box: document.querySelector('.contact'), start: 'top 80%', end: 'bottom bottom', pts: (box) => {
+        const [L, R] = xs(), P = pad(box), k = rel(box.querySelector('.kaori-ovillo'), box);
+        const t = [k.x + k.w * 0.986, k.y + k.h * 0.98];
+        return [[L, 0], [L + 8, P * 0.3], [vw() * 0.42, P * 0.62], [R - 20, P * 0.4], [R, P * 1.4], [R + 4, t[1] - 90], [t[0] + 30, t[1] - 18], t];
+      } },
+    ];
+
+    const sts = [];
+    const build = () => parts.forEach((p) => {
+      const svg = p.box.querySelector(':scope > .thread'), path = svg.firstElementChild;
+      const W = p.box.scrollWidth, H = p.box.offsetHeight;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.width = W + 'px'; svg.style.height = H + 'px';
+      path.setAttribute('d', smooth(p.pts(p.box)));
+      p.len = path.getTotalLength(); p.path = path;
+      path.style.strokeDasharray = p.len;
+      /* the hero yarn keeps whatever its intro has drawn so far, so a rebuild (fonts, load, resize) never flashes it whole */
+      const prog = reduce ? 1 : p.intro ? intro.v : p.still ? 1 : p.from || 0;
+      path.style.strokeDashoffset = p.len * (1 - prog);
+    });
+    const draw = (p, v) => { p.path.style.strokeDashoffset = p.len * (1 - ((p.from || 0) + (1 - (p.from || 0)) * v)); };
+    const intro = { v: reduce ? 1 : 0 };
+    build();
+    /* the hero yarn unrolls once on load instead of with the scroll, so it is always whole when the work section shows up */
+    if (!reduce) gsap.to(intro, { v: 1, duration: 2.2, delay: 0.9, ease: 'power2.inOut', onUpdate: () => parts.filter((p) => p.intro).forEach((p) => { p.path.style.strokeDashoffset = p.len * (1 - intro.v); }) });
+    if (!reduce) parts.filter((p) => !p.still).forEach((p) => sts.push(ScrollTrigger.create({ trigger: p.box, start: p.start, end: p.end, scrub: 0.6, onUpdate: (s) => draw(p, s.progress) })));
+    const onRefresh = () => { build(); if (!reduce) parts.filter((p) => !p.still).forEach((p, i) => draw(p, sts[i].progress)); };
+    ScrollTrigger.addEventListener('refresh', onRefresh);
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    return () => { ScrollTrigger.removeEventListener('refresh', onRefresh); };
+  });
+
+  /* horizontal work, desktop only */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const track = document.getElementById('track');
+    const bar = document.getElementById('pBar');
+    const distance = () => track.scrollWidth - window.innerWidth;
+    const tween = gsap.to(track, {
+      x: () => -distance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#trabajo', pin: true, scrub: reduce ? true : 1, invalidateOnRefresh: true,
+        end: () => '+=' + distance(),
+        onUpdate: (s) => {
+          bar.style.transform = `scaleX(${s.progress})`;
+        },
+      },
+    });
+    /* each panel's text slides in a touch as it arrives */
+    if (!reduce) {
+      gsap.utils.toArray('.panel .p-info, .panel .lab').forEach((el) => {
+        gsap.from(el, { x: 80, opacity: 0, ease: 'none', scrollTrigger: { trigger: el.closest('.panel'), containerAnimation: tween, start: 'left 85%', end: 'left 35%', scrub: true } });
+      });
+      gsap.utils.toArray('.p-visual').forEach((el) => {
+        gsap.from(el, { scale: 0.92, ease: 'none', scrollTrigger: { trigger: el.closest('.panel'), containerAnimation: tween, start: 'left right', end: 'left 30%', scrub: true } });
+      });
+    }
+    return () => gsap.set(track, { clearProps: 'transform' });
+  });
+})();
+</script>
+</body>
 </html>

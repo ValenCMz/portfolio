@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es" data-lang="es" class="t-salas">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gestión de salas · Valentín Caminos Martínez</title>
+<link rel="icon" href="/portfolio/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/portfolio/favicon.png" />
+<link rel="apple-touch-icon" href="/portfolio/apple-touch-icon.png" />
+<meta name="description" content="Caso: reemplacé las planillas de Porcap, un establecimiento con 12 salas y más de 13.000 animales por un sistema web con semáforo por sala y reportes PDF y Excel." />
+<meta name="theme-color" content="#060606" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/portfolio/assets/common-BBuhlwTC.js"></script>
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/common-B8PGHN3b.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/salas-C79CWAwH.css">
+</head>
+<body class="case-page" data-dark>
+
+<a href="../../" class="logo-fix" aria-label="ValenCMz, inicio">
+  <img class="on-light" src="/portfolio/img/logo-full.png" width="900" height="114" alt="" />
+  <img class="on-dark" src="/portfolio/img/logo-full-on-dark.png" width="900" height="114" alt="" />
+</a>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <span class="brand-slot" aria-hidden="true"></span>
+    <div class="nav-r">
+      <span class="where mono">Tandil, AR · <span data-clock>--:--</span> <span class="tz">GMT-3</span></span>
+      <a class="hide-m" href="../../#trabajo"><span class="es">Trabajo</span><span class="en">Work</span></a>
+      <a class="hide-m" href="../../#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HEAD: what it is, problem and solution -->
+  <header class="case-head wrap">
+    <a class="back mono" href="../../#trabajo">← <span class="es">Proyectos</span><span class="en">Projects</span></a>
+    <p class="mono case-kind"><span class="es">Cliente · Porcap · desde 2025 · en producción</span><span class="en">Client · Porcap · since 2025 · in production</span></p>
+    <h1 class="case-title"><span class="es">Gestión de salas</span><span class="en">Barn management</span></h1>
+    <p class="case-lead es">Porcap, un establecimiento con 12 salas y más de 13.000 animales controlaba todo con planillas que se actualizaban a mano. Las reemplacé por un sistema web con el stock de cada sala, alertas por sala y reportes PDF y Excel que se generan solos. Le sumé Planta, ya en producción: la semana de la planta de alimento se arma en el sistema, el encargado marca las tareas desde una tablet y cada sábado llega un informe por email.</p>
+    <p class="case-lead en">Porcap, an operation with 12 barns and 13,000+ animals tracked everything in spreadsheets updated by hand. I replaced them with a web system with per-barn stock, per-barn alerts and PDF and Excel reports that generate themselves. I've added Plant, now in production: the feed mill's week is planned in the system, the foreman checks tasks off from a tablet and a report arrives by email every Saturday.</p>
+    <dl class="case-facts">
+      <div><dt><span class="es">Rol</span><span class="en">Role</span></dt><dd><span class="es">Único desarrollador</span><span class="en">Sole developer</span></dd></div>
+      <div><dt>Stack</dt><dd>Java, Spring Boot, PostgreSQL, Next.js, Docker</dd></div>
+      <div><dt><span class="es">Estado</span><span class="en">Status</span></dt><dd><span class="es">En producción desde 2025</span><span class="en">In production since 2025</span></dd></div>
+      <div><dt>Links</dt><dd class="case-links"><a href="#video"><span class="es">Ver video</span><span class="en">Watch video</span></a> <a href="https://gestionsalas.cloud/" target="_blank" rel="noopener">gestionsalas.cloud ↗</a></dd></div>
+    </dl>
+  </header>
+  <!-- NUMBERS + MEDIA: walkthrough video + screenshots, all with test data -->
+  <section class="case-shots wrap" id="video" aria-labelledby="video-t">
+    <div class="sl-stats">
+      <div><b>12</b><span><span class="es">salas, cada una con su stock y su semáforo</span><span class="en">rooms, each with its own stock and traffic light</span></span></div>
+      <div><b><span class="es">+13.000</span><span class="en">13,000+</span></b><span><span class="es">animales seguidos por sala, grupo y edad</span><span class="en">animals tracked by room, group and age</span></span></div>
+      <div><b>9</b><span><span class="es">reportes en un solo archivo PDF o Excel</span><span class="en">reports in a single PDF or Excel file</span></span></div>
+    </div>
+
+    <div class="media-intro">
+      <div>
+        <p class="mono"><span class="es">Video · datos de prueba</span><span class="en">Video · test data</span></p>
+        <h2 id="video-t" class="case-h2"><span class="es">Del panel al reporte, y la planta.</span><span class="en">From panel to report, and the plant.</span></h2>
+      </div>
+      <p><span class="es">Un recorrido por la app: el panel con el semáforo de cada sala, un parte médico, el cierre de un período y los reportes. Después, Planta: las tareas del día en la tablet, el planificador de la semana y el panel de cumplimiento.</span><span class="en">A walk through the app: the panel with each room's traffic light, a medical report, closing a period and the reports. Then Plant: the day's tasks on a tablet, the weekly planner and the completion panel.</span></p>
+    </div>
+    <div class="video es" data-yt="J3DORyhw86E">
+      <button type="button"><img src="/portfolio/img/salas-video-es.jpg" alt="" width="1280" height="720" loading="lazy" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="sr"><span class="es">Reproducir video: Gestión de salas, del panel al reporte y la planta</span><span class="en">Reproducir video: Gestión de salas, del panel al reporte y la planta</span></span></button>
+    </div>
+    <div class="video en" data-yt="2yQsHtbP_B4">
+      <button type="button"><img src="/portfolio/img/salas-video-en.jpg" alt="" width="1280" height="720" loading="lazy" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="sr"><span class="es">Play video: Room management, from panel to report and the plant</span><span class="en">Play video: Room management, from panel to report and the plant</span></span></button>
+    </div>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="/portfolio/img/salas-panel.jpg" width="1600" height="949" alt="Panel general con el semáforo de cada sala" loading="lazy" />
+        <figcaption class="mono"><span class="es">Todas las salas, cada una con su semáforo</span><span class="en">Every room, each with its traffic light</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/portfolio/img/salas-sala.jpg" width="1600" height="949" alt="Detalle de una sala con stock, alertas, capacidad y edad" loading="lazy" />
+        <figcaption class="mono"><span class="es">Una sala: stock, alertas y edad</span><span class="en">A room: stock, alerts and age</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/portfolio/img/salas-reportes.jpg" width="1600" height="949" alt="Reporte de salud con tendencias y gráficos por categoría" loading="lazy" />
+        <figcaption class="mono"><span class="es">Reportes de salud por período</span><span class="en">Health reports by period</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/portfolio/img/planta-hoy.jpg" width="1600" height="949" alt="Pantalla Hoy de Planta con las tareas de cada persona" loading="lazy" />
+        <figcaption class="mono"><span class="es">Planta: las tareas del día en la tablet</span><span class="en">Plant: the day's tasks on a tablet</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/portfolio/img/planta-semana.jpg" width="1600" height="949" alt="Planificador semanal de Planta con el catálogo de tareas" loading="lazy" />
+        <figcaption class="mono"><span class="es">La semana, armada desde el catálogo</span><span class="en">The week, built from the catalog</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/portfolio/img/planta-panel.jpg" width="1600" height="949" alt="Panel de cumplimiento de Planta por persona y por día" loading="lazy" />
+        <figcaption class="mono"><span class="es">Cumplimiento por persona y por día</span><span class="en">Completion by person and by day</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="sl-rep">
+        <div>
+        <h3><span class="es">Un reporte, nueve secciones.</span><span class="en">One report, nine sections.</span></h3>
+        <p><span class="es">Se genera a pedido para el período que elige el usuario. En Excel, una hoja por sección; en PDF, una portada con el resumen y una página por sección, con gráficos.</span><span class="en">Generated on demand for the period the user picks. In Excel, one sheet per section; in PDF, a summary cover and one page per section, with charts.</span></p>
+        </div>
+        <ol>
+          <li><span>Dashboard</span></li>
+          <li><span><span class="es">Movimientos de stock</span><span class="en">Stock movements</span></span></li>
+          <li><span><span class="es">Alertas por categoría</span><span class="en">Alerts by category</span></span></li>
+          <li><span><span class="es">Tendencias</span><span class="en">Trends</span></span></li>
+          <li><span><span class="es">Comparación de salas</span><span class="en">Room comparison</span></span></li>
+          <li><span><span class="es">Mortandad por categoría</span><span class="en">Mortality by category</span></span></li>
+          <li><span><span class="es">Egresos operacionales</span><span class="en">Operational outflows</span></span></li>
+          <li><span><span class="es">Medicamentos gastados</span><span class="en">Medication used</span></span></li>
+          <li><span><span class="es">Medicación por edad</span><span class="en">Medication by age</span></span></li>
+        </ol>
+      </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="case-arch" aria-labelledby="arch-t">
+    <div class="wrap">
+      <div class="case-sec-head">
+        <p class="mono p-num"><span class="es">Arquitectura</span><span class="en">Architecture</span></p>
+        <h2 id="arch-t" class="case-h2"><span class="es">Cómo se conectan las piezas.</span><span class="en">How the pieces connect.</span></h2>
+      </div>
+      <div class="diagram" role="img" aria-label="El navegador entra por nginx con HTTPS. nginx manda las páginas a Next.js y las rutas /api directo a la API en Spring Boot. La API guarda stock, movimientos y tratamientos en PostgreSQL, calcula el semáforo y los pendientes, y genera los reportes PDF y Excel. Todo corre en Docker en un servidor.">
+        <svg viewBox="0 0 1000 400" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" /></marker></defs>
+          <rect class="d-zone" x="400" y="20" width="580" height="370" rx="16" />
+          <text class="d-label" x="724" y="56">DOCKER · <tspan class="es">SERVIDOR</tspan><tspan class="en">SERVER</tspan></text>
+          <g class="d-node"><rect x="20" y="160" width="150" height="76" rx="10" /><text x="95" y="194" class="d-t"><tspan class="es">Navegador</tspan><tspan class="en">Browser</tspan></text><text x="95" y="218" class="d-s"><tspan class="es">usuarios del campo</tspan><tspan class="en">field staff</tspan></text></g>
+          <g class="d-node"><rect x="200" y="160" width="140" height="76" rx="10" /><text x="270" y="194" class="d-t">nginx</text><text x="270" y="218" class="d-s">HTTPS · proxy</text></g>
+          <g class="d-node"><rect x="460" y="50" width="180" height="76" rx="10" /><text x="550" y="84" class="d-t">Next.js</text><text x="550" y="108" class="d-s"><tspan class="es">interfaz</tspan><tspan class="en">UI</tspan></text></g>
+          <g class="d-node d-core"><rect x="460" y="220" width="200" height="76" rx="10" /><text x="560" y="254" class="d-t">Spring Boot</text><text x="560" y="278" class="d-s">API REST</text></g>
+          <g class="d-node"><rect x="720" y="220" width="250" height="76" rx="10" /><text x="845" y="254" class="d-t">PostgreSQL</text><text x="845" y="278" class="d-s"><tspan class="es">stock, movimientos, tratamientos</tspan><tspan class="en">stock, movements, treatments</tspan></text></g>
+          <g class="d-node d-sub"><rect x="430" y="324" width="200" height="50" rx="10" /><text x="530" y="355" class="d-t2"><tspan class="es">Semáforo y pendientes</tspan><tspan class="en">Traffic light, pending</tspan></text></g>
+          <g class="d-node d-sub"><rect x="650" y="324" width="150" height="50" rx="10" /><text x="725" y="355" class="d-t2">PDF · Excel</text></g>
+          <path class="d-edge" d="M170 198 H194" marker-end="url(#ah)" />
+          <path class="d-edge" d="M340 186 H360 V88 H454" marker-end="url(#ah)" /><text class="d-e" x="407" y="80"><tspan class="es">páginas</tspan><tspan class="en">pages</tspan></text>
+          <path class="d-edge" d="M340 210 H360 V258 H454" marker-end="url(#ah)" /><text class="d-e" x="407" y="250">/api · JSON</text>
+          <path class="d-edge" d="M660 258 H714" marker-end="url(#ah)" /><text class="d-e" x="687" y="248">SQL</text>
+          <path class="d-edge" d="M530 296 V318" marker-end="url(#ah)" />
+          <path class="d-edge" d="M640 296 V308 H725 V318" marker-end="url(#ah)" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I DID -->
+  <section class="case-block wrap" aria-labelledby="did-t">
+    <div class="case-sec-head">
+      <p class="mono p-num"><span class="es">Qué hice</span><span class="en">What I did</span></p>
+      <h2 id="did-t" class="case-h2"><span class="es">Todo el sistema, solo.</span><span class="en">The whole system, on my own.</span></h2>
+    </div>
+    <ol class="did">
+      <li><b><span class="es">La API</span><span class="en">The API</span></b><p><span class="es">Spring Boot y PostgreSQL. El stock de cada sala se calcula por período, con sus movimientos y tratamientos.</span><span class="en">Spring Boot and PostgreSQL. Each barn's stock is tracked by period, with its movements and treatments.</span></p></li>
+      <li><b><span class="es">La interfaz</span><span class="en">The interface</span></b><p><span class="es">En Next.js: el panel con el semáforo de las 12 salas, el detalle de cada una y la carga de tratamientos.</span><span class="en">In Next.js: the panel with all 12 barns' traffic lights, each barn's detail and treatment entry.</span></p></li>
+      <li><b><span class="es">Alertas por sala</span><span class="en">Per-barn alerts</span></b><p><span class="es">Cada sala muestra su semáforo y lo que tiene pendiente, sin abrir ninguna planilla.</span><span class="en">Each barn shows its traffic light and what's pending, without opening a spreadsheet.</span></p></li>
+      <li><b><span class="es">Reportes</span><span class="en">Reports</span></b><p><span class="es">Nueve secciones en un solo archivo, a pedido y por período: Excel con una hoja por sección o PDF con gráficos.</span><span class="en">Nine sections in one file, on demand for any period: Excel with a sheet per section, or PDF with charts.</span></p></li>
+      <li><b><span class="es">Cierre de período</span><span class="en">Period close</span></b><p><span class="es">Cambiar de grupo eran cuatro pasos a mano. Ahora es una sola operación que se hace completa o no se hace.</span><span class="en">Changing groups took four manual steps. Now it's one operation that either completes or doesn't run at all.</span></p></li>
+      <li><b><span class="es">Deploy</span><span class="en">Deploy</span></b><p><span class="es">Docker en un servidor, HTTPS con nginx. En producción desde 2025.</span><span class="en">Docker on a server, HTTPS with nginx. In production since 2025.</span></p></li>
+    </ol>
+  </section>
+
+  <!-- NOTE + NEXT -->
+  <section class="case-block wrap">
+    <p class="nda"><span class="es">Código fuente privado por ser un proyecto para un cliente. Arquitectura y demo disponibles a pedido.</span><span class="en">Source code is private because this is client work. Architecture and demo available on request.</span></p>
+    <div class="case-next">
+      <a class="back mono" href="../../#trabajo">← <span class="es">Todos los proyectos</span><span class="en">All projects</span></a>
+      <a class="next" href="../estudio-cga/"><span class="mono"><span class="es">Siguiente</span><span class="en">Next</span></span><strong>Estudio CGA</strong></a>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<section class="contact contact-sm" id="contacto">
+  <div class="wrap">
+    <p class="mono"><span class="es">Contacto</span><span class="en">Contact</span></p>
+    <h2><span class="es">¿Armamos<br/>algo?</span><span class="en">Let's build<br/>something.</span></h2>
+    <a class="mail" href="mailto:caminosmartinezvalentin@gmail.com">caminosmartinezvalentin@gmail.com</a>
+    <div class="cta">
+      <a class="btn" href="../../cv-valentin-caminos-martinez.pdf" download><span class="es">Descargar CV</span><span class="en">Download CV</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot mono"><span>© 2026 Valentín Caminos Martínez</span><span>Tandil, Buenos Aires, Argentina</span></div>
+  </div>
+</section>
+
+</body>
+</html>
