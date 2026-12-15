@@ -1,0 +1,43 @@
+/* Estudio CGA case page: the portfolio layout in the firm's navy and teal,
+   plus the four roles and the token sketch. */
+
+:root.t-cga {
+  --bg: #d8dbe2;
+  --bg-2: #c9cdd7;
+  --ink: #050a30;          /* cga navy */
+  --ink-2: #2b3256;
+  --muted: #4d5470;
+  --line: rgba(5, 10, 48, 0.14);
+  --accent: #58a4b0;       /* cga teal */
+  --accent-ink: #050a30;
+  --accent-text: #2c6c76;
+  --peri: #58a4b0;
+  --green: #58a4b0;
+  --dark: #050a30;
+  --dark-2: #111a4d;
+  --on-dark: #eef0f5;
+  --on-dark-2: #a9bcd0;
+  --line-dark: rgba(238, 240, 245, 0.14);
+
+  --cg-surface: #ffffff;
+  --cg-soft: #eef0f4;
+  --cg-border: #c4c9d4;
+  --cg-sans: "Montserrat", system-ui, sans-serif;
+}
+.t-cga .d-core .d-t, .t-cga .d-core .d-s { fill: #050a30; }
+.t-cga .d-e { fill: #7fc2cc; }
+.t-cga .d-ext rect { stroke: #7fc2cc; }
+.t-cga .shot { background: var(--cg-surface); }
+
+/* ---------- the four roles ---------- */
+.roles-t { font: 700 clamp(22px, 2.2vw, 30px)/1.15 var(--display); letter-spacing: -0.02em; margin-top: clamp(56px, 7vw, 96px); max-width: 24ch; }
+.roles { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.roles li { display: grid; gap: 8px; align-content: start; padding: 18px; border-radius: 12px; background: var(--cg-surface); border: 1px solid var(--cg-border); font-size: 15px; color: var(--ink-2); }
+.roles b { font: 700 13px/1 var(--cg-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .roles { grid-template-columns: minmax(0, 1fr); }
+}

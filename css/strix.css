@@ -1,0 +1,25 @@
+/* Strix Booking case page: the portfolio layout in Strix's own palette, */
+
+:root.t-strix {
+  --bg: #f4efe5;          /* strix cream */
+  --bg-2: #ebe3d3;
+  --ink: #1b1712;
+  --ink-2: #4d4438;
+  --muted: #6b6152;
+  --line: rgba(27, 23, 18, 0.14);
+  --accent: #c44a2e;      /* strix terracotta */
+  --accent-ink: #fdfbf5;
+  --accent-text: #a63a22;
+  --peri: #c44a2e;
+  --green: #c44a2e;
+  --dark: #1b1712;
+  --dark-2: #2b241c;
+  --on-dark: #f4efe5;
+  --on-dark-2: #c4b9a6;
+  --line-dark: rgba(244, 239, 229, 0.14);
+
+  --sx-sans: "Manrope", system-ui, sans-serif;
+}
+.t-strix .d-e { fill: #e8876f; }
+.t-strix .contact .mail:hover { opacity: .85; }
+

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es" data-lang="es" class="t-cga">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Estudio CGA · Valentín Caminos Martínez</title>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="description" content="Caso: sistema de gestión para un estudio jurídico que lleva reclamos de seguros y aéreos, con cuatro perfiles, documentos, notas y avisos por email." />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/site.css" />
+<link rel="stylesheet" href="/css/cga.css" />
+</head>
+<body class="case-page">
+
+<a href="../../" class="logo-fix" aria-label="ValenCMz, inicio">
+  <img class="on-light" src="/img/logo-full.png" width="900" height="114" alt="" />
+  <img class="on-dark" src="/img/logo-full-on-dark.png" width="900" height="114" alt="" />
+</a>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <span class="brand-slot" aria-hidden="true"></span>
+    <div class="nav-r">
+      <span class="where mono">Tandil, AR · <span data-clock>--:--</span> <span class="tz">GMT-3</span></span>
+      <a class="hide-m" href="../../#trabajo"><span class="es">Trabajo</span><span class="en">Work</span></a>
+      <a class="hide-m" href="../../#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HEAD: what it is, problem and solution -->
+  <header class="case-head wrap">
+    <a class="back mono" href="../../#trabajo">← <span class="es">Proyectos</span><span class="en">Projects</span></a>
+    <p class="mono case-kind"><span class="es">Cliente · 2025</span><span class="en">Client · 2025</span></p>
+    <h1 class="case-title">Estudio CGA</h1>
+    <p class="case-lead es">Un estudio jurídico que lleva reclamos de seguros y de pasajes aéreos necesitaba seguir cada caso con sus documentos, su estado y sus notas, y que admins, asociados, brokers y clientes vieran solo lo que les toca. Construí el sistema de gestión, con avisos por email, y el sitio institucional del estudio.</p>
+    <p class="case-lead en">A law firm handling insurance and airline claims needed to track each case with its documents, status and notes, and to let admins, associates, brokers and clients see only what concerns them. I built the case management system, with email notifications, and the firm's public website.</p>
+    <dl class="case-facts">
+      <div><dt><span class="es">Rol</span><span class="en">Role</span></dt><dd><span class="es">Full stack freelance</span><span class="en">Freelance full stack</span></dd></div>
+      <div><dt>Stack</dt><dd>Java, Spring Boot, PostgreSQL, React, Tailwind CSS, JWT</dd></div>
+      <div><dt><span class="es">Casos</span><span class="en">Cases</span></dt><dd><span class="es">Siniestros de seguros y reclamos aéreos</span><span class="en">Insurance claims and airline claims</span></dd></div>
+      <div><dt>Links</dt><dd class="case-links"><a href="#video"><span class="es">Ver video</span><span class="en">Watch video</span></a><a href="https://estudiocga.ar/" target="_blank" rel="noopener">estudiocga.ar ↗</a></dd></div>
+    </dl>
+  </header>
+
+  <!-- MEDIA: walkthrough video + screenshots, all with test data -->
+  <section class="case-shots wrap" id="video" aria-labelledby="video-t">
+    <div class="media-intro">
+      <div>
+        <p class="mono"><span class="es">Video · datos de prueba</span><span class="en">Video · test data</span></p>
+        <h2 id="video-t" class="case-h2"><span class="es">Un caso, de la carga al cliente.</span><span class="en">One case, from intake to the client.</span></h2>
+      </div>
+      <p><span class="es">Se crea un caso, se sube un documento y se deja una nota. Después, el mismo caso visto por el cliente, y las carpetas del broker.</span><span class="en">A case is created, a document uploaded and a note left. Then the same case as the client sees it, and the broker's folders.</span></p>
+    </div>
+    <div class="video es" data-yt="enPNbreO6HM">
+      <button type="button"><img src="/img/cga-video-es.jpg" alt="" width="1280" height="720" loading="lazy" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="sr"><span class="es">Reproducir video: un caso en Estudio CGA, de la carga al cliente</span><span class="en">Reproducir video: un caso en Estudio CGA, de la carga al cliente</span></span></button>
+    </div>
+    <div class="video en" data-yt="IG6xwrUk9pU">
+      <button type="button"><img src="/img/cga-video-en.jpg" alt="" width="1280" height="720" loading="lazy" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="sr"><span class="es">Play video: one Estudio CGA case, from intake to the client</span><span class="en">Play video: one Estudio CGA case, from intake to the client</span></span></button>
+    </div>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="/img/cga-casos.jpg" width="1600" height="949" alt="Lista de casos del panel de administración, cada uno con su estado" loading="lazy" />
+        <figcaption class="mono"><span class="es">Todos los casos, cada uno con su estado</span><span class="en">Every case, each with its status</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/img/cga-detalle.jpg" width="1600" height="949" alt="Detalle de un caso con datos del cliente, cambio de estado y documentos" loading="lazy" />
+        <figcaption class="mono"><span class="es">Detalle de un caso con sus documentos</span><span class="en">A case's detail with its documents</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/img/cga-cliente.jpg" width="1600" height="949" alt="Panel del cliente con sus casos y la anotación pública del estudio" loading="lazy" />
+        <figcaption class="mono"><span class="es">El cliente ve sus casos y la nota del estudio</span><span class="en">The client sees their cases and the firm's note</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="roles-t"><span class="es">Cuatro perfiles, cuatro vistas del mismo caso.</span><span class="en">Four roles, four views of the same case.</span></h3>
+    <ul class="roles">
+      <li><b><span class="es">Admin</span><span class="en">Admin</span></b><span><span class="es">Ve y gestiona todo: usuarios, brokers, casos, estados y documentos. Es el único que borra casos.</span><span class="en">Sees and manages everything: users, brokers, cases, statuses and documents. The only one who deletes cases.</span></span></li>
+      <li><b><span class="es">Asociado</span><span class="en">Associate</span></b><span><span class="es">Crea y edita casos, sube documentos, cambia estados y deja notas públicas o internas.</span><span class="en">Creates and edits cases, uploads documents, changes statuses and leaves public or internal notes.</span></span></li>
+      <li><b><span class="es">Broker</span><span class="en">Broker</span></b><span><span class="es">Ve sus carpetas y los casos de sus propios clientes, y baja cada caso en un PDF.</span><span class="en">Sees their folders and their own clients' cases, and downloads each case as one PDF.</span></span></li>
+      <li><b><span class="es">Cliente</span><span class="en">Client</span></b><span><span class="es">Ve sus casos y su estado, sube documentos y lee solo las notas públicas.</span><span class="en">Sees their cases and status, uploads documents and reads only public notes.</span></span></li>
+    </ul>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="case-arch" data-dark aria-labelledby="arch-t">
+    <div class="wrap">
+      <div class="case-sec-head">
+        <p class="mono p-num"><span class="es">Arquitectura</span><span class="en">Architecture</span></p>
+        <h2 id="arch-t" class="case-h2"><span class="es">Cómo se conectan las piezas.</span><span class="en">How the pieces connect.</span></h2>
+      </div>
+      <div class="diagram" role="img" aria-label="Cuatro perfiles entran a una app React desplegada en Vercel. La app llama a la API en Spring Boot con un JWT y una cookie de refresco. La API valida roles, guarda casos, notas y estados en PostgreSQL, guarda los documentos en Backblaze B2 y manda los avisos por SMTP de forma asíncrona. La API corre en Docker.">
+        <svg viewBox="0 0 1000 400" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" /></marker></defs>
+          <rect class="d-zone" x="420" y="120" width="280" height="262" rx="16" />
+          <text class="d-label" x="444" y="370">BACKEND · DOCKER</text>
+          <g class="d-node"><rect x="20" y="160" width="140" height="76" rx="10" /><text x="90" y="194" class="d-t"><tspan class="es">Navegador</tspan><tspan class="en">Browser</tspan></text><text x="90" y="218" class="d-s"><tspan class="es">4 perfiles</tspan><tspan class="en">4 roles</tspan></text></g>
+          <g class="d-node"><rect x="204" y="160" width="156" height="76" rx="10" /><text x="282" y="194" class="d-t">React</text><text x="282" y="218" class="d-s">Vite · Vercel</text></g>
+          <g class="d-node d-core"><rect x="450" y="160" width="220" height="76" rx="10" /><text x="560" y="194" class="d-t">Spring Boot</text><text x="560" y="218" class="d-s"><tspan class="es">API · roles</tspan><tspan class="en">API · roles</tspan></text></g>
+          <g class="d-node d-sub"><rect x="450" y="290" width="170" height="50" rx="10" /><text x="535" y="321" class="d-t2">JWT + refresh</text></g>
+          <g class="d-node"><rect x="760" y="160" width="210" height="76" rx="10" /><text x="865" y="194" class="d-t">PostgreSQL</text><text x="865" y="218" class="d-s"><tspan class="es">casos · notas · estados</tspan><tspan class="en">cases · notes · statuses</tspan></text></g>
+          <g class="d-node d-ext"><rect x="760" y="20" width="210" height="76" rx="10" /><text x="865" y="54" class="d-t">Backblaze B2</text><text x="865" y="78" class="d-s"><tspan class="es">PDF y JPEG</tspan><tspan class="en">PDF and JPEG</tspan></text></g>
+          <g class="d-node d-ext"><rect x="760" y="300" width="210" height="76" rx="10" /><text x="865" y="334" class="d-t">SMTP</text><text x="865" y="358" class="d-s"><tspan class="es">avisos email</tspan><tspan class="en">email notices</tspan></text></g>
+          <path class="d-edge" d="M160 198 H198" marker-end="url(#ah)" /><text class="d-e" x="180" y="150">HTTPS</text>
+          <path class="d-edge" d="M360 198 H444" marker-end="url(#ah)" /><text class="d-e" x="402" y="188">JWT · cookie</text>
+          <path class="d-edge" d="M535 236 V284" marker-end="url(#ah)" />
+          <path class="d-edge" d="M670 198 H754" marker-end="url(#ah)" /><text class="d-e" x="712" y="188">SQL</text>
+          <path class="d-edge" d="M640 160 V58 H754" marker-end="url(#ah)" /><text class="d-e" x="697" y="48">API</text>
+          <path class="d-edge" d="M650 236 V338 H754" marker-end="url(#ah)" stroke-dasharray="4 4" /><text class="d-e" x="702" y="328">async</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I DID -->
+  <section class="case-block wrap" aria-labelledby="did-t">
+    <div class="case-sec-head">
+      <p class="mono p-num"><span class="es">Qué hice</span><span class="en">What I did</span></p>
+      <h2 id="did-t" class="case-h2"><span class="es">Del sistema de casos al sitio del estudio.</span><span class="en">From the case system to the firm's website.</span></h2>
+    </div>
+    <ol class="did">
+      <li><b><span class="es">La API</span><span class="en">The API</span></b><p><span class="es">Spring Boot y PostgreSQL, con permisos por rol para admins, asociados, brokers y clientes.</span><span class="en">Spring Boot and PostgreSQL, with role permissions for admins, associates, brokers and clients.</span></p></li>
+      <li><b><span class="es">La interfaz</span><span class="en">The interface</span></b><p><span class="es">React y Tailwind CSS, desplegada en Vercel. Un panel distinto para cada perfil.</span><span class="en">React and Tailwind CSS, deployed on Vercel. A different panel for each role.</span></p></li>
+      <li><b><span class="es">Sesiones</span><span class="en">Sessions</span></b><p><span class="es">Acceso de 15 minutos y un token de refresco en una cookie HttpOnly que cambia en cada uso. El usuario no nota los vencimientos.</span><span class="en">A 15-minute access token and a refresh token in an HttpOnly cookie that rotates on every use. Users never notice expirations.</span></p></li>
+      <li><b><span class="es">Documentos</span><span class="en">Documents</span></b><p><span class="es">PDF y JPEG guardados en Backblaze B2. El broker baja cada caso completo en un solo PDF.</span><span class="en">PDFs and JPEGs stored in Backblaze B2. Brokers download each full case as a single PDF.</span></p></li>
+      <li><b><span class="es">Avisos por email</span><span class="en">Email notices</span></b><p><span class="es">Se mandan por SMTP en segundo plano, sin frenar al que está usando el sistema.</span><span class="en">Sent over SMTP in the background, without slowing down whoever is using the system.</span></p></li>
+      <li><b><span class="es">El sitio institucional</span><span class="en">The public website</span></b><p><span class="es">La web del estudio, estudiocga.ar, además del sistema.</span><span class="en">The firm's website, estudiocga.ar, on top of the system.</span></p></li>
+    </ol>
+  </section>
+
+  <!-- NOTE + NEXT -->
+  <section class="case-block wrap">
+    <p class="nda"><span class="es">Código fuente privado por acuerdo con el cliente. Puedo mostrar la arquitectura y una demo con datos de prueba.</span><span class="en">Source code is private by agreement with the client. Architecture walkthrough and a demo with test data available on request.</span></p>
+    <div class="case-next">
+      <a class="back mono" href="../../#trabajo">← <span class="es">Todos los proyectos</span><span class="en">All projects</span></a>
+      <a class="next" href="../strix-booking/"><span class="mono"><span class="es">Siguiente</span><span class="en">Next</span></span><strong>Strix Booking</strong></a>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<section class="contact contact-sm" id="contacto">
+  <div class="wrap">
+    <p class="mono"><span class="es">Contacto</span><span class="en">Contact</span></p>
+    <h2><span class="es">¿Armamos<br/>algo?</span><span class="en">Let's build<br/>something.</span></h2>
+    <a class="mail" href="mailto:caminosmartinezvalentin@gmail.com">caminosmartinezvalentin@gmail.com</a>
+    <div class="cta">
+      <a class="btn" href="../../cv-valentin-caminos-martinez.pdf" download><span class="es">Descargar CV</span><span class="en">Download CV</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/valentin-caminos-martinez-125384236" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ValenCMz" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot mono"><span>© 2026 Valentín Caminos Martínez</span><span>Tandil, Buenos Aires, Argentina</span></div>
+  </div>
+</section>
+
+<script type="module" src="/js/common.js"></script>
+</body>
+</html>
